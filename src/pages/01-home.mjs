@@ -18,15 +18,13 @@ export default {
   title: '김현규 · First Penguin, 먼저 뛰어드는 디지털금융 PM',
   description: `동료들이 퍼스트펭귄이라 부르는 디지털금융 PM 김현규. 대출비교 월 최대 ${F.loan.peak}, 모바일뱅킹 0→1, 사내 첫 클라우드 분석과 팀 단위 AI.`,
   body: `
+<div class="kv-pin" data-kv-pin>
 <section class="kv-hero" aria-labelledby="hero-title">
   <div class="container kv-top">
     <div class="kv-intro">
       <p class="kv-name">김현규</p>
       <h1 class="kv-title" id="hero-title">먼저 뛰어드는<br>디지털금융 PM</h1>
-      <p class="kv-lead">동료들은 저를 퍼스트펭귄이라 부릅니다.</p>
-      <div class="btn-row">
-        <a class="btn btn--inverse" href="#work">작업 보기 ${icon.arrow}</a>
-      </div>
+      <p class="kv-sub" aria-label="First Penguin, Fintech Pathfinder"><span class="kv-sub-a" aria-hidden="true">First Penguin</span><span class="kv-sub-b" aria-hidden="true">Fintech Pathfinder</span></p>
     </div>
     <ul class="kv-roles" role="list" aria-label="역할">
       <li><b>Fintech</b></li>
@@ -35,18 +33,20 @@ export default {
     </ul>
   </div>
   <div class="kv" aria-hidden="true">
-    <div class="kv-half kv-half--top"><span class="kv-word"><span class="kv-full">FIRST PENGUIN</span><span class="kv-short">FP</span></span></div>
+    ${[0, 1].map(i => `<div class="kv-half kv-half--${i ? 'bottom' : 'top'}"><span class="kv-word"><span class="kv-full"><span class="kv-a">FIRST PENGUIN</span><span class="kv-b">FINTECH PATHFINDER</span></span><span class="kv-short">FP</span></span></div>`).join(`
     <div class="kv-band"><div class="kv-track">${'<span>FINTECH</span><i>×</i><span>PLANNING</span><i>×</i><span>DESIGN</span><i>×</i><span>AI AGENTS</span><i>×</i>'.repeat(4)}</div></div>
-    <div class="kv-half kv-half--bottom"><span class="kv-word"><span class="kv-full">FIRST PENGUIN</span><span class="kv-short">FP</span></span></div>
+    `)}
   </div>
   <div class="container kv-foot">
     <span><span data-clock>SEOUL</span></span>
-    <a href="#numbers-title">Scroll to explore</a>
+    <span class="kv-step num">FP 01<i class="kv-step-bar"></i>02</span>
     <span>FP · PORTFOLIO 2026</span>
   </div>
 </section>
+</div>
 
 <figure class="fp-photo" aria-labelledby="fp-photo-cap">
+  <span class="stamp" aria-hidden="true">'26 12</span>
   <img src="/assets/img/fp/penguin-hero.webp" srcset="/assets/img/fp/penguin-hero-960.webp 960w, /assets/img/fp/penguin-hero.webp 1536w" sizes="100vw" alt="빙벽 끝에서 바다로 뛰어들려는 황제펭귄" width="1536" height="864" loading="lazy">
   <figcaption class="container" id="fp-photo-cap"><span class="fp-badge">FP</span> 모두가 망설일 때, 먼저.</figcaption>
 </figure>
@@ -71,34 +71,6 @@ export default {
     <div class="grid-3">
       ${featured.map(caseCard).join('\n      ')}
     </div>
-    <p class="fp-note"><span class="fp-badge">FP</span> 사내 최초 또는 0에서 시작한 일</p>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="fp-title">
-  <div class="container fp-story">
-    <img class="fp-story-img reveal" src="/assets/img/profile-portrait.webp" alt="김현규 프로필 사진" width="720" height="1010" loading="lazy">
-    <div class="fp-story-text">
-      <span class="eyebrow">FIRST PENGUIN</span>
-      <h2 class="title1" id="fp-title">동료들이 부르는 이름,<br>퍼스트펭귄</h2>
-      <p>무리에서 가장 먼저 바다에 뛰어드는 펭귄처럼, 길이 증명되기 전에 먼저 해보고 뒤따를 길을 냅니다.</p>
-      <a class="text-link" href="/about.html">김현규 소개 ${icon.chevron}</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="career-title">
-  <div class="container">
-    <div class="sh-row">
-      <h2 class="title1" id="career-title">경력</h2>
-      <a class="text-link" href="/about.html">자세히 ${icon.chevron}</a>
-    </div>
-    <dl class="rows">
-      <div class="row reveal"><dt class="num">2018 – 현재</dt><dd><h3>페퍼저축은행</h3><p>디지털뱅킹 매니저(팀장)</p></dd></div>
-      <div class="row reveal"><dt class="num">2013 – 2018</dt><dd><h3>NH농협캐피탈</h3><p>다이렉트금융팀 파트장</p></dd></div>
-      <div class="row reveal"><dt class="num">2010 – 2013</dt><dd><h3>알프스드림</h3><p>대표 (창업)</p></dd></div>
-      <div class="row reveal"><dt class="num">2007 – 2010</dt><dd><h3>SBI저축은행</h3><p>웹 PM</p></dd></div>
-    </dl>
   </div>
 </section>
 
@@ -107,7 +79,7 @@ export default {
     <a class="ai-teaser reveal" href="/ai.html">
       <span class="fp-badge">FP</span>
       <h2 class="title1" id="ai-title">AI도 먼저 씁니다</h2>
-      <span class="ai-teaser-sub">에이전트 ${F.agents.count}와 일하는 방식 ${icon.arrow}</span>
+      <span class="ai-teaser-sub">에이전트 ${F.agents.count} ${icon.arrow}</span>
     </a>
   </div>
 </section>

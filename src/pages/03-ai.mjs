@@ -8,9 +8,9 @@ const T = {
 };
 
 const cards = [
-  { ...T.sb, image: '/assets/img/work/secondbrain-1.webp', imageAlt: '세컨브레인 지식 그래프 화면 (샘플 데이터)', eyebrow: '2025.02 – 현재 · 운영 중', title: '세컨브레인', desc: `Plaud 녹음 → Claude 변환 → 옵시디언 위키로 이어지는 팀 지식 시스템. 30억 통합 프로젝트 팀에 사내 최초로 적용해 요구사항 ${F.secondBrain.requirements}, 의사결정 ${F.secondBrain.decisions}을 쌓았습니다.`, badges: ['사내 최초 팀 적용', '운영 중'] },
-  { ...T.kg, image: '/assets/img/work/knellgrave-1.webp', imageAlt: '넬그레이브 게임 화면', eyebrow: `개인 프로젝트 · 프로토타입 ${F.knellgrave.version}`, title: '넬그레이브', desc: '세로형 다크판타지 서바이버 슈팅 게임. 기획·플레이 피드백·아트 디렉팅은 사람이, 코드·테스트·픽셀 아트 생성은 AI가 맡아 1인 개발했습니다.', badges: ['게임', '프로토타입'] },
-  { ...T.ad, image: '/assets/img/work/admin-generator.webp', imageAlt: '어드민 화면 제너레이터의 화면 목록',  eyebrow: '개인 프로젝트 · 2026.10 · 약 4주', title: '어드민 화면 제너레이터', desc: '요구사항을 넣으면 디자인 시스템 규격대로 어드민 화면과 화면정의서를 만드는 도구. PPT 화면설계서를 대체하는 것이 목표입니다.', badges: ['업무 도구', '사내 파일럿 제안'] },
+  { ...T.sb, year: "'25 –", key: `회의록 ${F.secondBrain.minutes}`, image: '/assets/img/work/secondbrain-1.webp', imageAlt: '세컨브레인 지식 그래프 화면 (샘플 데이터)', eyebrow: '2025.02 – 현재 · 운영 중', title: '세컨브레인', desc: `Plaud 녹음 → Claude 변환 → 옵시디언 위키로 이어지는 팀 지식 시스템. 30억 통합 프로젝트 팀에 사내 최초로 적용해 요구사항 ${F.secondBrain.requirements}, 의사결정 ${F.secondBrain.decisions}을 쌓았습니다.`, badges: ['사내 최초 팀 적용', '운영 중'] },
+  { ...T.kg, year: "'26", key: 'PM × AI 에이전트 게임', image: '/assets/img/work/knellgrave-1.webp', imageAlt: '넬그레이브 게임 화면', eyebrow: `개인 프로젝트 · 프로토타입 ${F.knellgrave.version}`, title: '넬그레이브', desc: '세로형 다크판타지 서바이버 슈팅 게임. 기획·플레이 피드백·아트 디렉팅은 사람이, 코드·테스트·픽셀 아트 생성은 AI가 맡아 1인 개발했습니다.', badges: ['게임', '프로토타입'] },
+  { ...T.ad, year: "'26", key: 'PPT 대신 동작하는 화면', image: '/assets/img/work/admin-generator.webp', imageAlt: '어드민 화면 제너레이터의 화면 목록',  eyebrow: '개인 프로젝트 · 2026.10 · 약 4주', title: '어드민 화면 제너레이터', desc: '요구사항을 넣으면 디자인 시스템 규격대로 어드민 화면과 화면정의서를 만드는 도구. PPT 화면설계서를 대체하는 것이 목표입니다.', badges: ['업무 도구', '사내 파일럿 제안'] },
 ];
 
 const agents = [
@@ -48,14 +48,7 @@ const list = {
 <section class="hero">
   <div class="container">
     <span class="eyebrow">LAB</span>
-    <h1 class="display2">AI로 직접 만들고,<br>조직에 안착시킵니다</h1>
-    <p class="lead">새 기술은 회사와 고객의 문제를 푸는 데 씁니다. 커뮤니티에서 트렌드를 모으고, 직접 써 보며 우리 조건에서 되는 것을 가려내고, 팀에 적용해 숫자로 확인합니다.</p>
-    <ol class="flow flow--plain hero-flow">
-      <li><b>수집</b><span>AI 커뮤니티·워크숍에서 트렌드를 상시 수집</span></li>
-      <li><b>판별</b><span>에이전트 도구와 MCP를 직접 써 보고 되는 것만 고름</span></li>
-      <li><b>안착</b><span>팀 단위로 적용하고 작성 규칙과 템플릿을 표준화</span></li>
-      <li><b>숫자</b><span>작성 시간, 축적 건수로 효과를 확인</span></li>
-    </ol>
+    <h1 class="display2">AI도 먼저 씁니다</h1>
   </div>
 </section>
 
@@ -63,7 +56,6 @@ const list = {
   <div class="container">
     <div class="sh-split">
       <div><span class="eyebrow">PROJECTS</span><h2 class="title1" id="projects-title">AI로 만든 것</h2></div>
-      <div><p>업무 시스템, 사내 도구, 게임까지 성격이 다른 세 가지를 직접 만들었습니다. 공통점은 사람이 문제와 품질 기준을 정하고, AI가 만드는 일을 맡았다는 것입니다.</p></div>
     </div>
     <div class="grid-3">
       ${cards.map(caseCard).join('\n      ')}
@@ -75,7 +67,6 @@ const list = {
   <div class="container">
     <div class="sh-split">
       <div><span class="eyebrow">AGENTS</span><h2 class="title1" id="agents-title">업무용 AI 에이전트 ${F.agents.count}</h2></div>
-      <div><p>2025년 9월부터 직접 설계하고 운영하는 에이전트 팀입니다. 역할별 권한과 금지 규칙을 문서로 정해 두었고, 조사·기획·요구사항 분석·테스트케이스 작성에 씁니다. 에이전트를 누르면 맡은 일을 볼 수 있습니다.</p></div>
     </div>
     <div data-agent-map data-default="bobbi">
       <div class="agent-map">
@@ -91,7 +82,6 @@ const list = {
       </div>
       <div class="agent-archive">
         <div><span class="agent-layer-label">기록 · Hermes</span>${by('archive').map(node).join('')}</div>
-        <p>매니저와 실무 에이전트가 만든 산출물과 결정이 옵시디언 지식 저장소에 쌓이고, 다음 작업을 시작할 때 맥락으로 다시 쓰입니다. 작업을 실행하는 층<span class="nowrap">(OpenClaw, 에이전트 실행 도구)과</span> 지식을 쌓는 층(Hermes, 기록·검색 도구)을 나눠 운영합니다.</p>
       </div>
     </div>
     <div class="agent-detail">
@@ -107,13 +97,12 @@ const list = {
   <div class="container">
     <div class="sh-split">
       <div><span class="eyebrow">PRINCIPLES</span><h2 class="title1" id="principles-title">금융 회사에서<br>AI를 쓰는 원칙</h2></div>
-      <div><p>자동화는 모델 성능보다 경계와 검증 절차를 먼저 정의해야 조직이 받아들인다는 것을 실무에서 배웠습니다.</p></div>
     </div>
     <dl class="rows">
-      <div class="row reveal"><dt>경계</dt><dd class="row-body"><h3>외부망 전용, 개인정보 미취급</h3><p>AI 작업은 외부망에서만 하고, 개인정보는 다루지 않으며, 비식별 자료만 씁니다.</p></dd></div>
-      <div class="row reveal"><dt>검증</dt><dd class="row-body"><h3>실수하면 안 되는 일일수록 원문 대조</h3><p>법률·개인정보 검토는 법제처 데이터를 연결해 원문과 대조하는 방식으로만 씁니다.</p></dd></div>
-      <div class="row reveal"><dt>권한</dt><dd class="row-body"><h3>역할별 권한과 금지 규칙을 문서로</h3><p>에이전트가 늘어나도 책임이 흐려지지 않도록, 누가 무엇을 할 수 있고 하면 안 되는지를 정해 둡니다.</p></dd></div>
-      <div class="row reveal"><dt>확산</dt><dd class="row-body"><h3>혼자 쓰지 않고 팀에 퍼뜨리기</h3><p>사내 스터디 '아이스'(12명), 부서 방문 AI 기초 교육, 기획자 직무교육 강의로 팀의 활용 수준을 함께 올립니다. 요구사항·화면설계·보고자료 템플릿을 표준화해 주간보고 작성 시간을 <span class="nowrap">${F.secondBrain.weekly}</span>으로 줄였습니다.</p></dd></div>
+      <div class="row reveal"><dt>경계</dt><dd class="row-body"><h3>외부망 전용, 개인정보 미취급</h3></dd></div>
+      <div class="row reveal"><dt>검증</dt><dd class="row-body"><h3>실수하면 안 되는 일일수록 원문 대조</h3></dd></div>
+      <div class="row reveal"><dt>권한</dt><dd class="row-body"><h3>역할별 권한과 금지 규칙을 문서로</h3></dd></div>
+      <div class="row reveal"><dt>확산</dt><dd class="row-body"><h3>혼자 쓰지 않고 팀에 퍼뜨리기</h3></dd></div>
     </dl>
     <p class="caption press">더 보기 · ${ext(LINKS.diary, '에이전트 일기')} · ${ext(LINKS.github, 'GitHub')}</p>
   </div>

@@ -52,7 +52,6 @@ function footer() {
         <h2 class="display2">다음 바다도<br>함께 뛰어들어요</h2>
       </div>
       <div class="stack">
-        <p>채용, 협업, 강연 제안 모두 환영합니다.</p>
         <div class="email-copy">
           <code>${EMAIL}</code>
           <button class="btn btn--sm btn--inverse" type="button" data-copy="${EMAIL}" aria-describedby="copy-status">주소 복사</button>
@@ -77,6 +76,7 @@ function footer() {
         <a href="${LINKS.diary}" target="_blank" rel="noopener noreferrer">에이전트 일기</a>
       </div>
     </div>
+    <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span><span data-fit>FINTECH PATHFINDER</span></div>
     <div class="footer-base">
       <span>© 2026 김현규</span>
       <span>디지털금융 PM</span>
@@ -105,13 +105,16 @@ ${p.noindex ? '' : `<meta property="og:url" content="${url}">`}
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>${p.darkHeader ? '\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap">' : ''}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/site.bundle.css">
 <script>document.documentElement.classList.add('js')</script>${p.jsonld ? `\n<script type="application/ld+json">${JSON.stringify(p.jsonld)}</script>` : ''}
 <script src="/assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
+<div class="curtain" aria-hidden="true"></div>
 ${header(p.nav, p.darkHeader)}
 <main id="main" tabindex="-1">
 ${p.body.trim()}
@@ -128,34 +131,43 @@ export function caseCard(c, i = 9) {
   const media = c.image
     ? `<div class="card-media"><img${c.cover ? ' class="is-cover"' : ''} src="${c.image}" alt="${c.imageAlt}" ${load} width="1600" height="1000"></div>`
     : `<div class="card-media card-media--type${c.dark ? ' card-media--dark' : ''}"><span class="big num">${c.big}</span><span class="cap">${c.cap}</span></div>`;
-  const meta = [c.fp ? `<span class="fp-badge" title="First Penguin">FP</span><span class="fp-text">${c.fp}</span>` : '', ...(c.badges || []).map(b => `<span class="badge">${b}</span>`)].join('');
+  const meta = c.fp ? `<span class="fp-badge" title="First Penguin">FP</span><span class="fp-text">${c.fp}</span>` : '';
   return `<a class="card reveal" href="${c.href}">
   ${media}
   <div class="card-body">
-    ${c.eyebrow ? `<span class="card-eyebrow">${c.eyebrow}</span>` : ''}
+    ${c.year ? `<span class="card-eyebrow num">${c.year}</span>` : ''}
     <h3 class="card-title">${c.title}</h3>
-    <p class="card-desc">${c.desc}</p>
+    ${c.key || c.desc ? `<p class="card-desc">${c.key || c.desc}</p>` : ''}
     ${meta ? `<span class="card-meta">${meta}</span>` : ''}
   </div>
 </a>`;
 }
 
+const SHOW = ['결과', '화면', '목표 지표'];
 export function casePage(c) {
+  const key = (c.summary.find(([k]) => k === '결과') || c.summary[c.summary.length - 1])[1];
+  const sec = s => `<section class="case-section reveal">
+    <h2>${s.h}</h2>
+    <div class="case-body">${s.body}</div>
+  </section>`;
+  const shown = c.sections.filter(s => SHOW.includes(s.h));
+  const more = c.sections.filter(s => !SHOW.includes(s.h));
   return `<div class="container">
   <section class="case-hero">
     <a class="text-link back" href="${c.back.href}">${icon.back}${c.back.label}</a>
-    <span class="eyebrow">CASE</span>
-    <span class="case-meta">${c.eyebrow}</span>
+    <span class="case-meta num">${c.eyebrow}</span>
     <h1 class="display2">${c.title}</h1>
-    <p class="lead">${c.lead}</p>
+    <p class="case-key">${key}</p>
   </section>
   <dl class="summary">
     ${c.summary.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n    ')}
   </dl>
-  ${c.sections.map(s => `<section class="case-section reveal">
-    <h2>${s.h}</h2>
-    <div class="case-body">${s.body}</div>
-  </section>`).join('\n  ')}
+  ${shown.map(sec).join('\n  ')}
+  ${more.length ? `<details class="case-more">
+    <summary><span>과정 펼치기</span><i aria-hidden="true"></i></summary>
+    <section class="case-section"><h2>요약</h2><div class="case-body"><p>${c.lead}</p></div></section>
+    ${more.map(sec).join('\n    ')}
+  </details>` : ''}
   <nav class="next-case" aria-label="다른 케이스">
     ${c.prev ? `<a class="prev" href="${c.prev.href}"><span class="k">이전</span><span class="t">${c.prev.title}</span></a>` : ''}
     ${c.next ? `<a class="next" href="${c.next.href}"><span class="k">다음</span><span class="t">${c.next.title}</span></a>` : ''}

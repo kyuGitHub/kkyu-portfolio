@@ -12,13 +12,13 @@ const T = {
 };
 
 const cards = [
-  { ...T.loan, image: '/assets/img/work/loan-toss.webp', imageAlt: '토스 내게 맞는 대출찾기에서 페퍼저축은행 대출로 이어지는 화면',  eyebrow: '2018.08 – 현재 · 초기 주도 → 제휴·운영 총괄', desc: '대출비교 서비스를 초기부터 주도해 월 신용대출을 10억에서 150억으로 키웠고, 토스·카카오페이·카카오뱅크·네이버 등 제휴 10개사의 계약부터 정산까지 총괄합니다.', badges: ['그로스', '제휴', '내부통제'] },
-  { ...T.toss, image: '/assets/img/work/toss-card.webp', imageAlt: '토스 앱 안에서 진행하는 페퍼저축은행 대출 신청 화면: 정보 확인, 조건 확인, 신청 완료', eyebrow: '2026.03 – 2026.06 · 프로젝트 PM', desc: '토스 앱 안에서 페퍼저축은행 대출 신청을 처음부터 끝까지 마치는 웹뷰를 기획했습니다. 준법·정보보호 검토부터 요구사항, WBS까지 맡아 개발을 완료했습니다.', badges: ['제휴', '대출 신청 UX', '규제 반영'] },
-  { ...T.mkt, big: '3~5억<small>/월</small>', cap: `대행사 없이 ${F.marketing.team}이 직접 집행`, eyebrow: '2018.08 – 2019.10 · 광고 운영팀 신설 · 리더', desc: '마케팅 조직이 없던 회사에 광고 운영팀을 0에서 만들고, 채널 효율을 데이터로 증명해 본부 조직으로 승격시켰습니다.', badges: ['조직 구축', '퍼포먼스 마케팅', '인하우스'] },
-  { ...T.bank, image: '/assets/img/work/banking-app.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 메인 화면',  eyebrow: `${F.banking.period} · 서비스기획 PM · 발주자`, desc: `비대면 채널이 없던 저축은행에 회원가입, 비대면 실명확인, 계좌, 이체, 오픈뱅킹, 대출까지 전 범위를 설계했습니다. 예산 ${F.banking.budget}, 조직 <span class="nowrap">${F.banking.team}</span>.`, badges: ['0→1', '발주', '조직 구축'] },
-  { ...T.integ, big: F.integration.budget, cap: `${F.integration.people} · ${F.integration.months} · 진행 중`, eyebrow: '2026.06 – 진행 중 · 제안자 · 발주 총괄 PM', desc: `부서별로 따로 도입된 시스템 4개의 중복 운영을 문제로 정의하고 통합을 직접 제안했습니다. 요구사항 ${F.integration.requirements}을 정리해 공개입찰로 업체를 선정했습니다.`, badges: ['PMO', 'RFP·입찰', 'AI 적용'] },
-  { ...T.data, big: '20→35<small>%</small>', cap: '제품 전체 Retention',  eyebrow: '2021.03 – 2024.12 · CXM팀 신설 · 데이터 플랫폼 리더', desc: `AppsFlyer·Amplitude·Tableau로 이어지는 데이터 파이프라인을 컨설팅 없이 직접 검토·도입·설치·운영했습니다. 망분리 위반으로 보던 클라우드 분석을 사내 첫 사례로 통과시켰고, Retention ${F.data.retention}.`, badges: ['데이터', 'CX', '보안성 심의'] },
-  { ...T.reg, big: '제3안', cap: '준법과 운영의 교착을 합의로 푼 주민번호 수집 최소화', eyebrow: '2025.01 – 현재 · 디지털기획 담당', desc: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템처럼 규제 대응을 화면과 운영 프로세스에 녹였습니다.', badges: ['규제', '준법 협의', '운영 시스템'] },
+  { ...T.loan, year: "'18 –", key: `월 ${F.loan.start} → 최대 ${F.loan.peak}`, image: '/assets/img/work/loan-toss.webp', imageAlt: '토스 내게 맞는 대출찾기에서 페퍼저축은행 대출로 이어지는 화면',  eyebrow: '2018.08 – 현재 · 초기 주도 → 제휴·운영 총괄', desc: '대출비교 서비스를 초기부터 주도해 월 신용대출을 10억에서 150억으로 키웠고, 토스·카카오페이·카카오뱅크·네이버 등 제휴 10개사의 계약부터 정산까지 총괄합니다.', badges: ['그로스', '제휴', '내부통제'] },
+  { ...T.toss, year: "'26", key: '앱을 떠나지 않는 대출 신청', image: '/assets/img/work/toss-card.webp', imageAlt: '토스 앱 안에서 진행하는 페퍼저축은행 대출 신청 화면: 정보 확인, 조건 확인, 신청 완료', eyebrow: '2026.03 – 2026.06 · 프로젝트 PM', desc: '토스 앱 안에서 페퍼저축은행 대출 신청을 처음부터 끝까지 마치는 웹뷰를 기획했습니다. 준법·정보보호 검토부터 요구사항, WBS까지 맡아 개발을 완료했습니다.', badges: ['제휴', '대출 신청 UX', '규제 반영'] },
+  { ...T.mkt, year: "'18 – '19", key: '대행사 없이, 본부 승격', big: '3~5억<small>/월</small>', cap: `대행사 없이 ${F.marketing.team}이 직접 집행`, eyebrow: '2018.08 – 2019.10 · 광고 운영팀 신설 · 리더', desc: '마케팅 조직이 없던 회사에 광고 운영팀을 0에서 만들고, 채널 효율을 데이터로 증명해 본부 조직으로 승격시켰습니다.', badges: ['조직 구축', '퍼포먼스 마케팅', '인하우스'] },
+  { ...T.bank, year: "'19 –", key: `1년 차 MAU ${F.banking.mau}`, image: '/assets/img/work/banking-app.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 메인 화면',  eyebrow: `${F.banking.period} · 서비스기획 PM · 발주자`, desc: `비대면 채널이 없던 저축은행에 회원가입, 비대면 실명확인, 계좌, 이체, 오픈뱅킹, 대출까지 전 범위를 설계했습니다. 예산 ${F.banking.budget}, 조직 <span class="nowrap">${F.banking.team}</span>.`, badges: ['0→1', '발주', '조직 구축'] },
+  { ...T.integ, year: "'26 –", key: '시스템 4 → 1', big: F.integration.budget, cap: `${F.integration.people} · ${F.integration.months} · 진행 중`, eyebrow: '2026.06 – 진행 중 · 제안자 · 발주 총괄 PM', desc: `부서별로 따로 도입된 시스템 4개의 중복 운영을 문제로 정의하고 통합을 직접 제안했습니다. 요구사항 ${F.integration.requirements}을 정리해 공개입찰로 업체를 선정했습니다.`, badges: ['PMO', 'RFP·입찰', 'AI 적용'] },
+  { ...T.data, year: "'21 – '24", key: `Retention ${F.data.retention}`, big: '20→35<small>%</small>', cap: '제품 전체 Retention',  eyebrow: '2021.03 – 2024.12 · CXM팀 신설 · 데이터 플랫폼 리더', desc: `AppsFlyer·Amplitude·Tableau로 이어지는 데이터 파이프라인을 컨설팅 없이 직접 검토·도입·설치·운영했습니다. 망분리 위반으로 보던 클라우드 분석을 사내 첫 사례로 통과시켰고, Retention ${F.data.retention}.`, badges: ['데이터', 'CX', '보안성 심의'] },
+  { ...T.reg, year: "'25 –", key: '준법과 운영 사이의 제3안', big: '제3안', cap: '준법과 운영의 교착을 합의로 푼 주민번호 수집 최소화', eyebrow: '2025.01 – 현재 · 디지털기획 담당', desc: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템처럼 규제 대응을 화면과 운영 프로세스에 녹였습니다.', badges: ['규제', '준법 협의', '운영 시스템'] },
 ];
 
 const list = {
@@ -30,8 +30,7 @@ const list = {
 <section class="hero">
   <div class="container">
     <span class="eyebrow">WORK</span>
-    <h1 class="display2">금융 현장에서 만든 성과</h1>
-    <p class="lead">제품을 기획하는 일과 시장에서 파는 일을 모두 직접 했습니다. 케이스마다 무엇이 문제였고, 어떻게 판단했고, 숫자로 무엇이 바뀌었는지 정리했습니다.</p>
+    <h1 class="display2">먼저 뛰어든 일</h1>
   </div>
 </section>
 <section class="section section--tight" aria-labelledby="cases-title">
@@ -46,12 +45,11 @@ const list = {
   <div class="container">
     <div class="sh-split">
       <div><span class="eyebrow">EARLIER</span><h2 class="title1" id="earlier-title">이전 경력의 주요 작업</h2></div>
-      <div><p>페퍼저축은행 이전에도 금융의 온라인 채널을 처음부터 만드는 일을 해 왔습니다.</p></div>
     </div>
     <dl class="rows">
-      <div class="row reveal"><dt>NH농협캐피탈 · 2013 – 2018</dt><dd class="row-body"><h3>온라인 대출 채널 0→1</h3><p>상담원이 서류를 수작업으로 받던 구조를 신청부터 온라인 계약까지 시스템으로 옮겼습니다. 콜센터 업무량 40% 절감, 월 150억 안정화, 대출 1.7조 성장에 기여했습니다. SK엔카·다나와·첫차 등 자동차금융 플랫폼 제휴 10건 이상을 성사시켰습니다.</p></dd></div>
-      <div class="row reveal"><dt>알프스드림 · 2010 – 2013</dt><dd class="row-body"><h3>신용대출 중개·광고대행 창업</h3><p>20대에 직원 약 15명 조직을 이끌며 영업·상담 콜센터를 직접 운영했습니다. 지식과 경험의 한계로 사업을 정리했고, 이때 배운 "가설을 세우고 실험해 검증하는" 방식이 이후 일의 출발점이 됐습니다.</p></dd></div>
-      <div class="row reveal"><dt>SBI저축은행 · 2007 – 2010</dt><dd class="row-body"><h3>홈페이지 4개 → 1개 통합</h3><p>부서별로 따로 운영되던 사이트 4개를 하나로 통합하는 프로젝트를 총괄했습니다. 기획·개발·운영을 직접 했고, TV·검색광고 등 멀티채널 광고도 운영했습니다.</p></dd></div>
+      <div class="row reveal"><dt>NH농협캐피탈 · 2013 – 2018</dt><dd class="row-body"><h3>온라인 대출 채널 0→1</h3></dd></div>
+      <div class="row reveal"><dt>알프스드림 · 2010 – 2013</dt><dd class="row-body"><h3>신용대출 중개·광고대행 창업</h3></dd></div>
+      <div class="row reveal"><dt>SBI저축은행 · 2007 – 2010</dt><dd class="row-body"><h3>홈페이지 4개 → 1개 통합</h3></dd></div>
     </dl>
   </div>
 </section>
@@ -142,7 +140,7 @@ const integ = {
   body: casePage({
     back, eyebrow: '페퍼저축은행 · 2026.06 – 진행 중',
     title: '부서마다 따로 쓰던 시스템 4개를<br>하나로 묶자고 제안하기',
-    lead: `고객, 상품, 정산 업무가 부서별 시스템에서 중복 운영되는 기술 부채를 문제로 정의하고, 통합을 직접 제안해 예산을 확보했습니다. 지금은 ${F.integration.people} 규모 프로젝트의 총괄 PM입니다.`,
+    lead: `고객, 상품, 정산 업무가 부서별 시스템에서 중복 운영되는 기술 부채를 문제로 정의하고, 통합을 직접 제안해 예산을 확보했습니다. 지금은 ${F.integration.people} 규모 프로젝트의 총괄 PM입니다. 19년 전 첫 프로젝트도 4개를 1개로 합치는 일이었습니다.`,
     summary: [['역할', '제안자 · 발주 총괄 PM'], ['기간', '2026.06 – 진행 중'], ['규모', `${F.integration.people} · ${F.integration.months}`], ['예산', F.integration.budget]],
     sections: [
       { h: '문제', body: '<p>디지털뱅킹, 소비자금융, 오토금융, 주택금융 시스템이 부서별로 따로 도입되면서 고객·상품·정산 업무가 중복으로 운영됐습니다. 서로 다른 언어로 만들어진 시스템이라 유지보수와 인력 비용이 계속 쌓였습니다.</p>' },
