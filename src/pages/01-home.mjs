@@ -11,9 +11,9 @@ const featured = [
 ];
 
 const aiTeaser = [
+  { href: '/ai/project-hub.html', title: '프로젝트 허브', desc: '세컨브레인 · 프로세스 · 화면을 한 앱으로', image: '/assets/img/work/project-hub.webp' },
   { href: '/ai/second-brain.html', title: '세컨브레인', desc: '사내 첫 팀 단위 AI', image: '/assets/img/work/secondbrain-1.webp' },
   { href: '/ai/knellgrave.html', title: '넬그레이브', desc: 'PM × AI 에이전트 게임', image: '/assets/img/work/knellgrave-1.webp' },
-  { href: '/ai/admin-generator.html', title: '어드민 화면 제너레이터', desc: '요구사항에서 화면까지', image: '/assets/img/work/admin-generator.webp' },
 ];
 // Manifesto: every word fills grey -> ice as it scrolls past
 const manifesto = '아무도 하지 않은 일은 숫자로 증명합니다. 길이 증명되기 전에 먼저 해 보고, 뒤따를 길을 냅니다.';

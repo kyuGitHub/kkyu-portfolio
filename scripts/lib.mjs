@@ -35,6 +35,7 @@ export const STAMPS = {
   '/assets/img/work/knellgrave-1.webp': "'26 KNELLGRAVE",
   '/assets/img/work/admin-generator.webp': "'26 ADMIN GENERATOR",
   '/assets/img/work/project-hub.webp': "'26 PROJECT HUB",
+  '/assets/img/work/process-design.webp': "'26 PROCESS",
 };
 const SCREENS = new Set(['/assets/img/work/secondbrain-1.webp', '/assets/img/work/admin-generator.webp']);
 export const stamp = src => STAMPS[src] ? `<span class="stamp${SCREENS.has(src) ? ' stamp--screen' : ''}" aria-hidden="true">${SCREENS.has(src) ? 'SCREEN · ' + STAMPS[src].replace(/^'\d\d /, '') : STAMPS[src]}</span>` : '';
@@ -51,6 +52,7 @@ export const CASE_IMG = {
   '/ai/knellgrave.html': '/assets/img/work/knellgrave-1.webp',
   '/ai/admin-generator.html': '/assets/img/work/admin-generator.webp',
   '/ai/project-hub.html': '/assets/img/work/project-hub.webp',
+  '/ai/process-design.html': '/assets/img/work/process-design.webp',
 };
 export const ext = (href, label) => `<a class="text-link" href="${href}" target="_blank" rel="noopener noreferrer">${label}${icon.out}</a>`;
 

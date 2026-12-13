@@ -67,6 +67,11 @@
   "hub": {
     "screen": "1~3분",
     "axes": "3개 축",
-    "designSystems": "3종"
+    "designSystems": "3종",
+    "featureUnits": "307개",
+    "processDocs": "23건",
+    "adoptGoal": "70% 이상",
+    "reportGoal": "30분 이내",
+    "pmGoal": "2시간 이내"
   }
 }
