@@ -79,5 +79,10 @@
   },
   "regulation": {
     "csStaff": "4명 → 2명"
+  },
+  "toss": {
+    "steps": "5단계",
+    "certs": "3종",
+    "certList": "토스 · 네이버 · PASS"
   }
 }

@@ -185,7 +185,7 @@ export function casePage(c) {
   const sec = s => `<section class="case-section reveal${s.h === '배운 점' ? ' case-section--lesson' : ''}">
     <h2>${s.h}</h2>
     <div class="case-body">${dedupe(noShots(s.body))}</div>
-    ${(() => { const b = noShots(s.body); const re = /<strong>([^<]{1,24})<\/strong>/g; let m; while ((m = re.exec(b)) && !/\d/.test(m[1])); if (!m || s.h === '배운 점') return ''; const before = b.slice(0, m.index); const h = [...before.matchAll(/<h3>(.*?)<\/h3>/g)].pop(); const cap = h ? strip(h[1]).replace(/^\d+\.\s*/, '') : s.h; return `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span><span class="ca-k">${cap}</span></aside>`; })()}
+    ${(() => { const b = noShots(s.body); const re = /<strong>([^<]{1,24})<\/strong>/g; let m; while ((m = re.exec(b)) && !/\d/.test(m[1])); if (!m || s.h === '배운 점' || b.includes('class="results')) return ''; const before = b.slice(0, m.index); const h = [...before.matchAll(/<h3>(.*?)<\/h3>/g)].pop(); const cap = h ? strip(h[1]).replace(/^\d+\.\s*/, '') : s.h; return `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span><span class="ca-k">${cap}</span></aside>`; })()}
   </section>`;
   const shown = c.sections.filter(s => !FOLD.includes(s.h) && s.h !== '화면');
   const more = [];

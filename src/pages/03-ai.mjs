@@ -17,9 +17,9 @@ const cards = [
 ];
 
 const makes = [
-  { href: T.kg.href, year: "'26", title: '넬그레이브', desc: '기획·플레이 피드백·아트 디렉팅은 사람이, 코드·테스트·픽셀 아트는 AI가 맡아 1인 개발한 세로형 다크판타지 서바이버 슈팅 게임', tag: `게임 · ${F.knellgrave.version}`, image: '/assets/img/work/knellgrave-1.webp' },
   { href: LINKS.diary, ext: true, year: "'26 –", title: '에이전트 일기', desc: '빌더 에이전트 누렁이가 만들고 매일 갱신하는 사이트. 에이전트들이 하루 동안 한 일을 일기로 남깁니다', tag: '웹 · 매일 갱신', image: '/assets/img/work/agent-diary.webp' },
   { href: '/ai/second-brain.html', year: "'26", title: '지식 그래프 뷰어', desc: '세컨브레인 노트 사이의 관계를 2D·3D 그래프와 요구사항 표로 보여 주는 웹 뷰어. Claude Code와 함께 이틀 만에 만들었습니다', tag: '웹 · 보기 6가지', image: '/assets/img/work/secondbrain-2.webp' },
+  { href: T.kg.href, year: "'26", title: '넬그레이브', desc: '기획·플레이 피드백·아트 디렉팅은 사람이, 코드·테스트·픽셀 아트는 AI가 맡아 1인 개발한 세로형 다크판타지 서바이버 슈팅 게임', tag: `게임 · ${F.knellgrave.version}`, image: '/assets/img/work/knellgrave-1.webp' },
 ];
 
 const agents = [
@@ -117,6 +117,14 @@ const list = {
       <figure class="lab-bento-b"><img src="/assets/img/work/hub-app.webp" alt="프로젝트 허브에서 만든 한도 조회 결과와 약관 동의 앱 화면 (샘플 데이터)" loading="lazy" width="1600" height="1000"><figcaption><span class="mono-label">APP</span>한도 조회 · 약관 동의</figcaption></figure>
       <figure class="lab-bento-c"><img src="/assets/img/work/hub-editor.webp" alt="화면을 말로 고치는 프로젝트 허브 편집 모드 (샘플 데이터)" loading="lazy" width="1600" height="1000"><figcaption><span class="mono-label">EDIT</span>말로 고치는 편집 모드</figcaption></figure>
       <p class="lab-bento-note">프로젝트 허브 데모 모드에서 찍은 실제 화면입니다. 이름·금액은 샘플 데이터입니다.</p>
+    </div>
+    <div class="lab-goals reveal" aria-label="프로젝트 허브 도입 목표">
+      <p class="lab-goals-h"><span class="mono-label">GOALS</span>도입 목표 · 2026.11 개발 중이라 아직 실측 전입니다</p>
+      <dl>
+        <div><dt>${F.hub.adoptGoal}</dt><dd>AI 발견사항 채택률</dd></div>
+        <div><dt>${F.hub.reportGoal}</dt><dd>감리·검수 증적 보고서 생성</dd></div>
+        <div><dt>${F.hub.pmGoal}</dt><dd>산출물 1종 검증에 드는 PM 시간</dd></div>
+      </dl>
     </div>
     <p class="lab-verify reveal"><span class="mono-label">CROSS-CHECK</span>요구사항에 없는 화면, 화면에 빠진 프로세스처럼 세 축 사이에 어긋난 곳을 AI가 찾아냅니다. 이 기록이 감리·검수 증적이 됩니다.</p>
   </div>
