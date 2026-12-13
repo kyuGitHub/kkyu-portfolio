@@ -4,10 +4,10 @@ import { F, icon, LINKS, stamp } from '../../scripts/lib.mjs';
 const featured = [
   { href: '/work/loan-comparison.html', org: '페퍼저축은행', type: 'Growth', big: '대출비교', bigWord: true, unit: `제휴 ${F.loan.partners} 계약·운영`, image: '/assets/img/thumb/loan-comparison.webp', imageAlt: '토스에서 페퍼저축은행 대출로 이어지는 화면', title: '대출비교 신사업', desc: `월 ${F.loan.start}에서 ${F.loan.peak}으로`, fp: '0→1' },
   { href: '/work/data-cx.html', org: '페퍼저축은행', type: 'Data', big: '데이터 CX', bigWord: true, unit: `행동 이벤트 ${F.data.events}개 설계`, image: '/assets/img/work/cover-data.webp', imageAlt: '행동 데이터 이벤트를 점으로 표현한 커버', cover: true, title: '데이터 파이프라인', desc: '사내 첫 클라우드 분석', fp: '사내 최초' },
-  { href: '/work/system-integration.html', org: '페퍼저축은행', type: 'System', big: '통합시스템', bigWord: true, unit: `예산 ${F.integration.budget} 확보`, image: '/assets/img/work/cover-integration.webp', imageAlt: '시스템 4개가 하나로 합쳐지는 커버', cover: true, title: '통합시스템 PM', desc: `${F.integration.budget} · ${F.integration.people} · 진행 중` },
-  { href: '/work/mobile-banking.html', org: '페퍼저축은행', type: '0→1', big: '모바일뱅킹', bigWord: true, unit: '비대면 채널 0→1', image: '/assets/img/thumb/mobile-banking.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 화면', title: '차세대 모바일뱅킹', desc: '비대면 채널 0→1', fp: '0→1' },
-  { href: '/work/toss-webview.html', org: '페퍼저축은행 × 토스', type: 'Partnership', unit: '토스 앱 안에서 대출 신청 완결', image: '/assets/img/thumb/toss-webview.webp', imageAlt: '토스 앱 안에서 열리는 페퍼저축은행 대출 신청 화면', title: '웹뷰인토스 대출신청' },
-  { href: '/work/inhouse-marketing.html', org: '페퍼저축은행', type: 'Marketing', unit: `${F.marketing.spend} 직접 집행`, image: '/assets/img/thumb/inhouse-marketing.webp', imageAlt: '네온 골목에 선 젊은 마케팅 팀', title: '인하우스 광고 운영팀 0→1', fp: '0→1' },
+  { href: '/work/system-integration.html', org: '페퍼저축은행', type: 'Build', big: '통합시스템', bigWord: true, unit: `예산 ${F.integration.budget} 확보`, image: '/assets/img/work/cover-integration.webp', imageAlt: '시스템 4개가 하나로 합쳐지는 커버', cover: true, title: '통합시스템 PM', desc: `${F.integration.budget} · ${F.integration.people} · 진행 중` },
+  { href: '/work/mobile-banking.html', org: '페퍼저축은행', type: 'Build', big: '모바일뱅킹', bigWord: true, unit: '비대면 채널 0→1', image: '/assets/img/thumb/mobile-banking.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 화면', title: '차세대 모바일뱅킹', desc: '비대면 채널 0→1', fp: '0→1' },
+  { href: '/work/toss-webview.html', org: '페퍼저축은행 × 토스', type: 'Growth', unit: '토스 앱 안에서 대출 신청 완결', image: '/assets/img/thumb/toss-webview.webp', imageAlt: '토스 앱 안에서 열리는 페퍼저축은행 대출 신청 화면', title: '웹뷰인토스 대출신청' },
+  { href: '/work/inhouse-marketing.html', org: '페퍼저축은행', type: 'Growth', unit: `${F.marketing.spend} 직접 집행`, image: '/assets/img/thumb/inhouse-marketing.webp', imageAlt: '네온 골목에 선 젊은 마케팅 팀', title: '인하우스 광고 운영팀 0→1', fp: '0→1' },
 ];
 
 const aiTeaser = [
@@ -31,9 +31,10 @@ export default {
   <img class="kv-bg" src="/assets/img/fp/penguin-hero-960.webp" srcset="/assets/img/fp/penguin-hero-960.webp 960w, /assets/img/fp/penguin-hero.webp 1536w" sizes="100vw" alt="" width="1536" height="864" fetchpriority="high">
   <div class="container kv-top">
     <div class="kv-intro">
-      <p class="kv-name">김현규</p>
+      <p class="kv-name">김현규 <span>· ${F.career.years} 차 · ${F.role}</span></p>
       <h1 class="kv-title" id="hero-title">먼저 뛰어드는<br>디지털금융 PM</h1>
-      <a class="btn-box kv-cta" href="#work">대표 작업 보기 ↓</a>
+      <p class="kv-sub">대출·수신·모바일뱅킹, 토스·카카오 제휴 채널을 기획하고 운영합니다.</p>
+      <div class="kv-ctas"><a class="btn-box kv-cta" href="#work">대표 작업 보기 ↓</a><a class="btn-box kv-cta kv-cta--ghost" href="mailto:hukami6472@gmail.com">메일 보내기 ↗</a></div>
     </div>
   </div>
   <div class="kv" aria-hidden="true">
@@ -44,7 +45,7 @@ export default {
     <ul class="kv-proof" role="list" aria-label="대표 성과">
       <li><b class="num">${F.loan.peak}</b><span>대출비교 월 최대</span></li>
       <li><b class="num">${F.banking.mau}</b><span>모바일뱅킹 1년 차 MAU</span></li>
-      <li><b class="num">4→1</b><span>통합시스템 PM</span></li>
+      <li><b class="num">${F.integration.budget}</b><span>통합시스템 4→1 제안·예산 확보</span></li>
     </ul>
   </div>
 </section>
@@ -55,7 +56,7 @@ export default {
   <div class="container">
     <div class="feat-head">
       <h2 class="statement" id="work-title">금융의 새 채널을<br>먼저 열어 온 기록.</h2>
-      <a class="feat-all" href="/work.html"><span class="mono-label">FEATURED WORK</span><span class="feat-all-t">케이스 7건 · Work 전체 보기 ${icon.out}</span></a>
+      <a class="feat-all" href="/work.html"><span class="mono-label">FEATURED WORK</span><span class="feat-all-t">Work 전체 7건 보기 ${icon.out}</span></a>
     </div>
     <div class="feat-grid">
       ${featured.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
@@ -66,7 +67,7 @@ export default {
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type} <span aria-hidden="true">↗</span></span></span>
       </a>`).join('\n      ')}
     </div>
-    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">나머지 케이스 1건 더 보기 →</a></div>
+    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">규제 대응 케이스까지 Work 전체 보기 →</a></div>
   </div>
 </section>
 

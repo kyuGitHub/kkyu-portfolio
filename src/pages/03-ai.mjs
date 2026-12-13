@@ -71,8 +71,8 @@ const list = {
   <div class="container">
     <dl class="lab-stats">
       <div><dt>${F.secondBrain.minutes}</dt><dd>회의록 작성 시간</dd></div>
-      <div><dt>${F.hub.screen}</dt><dd>회의 전 화면 한 장</dd></div>
-      <div><dt>${F.agents.count}</dt><dd>역할을 나눈 업무용 에이전트</dd></div>
+      <div><dt>${F.secondBrain.requirements}</dt><dd>통합시스템 ${F.integration.people} 프로젝트 요구사항 추적</dd></div>
+      <div><dt>${F.secondBrain.weekly}</dt><dd>주간보고 작성 시간</dd></div>
     </dl>
   </div>
 </section>

@@ -2047,3 +2047,12 @@ img[src*="process-design"] { filter: none !important; }
 .lab-ax-media img[src*="hub-"] { filter: none; }
 img[src*="/hub-"] { filter: none; }
 @media (max-width: 760px) { .lab-bento { grid-template-columns: 1fr; } .lab-bento-a { grid-row: auto; } .lab-bento-a img { position: static; aspect-ratio: 16 / 10; } }
+
+/* R1: hero identity line + dual CTA + stronger proof */
+.kv-sub { margin: 14px 0 0; max-width: 30rem; color: rgba(255,255,255,.82); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.55; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.kv-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.kv-ctas .kv-cta { margin-top: 0; }
+.kv-cta--ghost { background: transparent; border-color: rgba(255,255,255,.4); }
+.kv-name span { color: rgba(255,255,255,.75); }
+.kv-foot .kv-proof span { color: rgba(255,255,255,.82); }
+.kv-foot .kv-proof b { text-shadow: 0 2px 16px rgba(0,0,0,.35); }
