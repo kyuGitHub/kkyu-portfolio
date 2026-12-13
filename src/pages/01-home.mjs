@@ -6,8 +6,8 @@ const featured = [
   { href: '/work/mobile-banking.html', org: '페퍼저축은행', type: '0→1', big: F.banking.mau, unit: '1년 차 MAU', image: '/assets/img/thumb/mobile-banking.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 화면', title: '차세대 모바일뱅킹', desc: '비대면 채널 0→1', fp: '0→1' },
   { href: '/work/data-cx.html', org: '페퍼저축은행', type: 'Data', big: '432', unit: '행동 이벤트 설계', image: '/assets/img/work/cover-data.webp', imageAlt: '행동 데이터 이벤트를 점으로 표현한 커버', cover: true, title: '데이터 파이프라인', desc: '사내 첫 클라우드 분석', fp: '사내 최초' },
   { href: '/work/system-integration.html', org: '페퍼저축은행', type: 'System', big: '4→1', unit: '시스템 통합', image: '/assets/img/work/cover-integration.webp', imageAlt: '시스템 4개가 하나로 합쳐지는 커버', cover: true, title: '통합시스템 PM', desc: `${F.integration.budget} · ${F.integration.people} · 진행 중` },
-  { href: '/ai/second-brain.html', org: 'AI Lab', type: 'AI', image: '/assets/img/work/secondbrain-1.webp', imageAlt: '세컨브레인 지식 그래프 화면', title: '세컨브레인', desc: '사내 첫 팀 단위 AI', fp: '사내 최초' },
-  { href: '/ai/admin-generator.html', org: 'AI Lab', type: 'AI', image: '/assets/img/work/admin-generator.webp', imageAlt: '어드민 화면 제너레이터 화면 목록', title: '어드민 화면 제너레이터', desc: '요구사항에서 화면까지' },
+  { href: '/ai/second-brain.html', org: 'AI Lab', type: 'AI', image: '/assets/img/work/secondbrain-1.webp', imageAlt: '세컨브레인 지식 그래프 화면', shot: true, title: '세컨브레인', desc: '사내 첫 팀 단위 AI', fp: '사내 최초' },
+  { href: '/ai/admin-generator.html', org: 'AI Lab', type: 'AI', image: '/assets/img/work/admin-generator.webp', imageAlt: '어드민 화면 제너레이터 화면 목록', shot: true, title: '어드민 화면 제너레이터', desc: '요구사항에서 화면까지' },
 ];
 
 export default {
@@ -59,7 +59,7 @@ export default {
     </div>
     <div class="feat-grid">
       ${featured.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
-        <figure class="feat-media${c.cover ? ' is-cover' : ''}">
+        <figure class="feat-media${c.cover ? ' is-cover' : ''}${c.shot ? ' is-shot' : ''}">
           <img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000">
           ${c.big ? `<span class="feat-num num${c.bigWord ? " feat-num--word" : ""}">${c.big}${c.unit ? `<small>${c.unit}</small>` : ''}</span>` : ''}
         </figure>

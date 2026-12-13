@@ -57,7 +57,7 @@ const list = {
     </div>
     <div class="feat-grid">
       ${cards.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
-        <figure class="feat-media"><img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000"></figure>
+        <figure class="feat-media${/knellgrave/.test(c.image) ? "" : " is-shot"}"><img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000"></figure>
         <span class="feat-cap"><span class="feat-client">${c.year}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.key}</span></span>
       </a>`).join('\n      ')}
     </div>

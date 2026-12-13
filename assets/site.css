@@ -1072,3 +1072,143 @@ body:has([data-kv-pin]) .header-tag { visibility: hidden; }
   animation: fx-ripple 1.6s cubic-bezier(.16,1,.35,1) forwards; animation-delay: var(--rd, 0s); opacity: 0; }
 @keyframes fx-ripple { from { width: 8px; height: 8px; opacity: .95; } to { width: calc(var(--rs, 18) * 24px); height: calc(var(--rs, 18) * 24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce), (hover: none) { .fx-glare, .fx-ripple { display: none; }  }
+
+/* ===================== v8 · DEEP DIVE =====================
+   One idea drives everything: the first penguin dives, and the page gets deeper as you scroll.
+   Surface charcoal -> abyss blue (body colour follows --d, the scroll depth 0..1).
+   Ice white is the only light; orange is kept for the film date stamps. */
+:root {
+  --sea-0: #16191b; --sea-1: #0d1b22; --sea-2: #050f15;
+  --ice: #dff4f7; --ice-2: #9fd3dd; --ice-line: rgba(159,211,221,.18);
+  --text-meta: #a7b3b8;
+  --wds-label-alternative: rgba(223,244,247,.6);
+  --wds-line-normal: rgba(159,211,221,.16); --wds-line-neutral: rgba(159,211,221,.11);
+  --ease-s: cubic-bezier(.16,1,.3,1);
+  --d: 0;
+}
+html { background: var(--sea-2); }
+body { background: color-mix(in oklab, var(--sea-2) calc(var(--d) * 100%), var(--sea-0)); }
+@supports not (background: color-mix(in oklab, red, blue)) { body { background: linear-gradient(var(--sea-0), var(--sea-1) 40%, var(--sea-2)); } }
+/* surfaces let the water show through */
+.site-footer, .cta, .section--dark, .fp-photo, .kv-hero { background: transparent; }
+.card, .card--filled, .flow li, .layer, .merge-from li, .agent-node, .tl-item, .ice .tl-item { background: rgba(159,211,221,.04); }
+.feat-media, .proof-item, .wl-preview, .hs-frame img, .js .hs.is-h .hs-frame { background: var(--sea-1); }
+.site-header.scrolled, .site-header.is-dark.scrolled { background: rgba(8,18,24,.62); }
+.kv-hero::before { background: linear-gradient(180deg, rgba(22,25,27,.6), rgba(22,25,27,.1) 45%, rgba(13,27,34,.85)); }
+.progress, .kv-step-bar::after { background: var(--ice); }
+.progress { height: 1px; box-shadow: 0 0 8px rgba(159,211,221,.8); }
+.depth { color: var(--ice-2); mix-blend-mode: normal; filter: none; }
+.depth-line { opacity: .5; }
+
+/* light from above: a faint caustic shimmer on the upper half of every page */
+body::before { content: ""; position: fixed; inset: 0 0 40% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 50% at 30% -10%, rgba(159,211,221,calc(.10 - var(--d) * .1)), transparent 70%),
+              radial-gradient(40% 40% at 80% -5%, rgba(223,244,247,calc(.06 - var(--d) * .06)), transparent 70%); }
+body { position: relative; isolation: isolate; }
+
+/* Type: two steps only — very large display, small mono labels */
+.statement, .sh-row .title1, .sh-split .title1, .section .title1, .hs-title {
+  font-weight: 800; letter-spacing: -0.05em; line-height: 1.04; word-break: keep-all; }
+.statement { font-size: clamp(32px, 4.2vw, 72px); }
+.sh-row .title1, .sh-split .title1, .section .title1 { font-size: clamp(30px, 3.6vw, 60px); }
+.kv-title { font-weight: 800; letter-spacing: -0.05em; font-size: clamp(40px, 4.6vw, 80px); line-height: 1.02; }
+.mono, .mono-label, .eyebrow, .wl-row--head { color: var(--ice-2); letter-spacing: .14em; }
+.mono-label::before { background: var(--ice); box-shadow: 0 0 6px var(--ice-2); }
+.feat-client, .feat-type, .hs-client, .case-meta { letter-spacing: .02em; }
+::selection { background: var(--ice); color: var(--sea-2); }
+
+/* Glacier: the ice sections become lit water, not a light page (no more grey header over mint) */
+.section--ice, .ice {
+  color-scheme: dark; color: var(--ice); position: relative; isolation: isolate;
+  background: linear-gradient(180deg, rgba(159,211,221,.10), rgba(159,211,221,.03) 60%, transparent);
+  border-top: 1px solid var(--ice-line);
+  --wds-black: var(--ice); --wds-white: var(--sea-1); --wds-label-strong: var(--ice); --wds-label-normal: #cfe4e8; --wds-label-neutral: rgba(223,244,247,.78);
+  --wds-line-strong: rgba(159,211,221,.4); --wds-line-normal: var(--ice-line); --wds-line-neutral: rgba(159,211,221,.1);
+  --wds-bg-normal: transparent; --wds-bg-alternative: rgba(159,211,221,.05); --surface-media: var(--sea-1); --text-meta: var(--ice-2);
+  --wds-gray-99: rgba(159,211,221,.05); --wds-gray-80: #6f8f96; --wds-gray-10: var(--ice);
+}
+.ice::before { content: ""; position: absolute; inset: 0 0 auto; height: 60%; z-index: -1; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(100deg, transparent 0 80px, rgba(223,244,247,.035) 80px 140px, transparent 140px 260px);
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.philo-word { color: transparent; -webkit-text-stroke: 1.5px var(--ice); text-shadow: 0 0 40px rgba(159,211,221,.25); }
+.philo-main .statement, .philo-hl dt, .philo-hl dd, .principles .rows .row dd { color: var(--ice); }
+.philo-side { color: #b9cdd2; }
+.btn-box--dark { background: var(--ice); color: var(--sea-2); }
+.btn-box--dark:hover { background: #fff; }
+.ice .timeline { background: var(--ice-line); border-color: var(--ice-line); }
+.ice .tl-year { color: #5f7f86; }
+.ice .tl-item--seed .tl-year { color: var(--ice); }
+.ice .tl-item--payoff, .tl-item--payoff { background: var(--ice); }
+.ice .tl-item--payoff .tl-year, .ice .tl-item--payoff .tl-title { color: var(--sea-2); }
+.ice .tl-item--payoff .tl-sub { color: #35535a; }
+.ice .fp-badge, .fp-badge { background: var(--ice); color: var(--sea-2); }
+.ice .tl-item--payoff .fp-badge { background: var(--sea-2); color: var(--ice); }
+.agent-node[aria-pressed="true"] { background: var(--ice); }
+.agent-node[aria-pressed="true"] .an-name, .agent-node[aria-pressed="true"] .an-role { color: var(--sea-2); }
+a.wl-row::before { background: var(--ice); }
+a.wl-row.is-hover { color: var(--sea-2); }
+
+/* Media: one treatment. Photos get a cold grade + grain; screenshots sit framed on deep water */
+.feat-media img, .proof-item img, .card-media img { filter: saturate(.92) contrast(1.03); }
+.feat-media::before, .proof-item::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--kv-grain); opacity: .08; mix-blend-mode: overlay; }
+.feat-media.is-shot { display: grid; place-items: center; padding: clamp(18px, 3vw, 44px); background: radial-gradient(90% 70% at 50% 0%, rgba(159,211,221,.16), transparent 70%), var(--sea-1); }
+.feat-media.is-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 4px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(159,211,221,.14); }
+.feat-item:hover .feat-media.is-shot img { transform: translateY(-6px) scale(1.01); }
+.feat-media::after { background: linear-gradient(transparent, rgba(5,15,21,.5)); }
+
+/* Featured grid: tighter rhythm, the numbers own the cards */
+.feat-num { text-shadow: 0 0 40px rgba(5,15,21,.6); }
+.feat-cap { padding-top: 14px; border-top: 1px solid transparent; }
+.feat-title { letter-spacing: -0.035em; font-weight: 800; }
+.feat-more { border-top-color: var(--ice-line); }
+.feat-count { font: 900 clamp(64px, 9vw, 160px)/.8 'Archivo', var(--wds-font); font-stretch: 112%; color: transparent; -webkit-text-stroke: 1px var(--ice-2); }
+
+/* Contact: the bottom of the dive — a single shaft of light instead of stage beams */
+.cta { background: radial-gradient(50% 60% at 50% 120%, rgba(159,211,221,.12), transparent 70%); }
+.cta-beams { opacity: .45; background:
+  linear-gradient(90deg, transparent 47%, rgba(223,244,247,.14) 50%, transparent 53%),
+  radial-gradient(40% 35% at 50% 50%, rgba(159,211,221,.14), transparent 70%); filter: blur(18px); }
+.cta-title { letter-spacing: -0.05em; }
+.cta:hover .cta-title { text-shadow: 0 0 30px rgba(159,211,221,.45); }
+.btn-box { border-radius: 999px; padding-inline: 20px 18px; background: rgba(223,244,247,.1); border: 1px solid rgba(223,244,247,.18); }
+.btn-box:hover { background: var(--ice); color: var(--sea-2); border-color: var(--ice); }
+.btn-box--dark { border-color: var(--ice); }
+
+/* Footer: the echo wordmark is shown whole, as an outline resting on the sea floor */
+.footer-grid { border-top: 1px solid var(--ice-line); padding-top: 48px; }
+.footer-echo { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; margin: 8px 0 24px; line-height: .9; }
+.footer-echo span { margin: 0 auto; filter: none; transform: none !important; }
+.footer-echo span:nth-child(1) { background: none; color: transparent; -webkit-text-stroke: 1px rgba(159,211,221,.55); }
+.footer-echo span:nth-child(n+2) { display: none; }
+.footer-nav a:hover { color: var(--ice); }
+
+/* Case pages: bigger cover, framed strip, ice bars */
+.hs-cover { width: min(520px, 82vw); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+.hs-stats dt { font: 900 clamp(26px, 2.4vw, 40px)/1 'Archivo', var(--wds-font); font-stretch: 112%; letter-spacing: -0.03em; }
+.case-key { color: var(--ice); }
+@media (min-width: 1024px) {
+  .js .hs.is-h .hs-intro { width: 42vw; }
+  .js .hs.is-h .hs-frame { background: radial-gradient(80% 60% at 50% 0%, rgba(159,211,221,.12), transparent 70%), var(--sea-1); padding: 4vh 2vw; }
+  .js .hs.is-h .hs-frame img { height: 100%; object-fit: contain; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); border-radius: 4px; }
+  .js .hs.is-h .hs-progress::after { background: var(--ice); }
+}
+.growth-bar { background: var(--ice); box-shadow: 0 0 12px rgba(159,211,221,.5); }
+.case-more { border-top-color: var(--ice-line); }
+
+/* Work + AI mega titles */
+.mega { font-weight: 800; letter-spacing: -0.06em; }
+.mega sup { color: var(--ice-2); }
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+/* proof: white screenshots framed on deep water instead of bright blocks */
+.proof-item { padding: clamp(16px, 2.4vw, 36px) clamp(16px, 2.4vw, 36px) 0; background: radial-gradient(90% 70% at 50% 0%, rgba(159,211,221,.16), transparent 70%), var(--sea-1); }
+.proof-item img { border-radius: 4px 4px 0 0; box-shadow: 0 0 0 1px rgba(159,211,221,.14); filter: brightness(.9) saturate(.9); }
+.proof-item::after { background: linear-gradient(transparent 35%, rgba(5,15,21,.92)); }
+/* timeline on glacier: hairline cells, no tinted slab */
+.ice .timeline { background: transparent; border: 0; gap: 0; }
+.ice .tl-item { background: transparent; box-shadow: inset -1px -1px 0 var(--ice-line); }
+.ice .tl-item--payoff { background: var(--ice); }
+.ice .timeline { box-shadow: inset 1px 1px 0 var(--ice-line); }
+.hs-frame img { filter: brightness(.94); }

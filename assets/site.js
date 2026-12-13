@@ -243,6 +243,7 @@
     var v = Math.max(-1, Math.min(1, vel / 60));
     root.style.setProperty('--vel', Math.abs(v).toFixed(3));
     root.style.setProperty('--vel-s', v.toFixed(3));
+    root.style.setProperty('--d', p.toFixed(3));
     prog.style.setProperty('--p', p.toFixed(4));
     depth.style.setProperty('--p', p.toFixed(4));
     depthV.textContent = Math.round(p * 120) + 'm';
@@ -458,5 +459,27 @@
       var cl = -(parseFloat(clip.style.left) || 0); h.style.setProperty('--mx', ((p[0] + cl) / clip.clientWidth * 100).toFixed(1) + '%'); h.style.setProperty('--my', ((p[1] + 160) / (b.height + 320) * 100).toFixed(1) + '%');
       var now = performance.now(); if (now - last > 380) { last = now; ripple(p[0], p[1]); }
     });
+  });
+})();
+
+/* v8 · smooth dive: inertial scrolling on mouse/trackpad only (touch and reduced motion keep native scroll) */
+(function () {
+  if (!window.Lenis) return;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (RM || !FINE) return;
+  var lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
+  window.__lenis = lenis;
+  var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    var h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--web-header-h')) || 56;
+    lenis.scrollTo(el, { offset: -h, duration: 1.4 });
+    history.replaceState(null, '', '#' + id);
   });
 })();
