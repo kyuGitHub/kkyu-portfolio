@@ -1,5 +1,13 @@
 // KKYU portfolio — small progressive enhancements. Every page reads fine without this file.
 (function () {
+  // Case headers: wait for the web font (max 1.2s) so the title doesn't rewrap and shift the page
+  (function () {
+    var d = document.documentElement, t = document.querySelector('.ch-title');
+    var ok = function () { d.classList.add('fonts-ok'); };
+    if (!t || !document.fonts || !document.fonts.load) return ok();
+    setTimeout(ok, 1200);
+    document.fonts.load('700 40px Pretendard', t.textContent).then(ok, ok);
+  })();
   // Sticky header: translucent after scrolling
   var header = document.querySelector('.site-header');
   var kvHero = document.querySelector('.kv-hero');
@@ -158,6 +166,8 @@
   if (!RM) { add('grain').setAttribute('aria-hidden', 'true'); }
   var prog = add('progress'); prog.setAttribute('aria-hidden', 'true');
   var depth = add('depth'); depth.setAttribute('aria-hidden', 'true');
+  // Phones: the depth chip shows only while scrolling, so it never sits on text at rest
+  var depthIdle; window.addEventListener('scroll', function () { depth.classList.add('is-scrolling'); clearTimeout(depthIdle); depthIdle = setTimeout(function () { depth.classList.remove('is-scrolling'); }, 1200); }, { passive: true });
   depth.innerHTML = '<span>DEPTH</span><span class="depth-line"></span><span class="depth-v">0m</span>';
   var depthV = depth.querySelector('.depth-v');
   // The dive: two fixed water layers crossfade (compositor only) and the gauge steps section by section

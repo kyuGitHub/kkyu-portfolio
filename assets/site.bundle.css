@@ -2543,3 +2543,20 @@ html { overflow-x: clip; }
 /* Agent archive: no plate inside a plate */
 .agent-archive { background: none !important; border-radius: 0 !important; border-top: 1px solid rgba(223,244,247,.14); padding: 24px 0 0 !important; }
 .agent-archive .agent-node { border-color: rgba(223,244,247,.18) !important; background: transparent !important; }
+
+/* ===== R10b: Awwwards R8 + recruiter R8 ===== */
+/* No reflow when Pretendard arrives: case header waits for the font (JS caps the wait at 1.2s) */
+.js:not(.fonts-ok) header.ch { visibility: hidden; }
+/* Case fold at every width: title → role/lead/key number → cover */
+header.ch { display: flex; flex-direction: column; }
+header.ch > .ch-info { order: 1; }
+header.ch > .container:has(.ch-cover) { order: 2; margin-top: clamp(28px, 4vw, 64px); }
+@media (max-width: 1023px) {
+  header.ch > .ch-info { margin-top: 20px; }
+  header.ch .ch-info .ch-credits { order: -1; }
+  header.ch .ch-info { display: flex !important; flex-direction: column; gap: 18px; }
+}
+@media (max-width: 1023px) { .depth > .depth-v { transition: opacity .3s; } .depth:not(.is-scrolling) > .depth-v { opacity: 0; } }
+/* UI/UX R8: 44px targets for links inside lists and the About timeline; visible start bar */
+.case-body li a, .about-deep li a { padding-block: 12px; }
+.growth-bar { min-width: 6px !important; }
