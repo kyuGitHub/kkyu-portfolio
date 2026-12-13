@@ -2277,3 +2277,31 @@ body::before { display: none; }
   .kv-sub, .kv-name { text-shadow: 0 1px 12px rgba(2,18,28,.6); }
   .kv-ctas { display: grid !important; grid-template-columns: 1fr auto; gap: 8px; }
 }
+
+/* ===== R5: one image world, giant lead number, goals badge, recency ===== */
+/* Grade the two off-palette key visuals into the deep-sea world */
+img[src*="cover-regulation"] { filter: brightness(.62) saturate(.7) contrast(1.1) !important; }
+img[src*="cover-integration"] { filter: saturate(.75) brightness(.9) !important; }
+.ch-cover img[src*="mobile-banking-dark"] { -webkit-mask-image: linear-gradient(90deg, transparent 14%, #000 24% 76%, transparent 86%); mask-image: linear-gradient(90deg, transparent 14%, #000 24% 76%, transparent 86%); }
+.ch-cover:has(img[src*="mobile-banking-dark"]) { background: radial-gradient(ellipse at 50% 60%, #16303c, #0b1820 70%); }
+/* Light product screens sit on a dark mat, not a white card */
+.cg-item.is-paper { background: #0e1f28 !important; padding: 24px !important; }
+/* Results: the lead number takes the whole row and dominates */
+.case-body .results .result:first-child { grid-column: 1 / -1; }
+.case-body .results .result:first-child .v { font-size: clamp(96px, 13vw, 200px) !important; }
+.case-body .results .result .v .arr { font-size: .5em; vertical-align: .3em; opacity: .7; }
+@media (min-width: 720px) { .case-body .results .result .v { white-space: nowrap; } }
+@media (max-width: 719px) { .case-body .results .result:first-child .v { font-size: clamp(64px, 19vw, 96px) !important; } }
+.case-body .growth { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.case-body .results .badge { background: transparent !important; border: 1px solid #ff9b3d; color: #ff9b3d !important; font: 700 12px/1 var(--mono); letter-spacing: .04em; padding: 5px 8px; border-radius: 2px; }
+.case-body .results .tag { margin-top: 12px; }
+/* Hero proof: every number carries its year */
+.kv-proof .kv-y { display: block; font-style: normal; font: 700 12px/1 var(--mono); color: #ff9b3d; letter-spacing: .04em; margin-bottom: 8px; }
+@media (max-width: 719px) { .kv-bg { object-position: 72% 62% !important; } .kv-proof .kv-y { font-size: 11px; margin-bottom: 4px; } }
+.case-body .results { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important; }
+@media (min-width: 720px) { .case-body .results .result .v { white-space: normal; } .case-body .results .result:first-child .v { white-space: nowrap; } }
+.case-section:has(.results) .frame { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+@media (min-width: 720px) {
+  .case-body .results { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .case-body .results .result:not(:first-child) .v { font-size: clamp(44px, 4.4vw, 72px) !important; }
+}

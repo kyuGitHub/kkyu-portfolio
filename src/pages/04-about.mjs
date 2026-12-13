@@ -36,7 +36,7 @@ export default {
     <h1 class="about-h1" id="about-title">먼저 뛰어들고,<br>길을 냅니다.</h1>
     <p class="kv-lead">${F.career.years} 차 디지털금융 PM. 지금은 페퍼저축은행 디지털뱅킹 매니저(팀장)로 일합니다.</p>
   </div>
-  <figure class="container about-band" aria-hidden="true"><img src="/assets/img/fp/penguin-hero.webp" alt="" width="1536" height="864" loading="eager"><span class="about-band-cap mono">DEPTH 0m · 2007 → 2026</span></figure>
+  <figure class="container about-band" aria-hidden="true"><img src="/assets/img/fp/penguin-hero.webp" alt="" width="1536" height="864" loading="eager"><span class="about-band-cap mono">DEPTH 0m · FIRST DIVE</span></figure>
 </section>
 
 <section class="section ice" aria-labelledby="tl-title">
@@ -55,7 +55,7 @@ export default {
     <div class="sh-row"><h2 class="title1" id="career-title">경력</h2></div>
     <div class="wl-list" role="list">
       <div class="wl-row wl-row--head mono" aria-hidden="true"><span>Company</span><span>Role</span><span>Type</span><span>Years</span></div>
-      ${[['페퍼저축은행', '디지털뱅킹 매니저(팀장)', 'Savings bank', "'18 – Now"], ['NH농협캐피탈', '다이렉트금융팀 파트장', 'Capital', "'13 – '18"], ['알프스드림', '대표 (창업)', 'Startup', "'10 – '13"], ['SBI저축은행', '웹 PM', 'Savings bank', "'07 – '10"]].map(([c, r, t, y]) => `<div class="wl-row" role="listitem"><b class="wl-c">${c}</b><span class="wl-p">${r}</span><span class="wl-t">${t}</span><span class="wl-y num">${y}</span></div>`).join('\n      ')}
+      ${[['페퍼저축은행', '디지털뱅킹 매니저(팀장)', '저축은행', "'18 – Now"], ['NH농협캐피탈', '다이렉트금융팀 파트장', '캐피탈', "'13 – '18"], ['알프스드림', '대표 (창업)', '창업', "'10 – '13"], ['SBI저축은행', '웹 PM', '저축은행', "'07 – '10"]].map(([c, r, t, y]) => `<div class="wl-row" role="listitem"><b class="wl-c">${c}</b><span class="wl-p">${r}</span><span class="wl-t">${t}</span><span class="wl-y num">${y}</span></div>`).join('\n      ')}
     </div>
     <h3 class="tools-h mono-label">도구</h3>
     <ul class="tools" aria-label="도구">${["Figma","Amplitude","AppsFlyer","Tableau","Claude Code","MCP","Obsidian","WBS","RFP"].map(t => `<li>${t}</li>`).join("")}</ul>

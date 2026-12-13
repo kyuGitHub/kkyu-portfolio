@@ -84,5 +84,12 @@
     "steps": "5단계",
     "certs": "3종",
     "certList": "토스 · 네이버 · PASS"
+  },
+  "admin": {
+    "goal": "30분 이내",
+    "now": "30분~3시간",
+    "concepts": "10개 이상",
+    "asks": "0건",
+    "ruleOff": "50% 미만"
   }
 }

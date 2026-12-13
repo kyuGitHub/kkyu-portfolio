@@ -243,6 +243,8 @@
       var r = pin.getBoundingClientRect(), span = pin.offsetHeight - window.innerHeight + (parseFloat(getComputedStyle(root).getPropertyValue('--web-header-h')) || 64);
       var kp = Math.min(1, Math.max(0, -r.top / Math.max(1, span * 0.85)));
       pin.style.setProperty('--p', kp.toFixed(4));
+      // The dive counts on the gauge while the hero is pinned
+      if (depthV && kp < 1 && (typeof lastD === 'undefined' || lastD <= 0)) depthV.textContent = Math.round(kp * 12) + 'm';
     }
     if (photo && !RM) {
       var pr = photo.parentNode.getBoundingClientRect();

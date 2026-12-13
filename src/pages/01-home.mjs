@@ -3,7 +3,7 @@ import { F, icon, LINKS, stamp } from '../../scripts/lib.mjs';
 // FP = First Penguin: marks things done first (사내·업계 최초, 0→1)
 const featured = [
   { href: '/work/loan-comparison.html', org: '페퍼저축은행', type: '성장', big: '대출비교', bigWord: true, unit: `제휴 ${F.loan.partners} 계약·운영`, image: '/assets/img/thumb/loan-comparison.webp', imageAlt: '토스에서 페퍼저축은행 대출로 이어지는 화면', title: '대출비교 신사업', desc: `월 ${F.loan.start}에서 ${F.loan.peak}으로`, fp: '0→1' },
-  { href: '/work/data-cx.html', org: '페퍼저축은행', type: '데이터', big: '데이터 CX', bigWord: true, unit: `Retention ${F.data.retention}`, image: '/assets/img/work/cover-data.webp', imageAlt: '행동 데이터 이벤트를 점으로 표현한 커버', cover: true, title: '데이터 파이프라인', desc: '사내 첫 클라우드 분석', fp: '사내 최초' },
+  { href: '/work/data-cx.html', org: '페퍼저축은행', type: '데이터', big: '데이터 CX', bigWord: true, unit: `활성 사용률 ${F.data.active}`, image: '/assets/img/work/cover-data.webp', imageAlt: '행동 데이터 이벤트를 점으로 표현한 커버', cover: true, title: '데이터 파이프라인', desc: '사내 첫 클라우드 분석', fp: '사내 최초' },
   { href: '/work/system-integration.html', org: '페퍼저축은행', type: '구축', big: '통합시스템', bigWord: true, unit: `예산 ${F.integration.budget} 확보`, image: '/assets/img/work/cover-integration.webp', imageAlt: '시스템 4개가 하나로 합쳐지는 커버', cover: true, title: '통합시스템 PM', desc: `${F.integration.budget} · ${F.integration.people} · 진행 중` },
   { href: '/work/regulation.html', org: '페퍼저축은행', type: '규제', big: '규제 대응', bigWord: true, unit: `'25 · 1:1 문의 인력 ${F.regulation.csStaff}`, image: '/assets/img/work/cover-regulation.webp', imageAlt: '규제 대응 케이스 커버', cover: true, title: '규제를 설계로 풀기', desc: `1:1 문의 인력 ${F.regulation.csStaff} · 2심 승소` },
   { href: '/work/toss-webview.html', org: '페퍼저축은행 × 토스', type: '성장', unit: `신청→약정 ${F.toss.steps} 설계·개발 완료`, image: '/assets/img/thumb/toss-webview.webp', imageAlt: '토스 앱 안에서 열리는 페퍼저축은행 대출 신청 화면', title: '웹뷰인토스 대출신청' },
@@ -43,9 +43,9 @@ export default {
   </div>
   <div class="container kv-foot">
     <ul class="kv-proof" role="list" aria-label="대표 성과">
-      <li><b class="num">${F.loan.peak}</b><span>대출비교 월 최대</span></li>
-      <li><b class="num">${F.banking.mau}</b><span>모바일뱅킹 1년 차 MAU</span></li>
-      <li><b class="num">${F.integration.budget}</b><span>통합시스템 4→1 제안·예산 확보</span></li>
+      <li><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대</span></li>
+      <li><i class="kv-y mono">'19 – '21</i><b class="num">${F.banking.mau}</b><span>모바일뱅킹 1년 차 MAU</span></li>
+      <li><i class="kv-y mono">'25</i><b class="num">${F.regulation.csStaff}</b><span>1:1 문의 인력 · 표준화·전산화</span></li>
     </ul>
   </div>
 </section>
@@ -67,7 +67,7 @@ export default {
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type} <span aria-hidden="true">↗</span></span></span>
       </a>`).join('\n      ')}
     </div>
-    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">규제 대응 케이스까지 Work 전체 보기 →</a></div>
+    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">모바일뱅킹 0→1까지 Work 전체 보기 →</a></div>
   </div>
 </section>
 
@@ -77,7 +77,7 @@ export default {
     <h2 class="manifesto" id="philo-title" data-fill>${manifesto.split(' ').map(w => `<span class="mw">${w}</span>`).join(' ')}</h2>
     <a class="about-line" href="/about.html">
       <span class="al-t">${F.career.years} 차 디지털금융 PM, 김현규</span>
-      <span class="al-s">제품 Retention ${F.data.retention} · 대출비교 제휴 ${F.loan.partners} · 사내 첫 클라우드 분석과 팀 단위 AI</span>
+      <span class="al-s">메인 개인화 후 활성 사용률 ${F.data.active} · 대출비교 제휴 ${F.loan.partners} · 사내 첫 클라우드 분석과 팀 단위 AI</span>
       <span class="al-go">김현규 소개 ${icon.out}</span>
     </a>
   </div>

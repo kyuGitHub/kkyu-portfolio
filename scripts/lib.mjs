@@ -28,7 +28,7 @@ export const STAMPS = {
   '/assets/img/thumb/toss-webview.webp': "'26 WEB-VIEW-IN TOSS",
   '/assets/img/thumb/inhouse-marketing.webp': "'18 IN-HOUSE MARKETING",
   '/assets/img/thumb/mobile-banking-dark.webp': "'19 MOBILE BANKING 0→1",
-  '/assets/img/work/cover-data.webp': "'21 RETENTION 20→35%",
+  '/assets/img/work/cover-data.webp': "'21 ACTIVE 30→60%",
   '/assets/img/work/cover-integration.webp': "'26 4→1 SYSTEM",
   '/assets/img/work/cover-regulation.webp': "'25 REGULATION",
   '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
@@ -181,7 +181,7 @@ export function casePage(c) {
   const first = strip(prob ? prob.body : c.lead).split(/(?<=[.다])\s/).slice(0, 2).join(' ');
   // Screens already run in the strip above; keep only diagrams and charts in the body
   const noShots = b => b.replace(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img[\s\S]*?<\/figure>/g, '').replace(/<div class="shots">[\s\S]*?<\/div>/g, '');
-  const dedupe = b => heroStats.length ? b.replace(new RegExp(`<div class="result"><div class="v">${heroStats[0][0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</div>[\\s\\S]*?</div></div>`), '') : b;
+  const dedupe = b => heroStats.length && !c.keepResults ? b.replace(new RegExp(`<div class="result"><div class="v">${heroStats[0][0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</div>[\\s\\S]*?</div></div>`), '') : b;
   const sec = s => `<section class="case-section reveal${s.h === '배운 점' ? ' case-section--lesson' : ''}">
     <h2>${s.h}</h2>
     <div class="case-body">${dedupe(noShots(s.body))}</div>
@@ -272,5 +272,5 @@ export const pressSection = (id = 'press', minimal = false) => minimal ? `<secti
   </div>
 </section>`;
 
-export const results = items => `<div class="results results--${Math.min(items.length, 4)}">${items.map(([v, k, tag]) => `<div class="result"><div class="v">${v}</div><div class="k">${k}</div>${tag ? `<div class="tag"><span class="badge">${tag}</span></div>` : ''}</div>`).join('')}</div>`;
+export const results = items => `<div class="results results--${Math.min(items.length, 4)}">${items.map(([v, k, tag]) => `<div class="result"><div class="v">${String(v).replace(/ → /g, ' <span class="arr">→</span> ')}</div><div class="k">${k}</div>${tag ? `<div class="tag"><span class="badge">${tag}</span></div>` : ''}</div>`).join('')}</div>`;
 

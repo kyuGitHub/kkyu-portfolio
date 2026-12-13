@@ -17,7 +17,7 @@ const cards = [
   { ...T.mkt, org: '페퍼저축은행', type: '성장 · 마케팅', cat: 'growth', year: "'18 – '19", image: '/assets/img/thumb/inhouse-marketing.webp', imageAlt: '네온 골목에 선 젊은 마케팅 팀', key: '대행사 없이, 본부 승격', big: '3~5억<small>/월</small>', cap: `대행사 없이 ${F.marketing.team}이 직접 집행`, eyebrow: '2018.08 – 2019.10 · 광고 운영팀 신설 · 리더', desc: '마케팅 조직이 없던 회사에 광고 운영팀을 0에서 만들고, 채널 효율을 데이터로 증명해 본부 조직으로 승격시켰습니다.', badges: ['조직 구축', '퍼포먼스 마케팅', '인하우스'] },
   { ...T.bank, org: '페퍼저축은행', type: '구축 · 0→1', cat: 'build', year: "'19 – '21", key: `1년 차 MAU ${F.banking.mau}`, image: '/assets/img/thumb/mobile-banking-dark.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 메인 화면',  eyebrow: `${F.banking.period} · 서비스기획 PM · 발주자`, desc: `비대면 채널이 없던 저축은행에 회원가입, 비대면 실명확인, 계좌, 이체, 오픈뱅킹, 대출까지 전 범위를 설계했습니다. 예산 ${F.banking.budget}, 조직 <span class="nowrap">${F.banking.team}</span>.`, badges: ['0→1', '발주', '조직 구축'] },
   { ...T.integ, org: '페퍼저축은행', type: '구축 · 시스템', cat: 'build', year: "'26 –", key: '시스템 4 → 1', big: F.integration.budget, cap: `${F.integration.people} · ${F.integration.months} · 진행 중`, eyebrow: '2026.06 – 진행 중 · 제안자 · 발주 총괄 PM', desc: `부서별로 따로 도입된 시스템 4개의 중복 운영을 문제로 정의하고 통합을 직접 제안했습니다. 요구사항 ${F.integration.requirements}을 정리해 공개입찰로 업체를 선정했습니다.`, badges: ['PMO', 'RFP·입찰', 'AI 적용'] },
-  { ...T.data, org: '페퍼저축은행', type: '데이터', cat: 'data', year: "'21 – '24", key: `Retention ${F.data.retention}`, big: '20→35<small>%</small>', cap: '제품 전체 Retention · 2021–2024 CXM팀 운영 기간',  eyebrow: '2021.03 – 2024.12 · CXM팀 신설 · 데이터 플랫폼 리더', desc: `AppsFlyer·Amplitude·Tableau로 이어지는 데이터 파이프라인을 컨설팅 없이 직접 검토·도입·설치·운영했습니다. 망분리 위반으로 보던 클라우드 분석을 사내 첫 사례로 통과시켰고, Retention ${F.data.retention}.`, badges: ['데이터', 'CX', '보안성 심의'] },
+  { ...T.data, org: '페퍼저축은행', type: '데이터', cat: 'data', year: "'21 – '24", key: `활성 사용률 ${F.data.active}`, big: '30→60<small>%</small>', cap: '직접 설계한 메인화면 개인화 후 활성 사용률',  eyebrow: '2021.03 – 2024.12 · CXM팀 신설 · 데이터 플랫폼 리더', desc: `AppsFlyer·Amplitude·Tableau로 이어지는 데이터 파이프라인을 컨설팅 없이 직접 검토·도입·설치·운영했습니다. 망분리 위반으로 보던 클라우드 분석을 사내 첫 사례로 통과시켰고, 메인화면 개인화로 활성 사용률 ${F.data.active}.`, badges: ['데이터', 'CX', '보안성 심의'] },
   { ...T.reg, org: '페퍼저축은행', type: '규제', cat: 'reg', year: "'25 –", key: '준법과 운영 사이의 제3안', big: '제3안', cap: '준법과 운영의 교착을 합의로 푼 주민번호 수집 최소화', eyebrow: '2025.01 – 현재 · 디지털기획 담당', desc: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템처럼 규제 대응을 화면과 운영 프로세스에 녹였습니다.', badges: ['규제', '준법 협의', '운영 시스템'] },
 ];
 
@@ -43,7 +43,7 @@ const list = {
     <div class="wl-row wl-row--head mono" aria-hidden="true"><span class="wl-th wl-th--blank"></span><span>Client</span><span>Project</span><span>Type</span><span>Year</span></div>
     ${cards.map(c => `<a class="wl-row" role="listitem" href="${c.href}" data-cat="${c.cat}" data-img="${CASE_IMG[c.href] || ''}"><span class="wl-th"><img src="${CASE_IMG[c.href]}" alt="" loading="lazy" width="160" height="100"></span><span class="wl-c">${c.org}</span><b class="wl-p">${c.title}</b><span class="wl-t">${c.type}</span><span class="wl-y num">${c.year}</span></a>`).join('\n    ')}
     <div class="wl-row wl-row--sep mono" role="presentation"><span>이전 경력 · 2007 – 2018</span></div>
-    ${[['NH농협캐피탈', '온라인 대출 채널 0→1', 'Channel', "'13 – '18"], ['알프스드림', '신용대출 중개·광고대행 창업', 'Startup', "'10 – '13"], ['SBI저축은행', '홈페이지 4개 → 1개 통합', 'Web', "'07 – '10"]].map(([o, t, ty, y]) => `<div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-th wl-th--year mono" aria-hidden="true">${y.slice(0, 3)}</span><span class="wl-c">${o}</span><b class="wl-p">${t}</b><span class="wl-t">${ty}</span><span class="wl-y num">${y}</span></div>`).join('\n    ')}
+    ${[['NH농협캐피탈', '온라인 대출 채널 0→1', '채널', "'13 – '18"], ['알프스드림', '신용대출 중개·광고대행 창업', '창업', "'10 – '13"], ['SBI저축은행', '홈페이지 4개 → 1개 통합', '웹', "'07 – '10"]].map(([o, t, ty, y]) => `<div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-th wl-th--year mono" aria-hidden="true">${y.slice(0, 3)}</span><span class="wl-c">${o}</span><b class="wl-p">${t}</b><span class="wl-t">${ty}</span><span class="wl-y num">${y}</span></div>`).join('\n    ')}
   </div>
   <div class="wl-grid grid-2">
     ${cards.map((c, i) => caseCard({ ...c, i }).replace('<a class="card reveal"', `<a class="card reveal" data-cat="${c.cat}"`)).join('\n    ')}
@@ -142,7 +142,7 @@ const integ = {
     cover: '/assets/img/work/cover-integration.webp',
     back, eyebrow: '페퍼저축은행 · 2026.06 – 진행 중',
     title: '부서마다 따로 쓰던 시스템 4개를<br>하나로 묶자고 제안하기',
-    lead: `고객, 상품, 정산 업무가 부서별 시스템에서 중복 운영되는 기술 부채를 문제로 정의하고, 통합을 직접 제안해 예산을 확보했습니다. 지금은 ${F.integration.people} 규모 프로젝트의 총괄 PM입니다. 19년 전 첫 프로젝트도 4개를 1개로 합치는 일이었습니다.`,
+    lead: `고객, 상품, 정산 업무가 부서별 시스템에서 중복 운영되는 기술 부채를 문제로 정의하고, 통합을 직접 제안해 예산을 확보했습니다. 지금은 ${F.integration.people} 규모 프로젝트의 총괄 PM입니다. 첫 프로젝트(2007)도 4개를 1개로 합치는 일이었습니다.`,
     summary: [['역할', '제안자 · 발주 총괄 PM'], ['기간', '2026.06 – 진행 중'], ['규모', `${F.integration.people} · ${F.integration.months}`], ['예산', F.integration.budget]],
     sections: [
       { h: '문제', body: '<p>디지털뱅킹, 소비자금융, 오토금융, 주택금융 시스템이 부서별로 따로 도입되면서 고객·상품·정산 업무가 중복으로 운영됐습니다. 서로 다른 언어로 만들어진 시스템이라 유지보수와 인력 비용이 계속 쌓였습니다.</p>' },
@@ -157,13 +157,13 @@ const integ = {
 const data = {
   path: 'work/data-cx.html', nav: 'work',
   title: '데이터 파이프라인 구축과 고객경험 개선 · 김현규',
-  description: `AppsFlyer·Amplitude·Tableau 데이터 파이프라인 구축, 사내 첫 클라우드 분석 환경 도입, 행동 데이터 ${F.data.events}개 이벤트 설계. Retention ${F.data.retention}.`,
+  description: `AppsFlyer·Amplitude·Tableau 데이터 파이프라인 구축, 사내 첫 클라우드 분석 환경 도입, 행동 데이터 ${F.data.events}개 이벤트 설계. 메인화면 개인화 후 활성 사용률 ${F.data.active}.`,
   body: casePage({
     cover: '/assets/img/work/cover-data.webp',
     back, eyebrow: '페퍼저축은행 · 2021.03 – 2024.12',
     title: '금융사 안에 데이터 파이프라인을<br>직접 깔기',
     lead: '모바일뱅킹 출시 후, 의사결정에 필요한 데이터를 현업이 직접 볼 수 없다는 것이 가장 큰 병목이었습니다. CXM팀을 만들고 사내 첫 클라우드 분석 환경을 도입해 현업이 대시보드를 직접 만드는 단계까지 정착시켰습니다.',
-    summary: [['역할', 'CXM팀 신설 · 데이터 플랫폼 리더'], ['기간', '2021.03 – 2024.12'], ['도구', 'AppsFlyer · Amplitude · Tableau'], ['결과', `Retention ${F.data.retention}`]],
+    summary: [['역할', 'CXM팀 신설 · 데이터 플랫폼 리더'], ['기간', '2021.03 – 2024.12'], ['도구', 'AppsFlyer · Amplitude · Tableau'], ['결과', `활성 사용률 ${F.data.active}`]],
     sections: [
       { h: '문제', body: '<p>마케팅, 상품기획, 개발이 각자의 엑셀과 서버 로그로 따로 보고했고, 데이터 추출 요청은 개발팀에 쌓였습니다. 개발팀장, 상품기획 담당과 함께 문제를 "의사결정에 필요한 데이터를 현업이 직접 볼 수 없다"로 정의했습니다.</p><p>클라우드 분석 솔루션은 IT보안·준법·리스크 부서에서 망분리(내부망과 인터넷망을 분리하도록 한 금융 규정) 위반으로 보던 사안이었습니다.</p>' },
       { h: '판단과 접근', body: `<h3>설계 단계에서 규제 리스크를 없애기</h3><ul><li>이벤트를 추가할 때마다 개발이 필요한 온프레미스 BI 대신 클라우드 SaaS를 택했습니다.</li><li>규제 리스크를 심의에서 다투지 않고, <strong>개인정보를 수집하지 않는 이벤트 체계</strong>로 설계해 처음부터 없앴습니다.</li><li>전자금융감독규정과 클라우드 가이드를 조항 단위로 대조해 위원회 심의 체크리스트를 항목별로 충족했고, 보안성 심의를 통과했습니다.</li></ul><figure class="figure"><div class="frame"><ol class="flow"><li><b>AppsFlyer</b><span>광고 어트리뷰션</span></li><li><b>Amplitude</b><span>앱 행동 분석</span></li><li><b>Tableau</b><span>전사 BI · 대시보드</span></li></ol></div><figcaption>리스크가 낮은 도구부터 단계적으로 도입했습니다</figcaption></figure><h3>공통 행동 데이터 체계</h3><ul><li>이벤트 <strong>${F.data.events}개</strong>, 속성 <strong>${F.data.properties}개</strong>를 직접 정의하고 비식별 기준을 문서로 만들었습니다.</li><li>마케팅·상품·CS·개발 부서를 교육해 현업이 대시보드를 직접 만드는 단계까지 정착시켰고, 사내 스터디 '아이스'(12명)를 운영했습니다.</li></ul>` },
@@ -180,7 +180,7 @@ const reg = {
   title: '규제를 설계로 풀기 · 김현규',
   description: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템, 소송 대응까지. 규제 대응을 화면과 운영 프로세스로 고정한 사례.',
   body: casePage({
-    cover: '/assets/img/work/cover-regulation.webp',
+    cover: '/assets/img/work/cover-regulation.webp', keepResults: true,
     back, eyebrow: '페퍼저축은행 · 2025.01 – 현재',
     title: '규제를<br>설계로 풀기',
     lead: '준법과 운영이 서로 다른 답을 낼 때 양쪽이 받아들일 안을 만들고, 그 안을 화면과 시스템에 녹였습니다. 2025년부터 디지털기획 담당으로 맡은 규제·운영 과제 네 가지입니다.',
@@ -189,7 +189,7 @@ const reg = {
       { h: '회원가입 주민번호 수집 최소화', body: '<p>준법은 주민번호 전면 제외를, 운영은 기존 고객 식별을 요구하며 교착됐습니다. 전자금융감독규정, 금융실명법, 타사 사례를 대조해 <strong>"접근매체 등록" 관점의 수집과 동의서 추가</strong>라는 제3안을 내 양쪽의 합의를 끌어냈습니다. 일부는 적용했고, 나머지는 통합시스템 프로젝트에서 이어갑니다.</p>' },
       { h: '법정 통지서 시스템', body: '<p>기한이익 상실, 경매, 채권양도 같은 채무자 법정 통지서를 <strong>온라인 조회와 카카오 알림톡 발송</strong> 시스템으로 만들어, 발송 기한을 사람이 기억하지 않아도 지켜지게 했습니다.</p>' },
       { h: '감사·가이드라인 대응', body: '<ul><li>다크패턴 가이드라인 대응 체크리스트와 개발 요구사항을 작성하고 내부 결재와 증적까지 마쳤습니다.</li><li>모바일뱅킹 이용약관 개정과 금감원 사후보고를 담당했습니다.</li><li>예금보험공사 감사와 내부감사의 디지털 분야 대응을 맡았습니다.</li><li>비대면 실명확인, 온라인 설명의무, 적합성 체크리스트를 화면과 운영 프로세스에 반영했습니다.</li></ul>' },
-      { h: '소송 대응과 운영 효율', body: `<p>대여금 소송 1심 패소 후 증적과 프로세스 자료를 직접 준비해 <strong>2심 전부 승소</strong>에 기여했습니다. 고객센터 1:1 문의 대응을 표준화·전산화해 필요 인력을 ${F.regulation.csStaff.replace(' → ', '에서 ').replace(/명$/, '명으로')} 줄이고, 남은 인력은 다른 업무로 전환했습니다.</p>${results([[F.regulation.csStaff, '1:1 문의 대응 인력 (표준화·전산화)'], ['2심 승소', '증적·프로세스 자료 준비로 기여'], ['자동 통지', '법정 통지서 온라인 조회 · 알림톡 발송']])}` },
+      { h: '결과', body: `<p>대여금 소송 1심 패소 후 증적과 프로세스 자료를 직접 준비해 <strong>2심 전부 승소</strong>에 기여했습니다. 고객센터 1:1 문의 대응을 표준화·전산화해 필요 인력을 ${F.regulation.csStaff.replace(' → ', '에서 ').replace(/명$/, '명으로')} 줄이고, 남은 인력은 다른 업무로 전환했습니다.</p>${results([[F.regulation.csStaff, '1:1 문의 대응 인력 (표준화·전산화)'], ['2심 승소', '증적·프로세스 자료 준비로 기여'], ['자동 통지', '법정 통지서 온라인 조회 · 알림톡 발송']])}` },
       { h: '배운 점', body: '<p>규제 대응은 문서로 끝나면 다시 사람에게 기대게 됩니다. 화면, 시스템, 운영 절차 중 하나에 고정해 두어야 담당자가 바뀌어도 지켜졌습니다.</p>' },
     ],
     prev: T.data,
