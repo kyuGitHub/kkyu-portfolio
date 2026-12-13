@@ -2451,3 +2451,8 @@ header.ch > .container:has(.ch-cover) { order: 2; margin-top: clamp(28px, 4vw, 6
 /* UI/UX R8: 44px targets for links inside lists and the About timeline; visible start bar */
 .case-body li a, .about-deep li a { padding-block: 12px; }
 .growth-bar { min-width: 6px !important; }
+/* AD R8 re-check: results heading never rides over the numbers; banking print is solid paper with a real margin */
+.case-section:has(.results) > h2 { position: static !important; top: auto !important; }
+.cg-item:has(img[src*="banking-app"]) { background: #e3eef0 !important; height: auto !important; align-self: center; padding: 32px 32px 64px !important; }
+.cg-item img[src*="banking-app"] { mix-blend-mode: normal; width: auto !important; max-width: min(64vw, 880px) !important; max-height: calc(clamp(320px, 64vh, 640px) - 96px) !important; height: auto !important; }
+@media (max-width: 719px) { .cg-item:has(img[src*="banking-app"]) { padding: 10px 10px 48px !important; } .cg-item img[src*="banking-app"] { width: 100% !important; max-width: 100% !important; max-height: none !important; } }
