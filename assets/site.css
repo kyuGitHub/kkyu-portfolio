@@ -2345,3 +2345,18 @@ body { background: linear-gradient(180deg, #191c1e 0, #151c20 28%, #0d1f28 62%, 
 .next-case a, .related a { min-height: 44px; display: inline-flex; flex-direction: column; justify-content: center; }
 .growth-k, .growth-v { position: relative; z-index: 1; }
 .frame:has(> .growth), .frame:has(.growth) { overflow: visible !important; }
+
+/* ===== R9: R7 recruiter ===== */
+/* Case fold on desktop: title → role, lead, key number → cover */
+@media (min-width: 1024px) {
+  header.ch { display: flex; flex-direction: column; }
+  header.ch > .ch-info { order: 1; margin-top: clamp(28px, 3vw, 48px); }
+  header.ch > .container:has(.ch-cover) { order: 2; margin-top: clamp(40px, 4vw, 64px); }
+}
+.kv-proof a { color: inherit; text-decoration: none; display: grid; gap: 6px; align-content: start; }
+.kv-proof a .kv-y { margin-bottom: 2px; }
+.kv-proof a:hover b, .kv-proof a:focus-visible b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.kv-proof a::after { content: "케이스 →"; display: block; margin-top: 0; font: 600 12px/1 var(--wds-font); color: var(--ice-2, #9fd3dd); opacity: 0; transition: opacity .2s; }
+.kv-proof a:hover::after, .kv-proof a:focus-visible::after { opacity: 1; }
+@media (hover: none) { .kv-proof a::after { display: none; } }
+.kv-proof a, .kv-proof a:hover, .kv-proof a:focus-visible { text-decoration: none !important; } .kv-proof a:hover b, .kv-proof a:focus-visible b { text-decoration: underline !important; text-underline-offset: 6px; text-decoration-thickness: 2px; }

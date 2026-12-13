@@ -44,9 +44,9 @@ export default {
   </div>
   <div class="container kv-foot">
     <ul class="kv-proof" role="list" aria-label="대표 성과">
-      <li><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대 · 제휴 ${F.loan.partners} 총괄</span></li>
-      <li><i class="kv-y mono">'19 – '21</i><b class="num">${F.banking.mau}</b><span>모바일뱅킹 1년 차 MAU</span></li>
-      <li><i class="kv-y mono">'26</i><b class="num">${F.integration.budget}</b><span>통합시스템 예산 · 4→1 발주 총괄 · ${F.integration.people}</span></li>
+      <li><a href="/work/loan-comparison.html"><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대 · 제휴 ${F.loan.partners} 총괄</span></a></li>
+      <li><a href="/work/mobile-banking.html"><i class="kv-y mono">'19 – '21</i><b class="num">${F.banking.mau}</b><span>모바일뱅킹 1년 차 MAU</span></a></li>
+      <li><a href="/work/system-integration.html"><i class="kv-y mono">'26</i><b class="num">${F.integration.budget}</b><span>통합시스템 예산 · ${F.integration.people} 총괄</span></a></li>
     </ul>
   </div>
 </section>
