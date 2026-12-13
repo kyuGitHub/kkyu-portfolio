@@ -2360,3 +2360,25 @@ body { background: linear-gradient(180deg, #191c1e 0, #151c20 28%, #0d1f28 62%, 
 .kv-proof a:hover::after, .kv-proof a:focus-visible::after { opacity: 1; }
 @media (hover: none) { .kv-proof a::after { display: none; } }
 .kv-proof a, .kv-proof a:hover, .kv-proof a:focus-visible { text-decoration: none !important; } .kv-proof a:hover b, .kv-proof a:focus-visible b { text-decoration: underline !important; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+/* ===== R9b: AD R7 ===== */
+/* Results: no plate, a feathered glow inside the descent, hairlines mark the band */
+.case-section:has(.results) { background: linear-gradient(180deg, transparent, rgba(30,90,120,.16) 22%, rgba(30,90,120,.16) 78%, transparent) !important; box-shadow: none !important; border-top: 1px solid rgba(223,244,247,.12); }
+/* Two results: same size, top-aligned, never broken mid-number */
+.case-body .results:has(> .result:nth-child(2):last-child) { align-items: start !important; }
+.case-body .results:has(> .result:nth-child(2):last-child) .result .v { font-size: clamp(56px, 6.2vw, 104px) !important; white-space: nowrap !important; }
+.case-body .results:has(> .result:nth-child(2):last-child) .result .v.v--long { font-size: clamp(40px, 4.4vw, 76px) !important; }
+.case-body .results .v--long .dot, .case-body .results .v--long .vs { font: 700 .32em/1 var(--mono); color: #ff9b3d; vertical-align: .9em; margin: 0 .3em; letter-spacing: .04em; }
+@media (max-width: 719px) {
+  .case-body .results:has(> .result:nth-child(2):last-child) .result .v, .case-body .results:has(> .result:nth-child(2):last-child) .result:first-child .v { font-size: clamp(44px, 13vw, 56px) !important; white-space: normal !important; }
+  .case-body .results:has(> .result:nth-child(2):last-child) .result .v .dot, .case-body .results:has(> .result:nth-child(2):last-child) .result .v .vs { display: block; height: auto; overflow: visible; margin: 4px 0; vertical-align: 0; }
+}
+/* No section plates: the ice band fades in and out of the descent */
+.section--ice, .ice, .ice.philo { background: linear-gradient(180deg, transparent, rgba(159,211,221,.06) 35%, rgba(159,211,221,.06) 65%, transparent) !important; }
+.lab-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent, #191c1e); }
+.agent-archive { background: rgba(180,215,235,.05) !important; }
+.lab-goals { background: linear-gradient(180deg, transparent, rgba(4,26,36,.7) 20%, rgba(4,26,36,.7) 80%, transparent) !important; box-shadow: none !important; }
+/* Mobile hero: the penguin's head sits in the gap between actions and wordmark */
+@media (max-width: 719px) { .kv-bg { object-position: 58% 30% !important; } .kv-proof span { text-wrap: balance; word-break: keep-all; } }
+/* Banking print: ice paper, generous margin */
+.cg-item:has(img[src*="banking-app"]) { background: rgba(223,244,247,.92) !important; padding: clamp(24px, 3.4vw, 48px) clamp(24px, 3.4vw, 48px) clamp(48px, 5vw, 64px) !important; }
