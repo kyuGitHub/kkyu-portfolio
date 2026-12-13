@@ -498,3 +498,19 @@
   window.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true });
   window.addEventListener('resize', tick); tick();
 })();
+
+/* Work list: a preview that follows the cursor over each row */
+(() => {
+  if (!matchMedia('(hover: hover) and (min-width: 1024px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rows = document.querySelectorAll('a.wl-row .wl-th img');
+  if (!rows.length) return;
+  const peek = document.createElement('div'); peek.className = 'wl-peek'; peek.setAttribute('aria-hidden', 'true');
+  const im = document.createElement('img'); im.alt = ''; peek.appendChild(im); document.body.appendChild(peek);
+  let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+  const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; peek.style.left = cx + 'px'; peek.style.top = cy + 'px'; raf = Math.abs(x - cx) + Math.abs(y - cy) > .5 ? requestAnimationFrame(loop) : 0; };
+  rows.forEach(t => { const row = t.closest('a.wl-row');
+    row.addEventListener('mouseenter', e => { im.src = t.currentSrc || t.src; x = cx = e.clientX + 200; y = cy = e.clientY; peek.classList.add('is-on'); });
+    row.addEventListener('mouseleave', () => peek.classList.remove('is-on'));
+    row.addEventListener('mousemove', e => { x = e.clientX + 200; y = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+  });
+})();

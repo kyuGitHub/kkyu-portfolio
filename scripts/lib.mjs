@@ -169,6 +169,7 @@ export function casePage(c) {
   const all = c.sections.map(s => s.body).join('');
   // Up to three result numbers for the intro, taken from the results block
   const stats = [...all.matchAll(/<div class="v">(.*?)<\/div><div class="k">(.*?)<\/div>/g)].slice(0, 3).map(m => [m[1], strip(m[2])]);
+  const heroStats = stats.slice(0, 1);
   // Every image in the case becomes a frame on the horizontal strip
   const seen = new Set([c.cover]);
   const imgs = [...all.matchAll(/<img [^>]*>/g)].map(m => m[0]).filter(im => { const src = (/src="([^"]+)"/.exec(im) || [])[1]; if (seen.has(src)) return false; seen.add(src); return true; }).map(im => im.replace(/ loading="(eager|lazy)"/, ' decoding="async"'));
@@ -191,13 +192,13 @@ export function casePage(c) {
           <span class="hs-client">${c.eyebrow}</span>
           <h1 class="hs-title">${c.title}</h1>
           ${c.cover ? `<figure class="hs-cover film"><img src="${c.cover}" alt="" width="1600" height="1000">${stamp(c.cover)}
-            ${stats.length ? `<dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}
+            ${heroStats.length ? `<dl class="hs-stats hs-stats--one">${heroStats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}
           </figure>` : `<p class="case-key">${key}</p>${stats.length ? `<dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}`}
         </div>
         <div class="hs-intro-side">
           <span class="mono-label">CREDITS</span>
           <dl class="hs-credits">
-            ${c.summary.filter(([k]) => k !== '결과').map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n            ')}
+            ${c.summary.filter(([k, v]) => k !== '결과' && !(k === '규모' && stats.some(([n]) => strip(v).includes(strip(n))))).map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n            ')}
           </dl>
         </div>
       </section>
