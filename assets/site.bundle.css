@@ -2366,13 +2366,13 @@ main { overflow-x: clip; }
 .case-section:has(.results) > h2 { font: 700 12px/1 var(--mono); letter-spacing: .06em; color: var(--ice-2); }
 @media (max-width: 719px) { .case-body .results .result:first-child .v { white-space: nowrap !important; font-size: clamp(56px, 17vw, 72px) !important; } .case-body .results .result .v .arr { font-size: .45em; } }
 /* Mobile banking: show a detail crop on a dark mat instead of the white sheet */
-.cg-item:has(img[src*="banking-app"]) { background: #0b1f29 !important; padding: clamp(24px, 4vw, 56px) !important; }
-.cg-item img[src*="banking-app"] { aspect-ratio: 704 / 1000; height: 100%; width: auto; object-fit: cover; object-view-box: inset(0 27% 0 29%); border-radius: 12px; }
-@media (max-width: 719px) { .cg-item:has(img[src*="banking-app"]) { width: 84vw; padding: 20px !important; } .cg-item img[src*="banking-app"] { width: 100%; height: auto; max-height: none; } }
+.cg-item:has(img[src*="banking-app"]) { background: #e8edef !important; padding: clamp(16px, 2vw, 28px) !important; position: relative; }
+.cg-item:has(img[src*="banking-app"])::after { content: "'19 APP SCREENS"; position: absolute; left: 20px; bottom: 16px; font: 700 12px/1 var(--mono); letter-spacing: .06em; color: #ff9b3d; border: 1px solid #ff9b3d; padding: 5px 8px; border-radius: 2px; }
+.cg-item img[src*="banking-app"] { width: min(64vw, 880px); height: auto; max-height: none; max-width: none; border-radius: 6px; }
+@media (max-width: 719px) { .cg-item:has(img[src*="banking-app"]) { width: 84vw; padding: 10px 10px 44px !important; } .cg-item img[src*="banking-app"] { width: 100%; } .cg-item:has(img[src*="banking-app"])::after { left: 10px; bottom: 12px; } }
 /* The colour gets deeper as you go down: the close is the deepest plate */
 .close { background: linear-gradient(180deg, #0a1e28, #031219) !important; }
 .close h2, .close .close-title { color: var(--ice, #eef7f9); }
-main > section:nth-last-of-type(-n+2) { background-color: rgba(13,29,37,.55); }
 /* Mobile hero crop: head right of the copy, eyes clear of the buttons */
 @media (max-width: 719px) { .kv-bg { object-position: 57% 62% !important; } }
 .kv-proof span { word-break: keep-all; }
@@ -2412,3 +2412,18 @@ html:not(.js) .kv-short .kv-b { display: none; }
 /* 'vs' numbers wrap on phones instead of being cut */
 .case-body .results .v .vs { font: 700 .3em/1 var(--mono); color: #ff9b3d; letter-spacing: .04em; vertical-align: .5em; margin: 0 .2em; }
 @media (max-width: 719px) { .case-body .results .result:first-child .v:has(.vs) { white-space: normal !important; font-size: clamp(48px, 15vw, 64px) !important; } .case-body .results .result:first-child .v .vs { display: block; margin: 6px 0; vertical-align: 0; } }
+
+/* ===== R8: R6 panel ===== */
+/* One continuous descent: the page gets deeper top to bottom, never resurfaces */
+body { background: linear-gradient(180deg, #191c1e 0, #151c20 28%, #0d1f28 62%, #05151d 100%) !important; }
+.case-section:has(.results) ~ .case-section, .case-section:has(.results) ~ section { background: transparent; }
+/* Two results: a lead and a partner on one line */
+@media (min-width: 720px) {
+  .case-body .results:has(> .result:nth-child(2):last-child) { grid-template-columns: 1.7fr 1fr !important; align-items: end; }
+  .case-body .results:has(> .result:nth-child(2):last-child) .result { grid-column: auto !important; }
+}
+.case-body .results .v .dot { white-space: nowrap; }
+@media (max-width: 719px) { .case-body .results .v .dot { display: block; height: 0; overflow: hidden; } }
+/* Mobile hero: the penguin's gaze sits below the actions */
+@media (max-width: 719px) { .kv-bg { object-position: 58% 44% !important; } }
+.wl-row .wl-c { white-space: normal; }

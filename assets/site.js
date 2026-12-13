@@ -164,7 +164,15 @@
   var stops = [].slice.call(document.querySelectorAll('main section, main > header, main .case-section'));
   var MAXD = 200, PIND = 12, stopY = [], stopD = [], lastStep = -1;
   stops.forEach(function (el, i) { stopD.push(Math.max(PIND, Math.round(Math.pow(i / Math.max(6, stops.length - 1), 1.3) * MAXD))); });
-  var measureStops = function () { stopY = stops.map(function (el) { return el.getBoundingClientRect().top + window.scrollY; }); };
+  var baseD = stopD.slice();
+  // Every page reaches the floor at 200m: the page bottom is the last stop
+  var measureStops = function () {
+    stopY = stops.map(function (el) { return el.getBoundingClientRect().top + window.scrollY; });
+    stopD = baseD.slice();
+    var endY = document.documentElement.scrollHeight - window.innerHeight * 0.55;
+    if (!stopY.length || endY > stopY[stopY.length - 1]) { stopY.push(endY); stopD.push(MAXD); }
+    else stopD[stopD.length - 1] = MAXD;
+  };
   // One depth for one scroll position: the pin counts 0 to 12m, then depth eases between section tops
   var depthAt = function (y, kp) {
     if (kp !== null && kp < 1) return { d: kp * PIND, i: -1 };
@@ -175,7 +183,7 @@
     var t = Math.min(1, Math.max(0, (c - y0) / Math.max(1, y1 - y0)));
     return { d: Math.max(PIND, d0 + (d1 - d0) * t), i: i };
   };
-  var pageMaxD = stopD.length ? Math.max(PIND, stopD[stopD.length - 1]) : PIND;
+  var pageMaxD = MAXD;
 
   // Headlines: split into words that rise out of blur
   if (!RM && 'IntersectionObserver' in window) {

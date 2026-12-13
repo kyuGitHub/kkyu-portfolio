@@ -28,7 +28,7 @@ export const STAMPS = {
   '/assets/img/thumb/toss-webview.webp': "'26 WEB-VIEW-IN TOSS",
   '/assets/img/thumb/inhouse-marketing.webp': "'18 IN-HOUSE MARKETING",
   '/assets/img/thumb/mobile-banking-dark.webp': "'19 MOBILE BANKING 0→1",
-  '/assets/img/work/cover-data.webp': "'21 ACTIVE 30→60%",
+  '/assets/img/work/cover-data.webp': "'21 DATA PLATFORM",
   '/assets/img/work/cover-integration.webp': "'26 4→1 SYSTEM",
   '/assets/img/work/cover-regulation.webp': "'25 REGULATION",
   '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
@@ -185,7 +185,7 @@ export function casePage(c) {
   const sec = s => `<section class="case-section reveal${s.h === '배운 점' ? ' case-section--lesson' : ''}">
     <h2>${s.h}</h2>
     <div class="case-body">${dedupe(noShots(s.body))}</div>
-    ${(() => { const b = noShots(s.body); const re = /<strong>([^<]{1,24})<\/strong>/g; let m; while ((m = re.exec(b)) && !/\d/.test(m[1])); if (!m || s.h === '배운 점' || b.includes('class="results')) return ''; const before = b.slice(0, m.index); const h = [...before.matchAll(/<h3>(.*?)<\/h3>/g)].pop(); const cap = h ? strip(h[1]).replace(/^\d+\.\s*/, '') : s.h; return `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span><span class="ca-k">${cap}</span></aside>`; })()}
+    ${(() => { if (s.aside) return `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${s.aside[0]}</span><span class="ca-k">${s.aside[1]}</span></aside>`; const b = noShots(s.body); const re = /<strong>([^<]{1,24})<\/strong>/g; let m; while ((m = re.exec(b)) && (!/\d/.test(m[1]) || /[:(]/.test(m[1]))); if (!m || s.h === '배운 점' || b.includes('class="results')) return ''; const before = b.slice(0, m.index); const h = [...before.matchAll(/<h3>(.*?)<\/h3>/g)].pop(); const cap = h ? strip(h[1]).replace(/^\d+\.\s*/, '') : s.h; return `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span><span class="ca-k">${cap}</span></aside>`; })()}
   </section>`;
   const shown = c.sections.filter(s => !FOLD.includes(s.h) && s.h !== '화면');
   const more = [];
@@ -272,5 +272,5 @@ export const pressSection = (id = 'press', minimal = false) => minimal ? `<secti
   </div>
 </section>`;
 
-export const results = items => `<div class="results results--${Math.min(items.length, 4)}">${items.map(([v, k, tag]) => `<div class="result"><div class="v">${String(v).replace(/ → /g, ' <span class="arr">→</span> ').replace(/ vs /g, ' <small class="vs">vs</small> ')}</div><div class="k">${k}</div>${tag ? `<div class="tag"><span class="badge">${tag}</span></div>` : ''}</div>`).join('')}</div>`;
+export const results = items => `<div class="results results--${Math.min(items.length, 4)}">${items.map(([v, k, tag]) => `<div class="result"><div class="v">${String(v).replace(/ → /g, ' <span class="arr">→</span> ').replace(/ vs /g, ' <small class="vs">vs</small> ').replace(/ · /g, '<span class="dot"> · </span>')}</div><div class="k">${k}</div>${tag ? `<div class="tag"><span class="badge">${tag}</span></div>` : ''}</div>`).join('')}</div>`;
 
