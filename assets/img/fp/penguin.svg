@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" role="img" aria-label="First Penguin">
-  <path d="M56 6C79 6 92 23 93 44c1 13 5 25 7 41 4 31-6 61-34 65H50C29 148 20 126 22 100c2-22 7-36 8-56C31 21 38 6 56 6Z" fill="#2e2f33"/>
-  <path d="M71 38c17 13 24 40 24 66 0 25-11 43-30 45-11-2-17-18-17-42 0-27 9-55 23-69Z" fill="#f7f7f8"/>
-  <path d="M38 66c-11 19-14 40-8 58 9-15 14-34 12-57Z" fill="#1b1c1e"/>
-  <circle cx="73" cy="25" r="4.5" fill="#f7f7f8"/><circle cx="74.5" cy="25" r="2.2" fill="#171719"/>
-  <path d="M90 29l22 6-22 6c1-4 1-8 0-12Z" fill="#f7f7f8"/>
-  <path d="M46 150h17l-3 6H47Zm19 0h17l-3 6H66Z" fill="#f7f7f8"/>
-</svg>

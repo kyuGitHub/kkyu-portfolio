@@ -538,3 +538,16 @@ main:focus { outline: none; }
 .card-media img.is-cover { object-position: center; }
 .grid-3 .card-desc { font-weight: 600; color: var(--wds-label-normal); }
 @media (max-width: 719px) { .ai-teaser { grid-template-columns: 1fr; padding: 28px; gap: 12px; } .sh-row { margin-bottom: 28px; } }
+
+/* First Penguin photography (35mm film look, generated) */
+.fp-photo { margin: 0; position: relative; background: var(--kv-bg); }
+.fp-photo img { display: block; width: 100%; height: clamp(320px, 62vw, 86vh); object-fit: cover; object-position: 70% 50%; }
+.fp-photo figcaption { position: absolute; left: 0; right: 0; bottom: clamp(20px, 4vw, 48px); display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: clamp(18px, 2.2vw, 28px); letter-spacing: -0.02em; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.fp-photo figcaption .fp-badge { background: #fff; color: #000; text-shadow: none; }
+.fp-story { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+.fp-story-img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-lg, 16px); }
+.fp-story-text { display: grid; gap: 16px; justify-items: start; max-width: 34em; }
+.fp-story-text p { color: var(--text-secondary, inherit); }
+@media (max-width: 719px) { .fp-story { grid-template-columns: 1fr; } .fp-story-img { max-width: 420px; } }
+.footer-photo img { display: block; width: 100%; height: clamp(180px, 28vw, 360px); object-fit: cover; object-position: 50% 62%; }
+@media print { .fp-photo, .footer-photo { display: none; } }

@@ -46,6 +46,11 @@ export default {
   </div>
 </section>
 
+<figure class="fp-photo" aria-labelledby="fp-photo-cap">
+  <img src="/assets/img/fp/penguin-hero.webp" srcset="/assets/img/fp/penguin-hero-960.webp 960w, /assets/img/fp/penguin-hero.webp 1536w" sizes="100vw" alt="빙벽 끝에서 바다로 뛰어들려는 황제펭귄" width="1536" height="864" loading="lazy">
+  <figcaption class="container" id="fp-photo-cap"><span class="fp-badge">FP</span> 모두가 망설일 때, 먼저.</figcaption>
+</figure>
+
 <section class="section section--tight" aria-labelledby="numbers-title">
   <div class="container">
     <h2 class="sr-only" id="numbers-title">대표 숫자</h2>
@@ -67,6 +72,18 @@ export default {
       ${featured.map(caseCard).join('\n      ')}
     </div>
     <p class="fp-note"><span class="fp-badge">FP</span> 사내 최초 또는 0에서 시작한 일</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="fp-title">
+  <div class="container fp-story">
+    <img class="fp-story-img reveal" src="/assets/img/fp/penguin-portrait.webp" alt="정면을 바라보는 아기 황제펭귄" width="900" height="1200" loading="lazy">
+    <div class="fp-story-text">
+      <span class="eyebrow">FIRST PENGUIN</span>
+      <h2 class="title1" id="fp-title">무리에서 가장 먼저<br>바다에 뛰어드는 펭귄</h2>
+      <p>길이 증명되기 전에 먼저 해보고, 뒤따를 길을 냅니다. 동료들이 붙여준 이 별명이 제 일하는 방식입니다.</p>
+      <a class="text-link" href="/about.html">김현규 소개 ${icon.chevron}</a>
+    </div>
   </div>
 </section>
 

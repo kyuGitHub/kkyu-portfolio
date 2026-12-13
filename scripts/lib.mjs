@@ -45,6 +45,7 @@ function header(active, dark) {
 
 function footer() {
   return `<footer class="site-footer" id="contact">
+  <div class="footer-photo" aria-hidden="true"><img src="/assets/img/fp/penguin-swim.webp" alt="" width="1536" height="864" loading="lazy"></div>
   <div class="container">
     <div class="footer-cta">
       <div>
@@ -101,7 +102,7 @@ ${p.noindex ? '' : `<link rel="canonical" href="${url}">`}
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.description}">
 ${p.noindex ? '' : `<meta property="og:url" content="${url}">`}
-<meta property="og:image" content="${SITE}/assets/og.png">
+<meta property="og:image" content="${SITE}/assets/og.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
