@@ -33,7 +33,7 @@ const list = {
     <span id="wl-status" class="sr-only" role="status"></span><div class="wl-filters" role="group" aria-label="필터">
       ${[['all', '전체'], ['growth', '성장'], ['build', '구축'], ['data', '데이터'], ['reg', '규제']].map(([k, l], i) => `<button type="button" data-filter="${k}" aria-pressed="${i ? 'false' : 'true'}">${l}</button>`).join('')}
     </div>
-    <div class="wl-views mono" role="group" aria-label="보기 방식">
+    <div class="wl-views" role="group" aria-label="보기 방식">
       <button type="button" data-view="list" aria-pressed="true">목록</button><button type="button" data-view="grid" aria-pressed="false">그리드</button>
     </div>
   </div>
@@ -46,7 +46,8 @@ const list = {
     ${[['NH농협캐피탈', '온라인 대출 채널 0→1', '채널', "'13 – '18"], ['알프스드림', '신용대출 중개·광고대행 창업', '창업', "'10 – '13"], ['SBI저축은행', '홈페이지 4개 → 1개 통합', '웹', "'07 – '10"]].map(([o, t, ty, y]) => `<div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-th wl-th--year mono" aria-hidden="true">${y.slice(0, 3)}</span><span class="wl-c">${o}</span><b class="wl-p">${t}</b><span class="wl-t">${ty}</span><span class="wl-y num">${y}</span></div>`).join('\n    ')}
   </div>
   <div class="wl-grid grid-2">
-    ${cards.map((c, i) => caseCard({ ...c, i }).replace('<a class="card reveal"', `<a class="card reveal" data-cat="${c.cat}"`)).join('\n    ')}
+    ${cards.map((c, i) => caseCard({ ...c, i, image: c.image || CASE_IMG[c.href], imageAlt: c.imageAlt || '', cover: c.cover || !c.image }).replace('<a class="card reveal"', `<a class="card reveal" data-cat="${c.cat}"`)).join('\n    ')}
+    <a class="card card--earlier reveal" data-cat="earlier" href="/about.html#career-title"><div class="card-media card-media--type card-media--dark"><span class="big num">+3</span><span class="cap">이전 경력 · 2007 – 2018</span></div><div class="card-body"><span class="card-eyebrow num">'07 – '18</span><h3 class="card-title">SBI저축은행 · 알프스드림 · NH농협캐피탈</h3><p class="card-desc">홈페이지 4→1 통합, 대출 중개 창업, 온라인 대출 채널 0→1</p></div></a>
   </div>
 </section>
 
