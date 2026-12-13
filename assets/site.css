@@ -2119,10 +2119,6 @@ body::before { display: none; }
 @media (min-width: 1024px) {
   .js .kv-pin { height: calc(100svh - var(--web-header-h) + 60vh); }
   .js .kv-pin .kv-bg { transform: scale(calc(1.02 + var(--p, 0) * .3)) translateY(calc(var(--p, 0) * 6%)); transform-origin: 62% 40%; }
-  .js .kv-pin .kv-hero::after { top: 0; height: auto; bottom: -1px;
-    background:
-      linear-gradient(to top, transparent calc(var(--p, 0) * 52%), rgba(190,232,240,calc(var(--p, 0) * 1.6 * .4)) calc(var(--p, 0) * 52%), transparent calc(var(--p, 0) * 52% + 2px)),
-      linear-gradient(to top, var(--sea-0) 0, rgba(2,18,28,.9) calc(var(--p, 0) * 52%), transparent calc(38% + var(--p, 0) * 52%)); }
   .js .kv-pin .kv-intro { opacity: calc(1 - clamp(0, calc((var(--p, 0) - .45) * 2.4), 1)); transform: translateY(calc(var(--p, 0) * -24px)); }
 }
 @media (prefers-reduced-motion: reduce) { .js .kv-pin { height: auto !important; } }
@@ -2223,3 +2219,35 @@ img[src*="cover-integration"] { filter: saturate(.75) brightness(.9) !important;
   .agent-archive { margin-top: 10px; }
   .lab-makes .lm-media { display: none !important; }
 }
+
+/* ===== R6: compositor-only dive, waterline word swap, mobile dive ===== */
+.kv-hero { overflow: clip; }
+.kv-water { position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: 0; pointer-events: none; display: none;
+  transform: translate3d(0, calc((1 - var(--p, 0) * .56) * 100%), 0);
+  background: linear-gradient(to bottom, rgba(190,232,240,.42) 0, rgba(190,232,240,.42) 1px, rgba(10,38,51,.62) 1px, rgba(2,18,28,.92) 22%, var(--sea-0) 70%); }
+.kv-water::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26vh; background: linear-gradient(to top, rgba(10,38,51,.5), transparent); }
+.js .kv-pin .kv-water { display: block; }
+/* The word changes where the water passes: A above the line, B below. No per-letter blur. */
+.js .kv-pin .kv-a .l, .js .kv-pin .kv-b .l { opacity: 1 !important; filter: none !important; transform: none !important; }
+.js .kv-pin .kv-full { --w: clamp(0, calc((var(--p, 0) - .28) * 2.4), 1); }
+.js .kv-pin .kv-a { display: inline-block; clip-path: inset(0 0 calc(var(--w) * 100%) 0); }
+.js .kv-pin .kv-b { clip-path: inset(calc((1 - var(--w)) * 100%) 0 0 0); }
+/* Once settled, the two halves read as one word */
+.js .kv-pin .kv-half .kv-word { transition: none; transform: none !important; }
+.kv-bg { will-change: auto !important; filter: none !important; opacity: .7 !important; }
+/* Phones and tablets get a short dive too */
+@media (max-width: 1023px) {
+  .js .kv-pin { height: calc(100svh - var(--web-header-h) + 40vh) !important; }
+  .js .kv-pin > .kv-hero { position: sticky !important; top: var(--web-header-h) !important; height: calc(100svh - var(--web-header-h)) !important; min-height: 0 !important; }
+  .js .kv-pin .kv-water { transform: translate3d(0, calc((1 - var(--p, 0) * .5) * 100%), 0); }
+  .js .kv-pin .kv-bg { transform: scale(calc(1 + var(--p, 0) * .12)); }
+}
+@media (prefers-reduced-motion: reduce) { .kv-water { display: none !important; } .js .kv-pin .kv-a, .js .kv-pin .kv-b { clip-path: none; } .js .kv-pin .kv-b { display: none; } }
+/* Header: opaque, no blur while scrolling */
+.site-header.scrolled, .site-header.is-dark.scrolled { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(6,16,22,.94) !important; }
+/* Results band reads as its own plate; label sits above the numbers */
+.case-section:has(.results) { background: #072636 !important; box-shadow: 0 0 0 100vmax #072636 !important; }
+@media (min-width: 720px) { .case-section:has(.results) { grid-template-columns: 1fr !important; } }
+.case-body .results .result:first-child .v { white-space: normal !important; font-size: clamp(72px, 10vw, 180px) !important; }
+.kv-hero > .kv-water { position: absolute !important; z-index: 0 !important; }
+main { overflow-x: clip; }

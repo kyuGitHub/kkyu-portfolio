@@ -29,6 +29,7 @@ export default {
 <div class="kv-pin" data-kv-pin>
 <section class="kv-hero" aria-labelledby="hero-title">
   <img class="kv-bg" src="/assets/img/fp/penguin-hero-960.webp" srcset="/assets/img/fp/penguin-hero-960.webp 960w, /assets/img/fp/penguin-hero.webp 1536w" sizes="100vw" alt="" width="1536" height="864" fetchpriority="high">
+  <div class="kv-water" aria-hidden="true"></div>
   <div class="container kv-top">
     <div class="kv-intro">
       <p class="kv-name">김현규 <span>· ${F.career.years} 차 · ${F.role}</span></p>

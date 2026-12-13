@@ -166,7 +166,7 @@
   var stops = [].slice.call(document.querySelectorAll('main section, main > header, main .case-section'));
   var MAXD = 200;
   if (stops.length && 'IntersectionObserver' in window) {
-    stops.forEach(function (el, i) { el.dataset.depth = Math.round(Math.pow(i / Math.max(1, stops.length - 1), 1.3) * MAXD); });
+    stops.forEach(function (el, i) { el.dataset.depth = Math.round(Math.pow(i / Math.max(6, stops.length - 1), 1.3) * MAXD); });
     var lastD = -1;
     var dio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -228,6 +228,9 @@
 
   // Scroll loop: velocity, progress, depth, pinned key visual, parallax
   var pin = document.querySelector('[data-kv-pin]');
+  var pinSpan = 1;
+  var measurePin = function () { if (pin) pinSpan = pin.offsetHeight - window.innerHeight + (parseFloat(getComputedStyle(root).getPropertyValue('--web-header-h')) || 64); };
+  measurePin(); window.addEventListener('resize', measurePin); window.addEventListener('load', measurePin);
   var photo = document.querySelector('.fp-photo img');
   var lastY = window.scrollY, vel = 0, ticking = false;
   var loop = function () {
@@ -240,7 +243,7 @@
     prog.style.setProperty('--p', p.toFixed(4));
     depth.style.setProperty('--p', p.toFixed(4));
     if (pin && !RM) {
-      var r = pin.getBoundingClientRect(), span = pin.offsetHeight - window.innerHeight + (parseFloat(getComputedStyle(root).getPropertyValue('--web-header-h')) || 64);
+      var r = pin.getBoundingClientRect(), span = pinSpan;
       var kp = Math.min(1, Math.max(0, -r.top / Math.max(1, span * 0.85)));
       pin.style.setProperty('--p', kp.toFixed(4));
       // The dive counts on the gauge while the hero is pinned
