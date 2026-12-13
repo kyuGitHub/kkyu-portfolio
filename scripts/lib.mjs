@@ -94,7 +94,6 @@ function footer(size) {
       </nav>
       <div class="close-nav">
         <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon.out}</a>
-        <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer">GitHub ${icon.out}</a>
         <a href="${LINKS.diary}" target="_blank" rel="noopener noreferrer">에이전트 일기 ${icon.out}</a>
       </div>
       <span class="mono close-meta">© 2026 김현규 · KKYU · <span data-clock-full>SEOUL</span></span>
@@ -182,7 +181,7 @@ export function casePage(c) {
   const sec = s => `<section class="case-section reveal${s.h === '배운 점' ? ' case-section--lesson' : ''}">
     <h2>${s.h}</h2>
     <div class="case-body">${dedupe(noShots(s.body))}</div>
-    ${(() => { const m = /<strong>([^<]{1,24})<\/strong>/.exec(s.body); return m && s.h !== '배운 점' ? `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span></aside>` : ''; })()}
+    ${(() => { const b = noShots(s.body); const re = /<strong>([^<]{1,24})<\/strong>/g; let m; while ((m = re.exec(b)) && !/\d/.test(m[1])); if (!m || s.h === '배운 점') return ''; const before = b.slice(0, m.index); const h = [...before.matchAll(/<h3>(.*?)<\/h3>/g)].pop(); const cap = h ? strip(h[1]).replace(/^\d+\.\s*/, '') : s.h; return `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span><span class="ca-k">${cap}</span></aside>`; })()}
   </section>`;
   const shown = c.sections.filter(s => !FOLD.includes(s.h));
   const more = [];

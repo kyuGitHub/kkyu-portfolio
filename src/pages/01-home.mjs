@@ -18,7 +18,7 @@ const manifesto = '아무도 하지 않은 일은 숫자로 증명합니다. 길
 
 export default {
   path: 'index.html',
-  jsonld: { '@context': 'https://schema.org', '@type': 'Person', name: '김현규', alternateName: ['Kim Hyunkyu', 'First Penguin'], jobTitle: '디지털금융 PM', worksFor: { '@type': 'Organization', name: '페퍼저축은행' }, url: 'https://kkyu-portfolio.vercel.app/', email: 'mailto:hukami6472@gmail.com', sameAs: [LINKS.linkedin, LINKS.github] },
+  jsonld: { '@context': 'https://schema.org', '@type': 'Person', name: '김현규', alternateName: ['Kim Hyunkyu', 'First Penguin'], jobTitle: '디지털금융 PM', worksFor: { '@type': 'Organization', name: '페퍼저축은행' }, url: 'https://kkyu-portfolio.vercel.app/', email: 'mailto:hukami6472@gmail.com', sameAs: [LINKS.linkedin] },
   nav: 'home',
   darkHeader: true,
   title: '김현규 · First Penguin, 먼저 뛰어드는 디지털금융 PM',
@@ -44,7 +44,6 @@ export default {
       <li><b class="num">${F.banking.mau}</b><span>모바일뱅킹 1년 차 MAU</span></li>
       <li><b class="num">4→1</b><span>통합시스템 PM</span></li>
     </ul>
-    <span class="kv-step num">FP 01<i class="kv-step-bar"></i>02</span>
   </div>
 </section>
 </div>

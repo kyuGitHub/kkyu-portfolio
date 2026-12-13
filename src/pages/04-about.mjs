@@ -47,16 +47,7 @@ export default {
   </div>
 </section>
 
-<section class="section section--dark" aria-labelledby="fall-title">
-  <div class="container">
-    <h2 class="title1" id="fall-title">빠져 본 적도 있습니다</h2>
-    <ol class="falls" role="list">
-      <li class="reveal"><span class="tl-year num">'13</span><b>창업을 접었습니다</b><span>그 뒤로 예산은 제 돈처럼 봅니다.</span></li>
-      <li class="reveal"><span class="tl-year num">'25</span><b>서비스를 닫았습니다</b><span>1&nbsp;→&nbsp;0. 나오는 판단도 합니다.</span></li>
-      <li class="reveal"><span class="tl-year num">'26</span><b>1심에서 졌습니다</b><span>증적으로 2심 전부 승소.</span></li>
-    </ol>
-  </div>
-</section>
+
 
 <section class="section" aria-labelledby="career-title">
   <div class="container">
@@ -65,7 +56,19 @@ export default {
       <div class="wl-row wl-row--head mono" aria-hidden="true"><span>Company</span><span>Role</span><span>Type</span><span>Years</span></div>
       ${[['페퍼저축은행', '디지털뱅킹 매니저(팀장)', 'Savings bank', "'18 – Now"], ['NH농협캐피탈', '다이렉트금융팀 파트장', 'Capital', "'13 – '18"], ['알프스드림', '대표 (창업)', 'Startup', "'10 – '13"], ['SBI저축은행', '웹 PM', 'Savings bank', "'07 – '10"]].map(([c, r, t, y]) => `<div class="wl-row" role="listitem"><b class="wl-c">${c}</b><span class="wl-p">${r}</span><span class="wl-t">${t}</span><span class="wl-y num">${y}</span></div>`).join('\n      ')}
     </div>
+    <h3 class="tools-h mono-label">도구</h3>
     <ul class="tools" aria-label="도구">${["Figma","Amplitude","AppsFlyer","Tableau","Claude Code","MCP","Obsidian","WBS","RFP"].map(t => `<li>${t}</li>`).join("")}</ul>
+  </div>
+</section>
+
+<section class="section section--dark" aria-labelledby="fall-title">
+  <div class="container">
+    <h2 class="title1" id="fall-title">빠져 본 적도 있습니다</h2>
+    <ol class="falls" role="list">
+      <li class="reveal"><span class="tl-year num">'13</span><b>창업을 접었습니다</b><span>그 뒤로 예산은 제 돈처럼 봅니다.</span></li>
+      <li class="reveal"><span class="tl-year num">'25</span><b>서비스를 닫았습니다</b><span>1&nbsp;→&nbsp;0. 나오는 판단도 합니다.</span></li>
+      <li class="reveal"><span class="tl-year num">'26</span><b>1심에서 졌습니다</b><span>증적으로 2심 전부 승소.</span></li>
+    </ol>
   </div>
 </section>
 

@@ -105,7 +105,7 @@ const list = {
       <div class="row reveal"><dt>권한</dt><dd class="row-body"><h3>역할별 권한과 금지 규칙을 문서로</h3></dd></div>
       <div class="row reveal"><dt>확산</dt><dd class="row-body"><h3>혼자 쓰지 않고 팀에 퍼뜨리기</h3></dd></div>
     </dl>
-    <p class="caption press">더 보기 · ${ext(LINKS.diary, '에이전트 일기')} · ${ext(LINKS.github, 'GitHub')}</p>
+    <p class="caption press">더 보기 · ${ext(LINKS.diary, '에이전트 일기')}</p>
   </div>
 </section>
 `,

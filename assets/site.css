@@ -1780,3 +1780,26 @@ img[src*="knellgrave-1"] { object-position: 50% 30% !important; }
 }
 .prev-project { font-size: 13px !important; padding-block: 12px; display: inline-block; color: #b3c4cc; }
 #agents { padding-bottom: clamp(40px, 4vw, 64px) !important; }
+
+/* ===================== R13 · review round 13 ===================== */
+.ca-k { display: block; margin-top: 10px; font-size: 14px; line-height: 1.45; color: #b3c4cc; max-width: 22ch; }
+.case-aside::before { content: "KEY"; }
+/* second brain hero: metric over the dark graph, not the white sidebar */
+.hs-cover img[src*="secondbrain"] { object-position: 100% 50% !important; }
+/* screen thumbs share one mat */
+.ai-card-media:has(.stamp--screen), .feat-media:has(.stamp--screen) { background: #0b141b; padding: 14px; border: 1px solid var(--ice-line); }
+.ai-card-media:has(.stamp--screen) img, .feat-media:has(.stamp--screen) img { object-fit: cover; object-position: 100% 50%; border-radius: 3px; }
+/* home: Korean role first */
+.kv-title { font-size: clamp(40px, 4.4vw, 64px); }
+.philo { padding-bottom: clamp(56px, 6vw, 80px) !important; }
+.ai-sec { padding-top: clamp(40px, 4vw, 56px) !important; }
+/* compact contact: headline, then CTA + email in one row, left-aligned */
+.close--compact .close-main { grid-template-columns: 1fr !important; align-items: start; gap: 18px; }
+.close--compact .close-main > :not(.mono-label):not(.cta-title) { justify-self: start; }
+.close--compact .close-main .email-copy, .close--compact .close-main .btn-box { display: inline-flex; }
+.close--compact .close-actions, .close--compact .close-main { justify-items: start; }
+/* micro-type floor */
+.mono-label, .hs-back, .prev-project, .close-meta, .rows .row dt { font-size: 13px !important; }
+.rows .row dt { color: #b3c4cc; }
+@media (max-width: 719px) { .site-header nav a, header nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 6px; } }
+.tools-h { margin: 32px 0 0; }
