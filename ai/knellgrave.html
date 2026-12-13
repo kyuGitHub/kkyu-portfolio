@@ -81,7 +81,7 @@
     <h2>품질을 지킨 방법</h2>
     <div class="case-body"><p>AI가 빠르게 만드는 만큼 깨지는 것도 빨랐습니다. 그래서 배포 조건을 먼저 정했습니다.</p><ul><li>배포 전마다 회귀 테스트 <strong>13종</strong>과 봇 자동 플레이 검증을 돌립니다.</li><li>회고에서 작업 규칙 <strong>12개</strong>를 만들고, 하나라도 빠지면 배포하지 않습니다. 예: 두 가지 폰 크기(390×844, 360×640)에서 캡처해 눈으로 확인, 자주 누르는 버튼은 엄지 영역에 44px 이상, 일괄 치환 금지, 흐름을 바꾸면 테스트도 같은 수정에서 고치기.</li><li>성능: 적 300마리 · 프레임당 약 0.8ms, 6판 연속 플레이에서 메모리 누수 0.</li><li>페이지 용량이 16.2MB로 한도를 넘자 96색 양자화로 14.9MB까지 줄였습니다.</li></ul></div>
   </section>
-  <section class="case-section reveal">
+  <section class="case-section reveal case-section--lesson">
     <h2>배운 점</h2>
     <div class="case-body"><ol class="case-list"><li><strong>"완료"의 기준은 실제 폰 화면입니다.</strong> 화면에서 확인하기 전에 완료로 넘긴 일이 반복돼, 두 화면 크기 캡처를 배포 조건으로 삼았습니다.</li><li><strong>한 곳을 고치면 다른 곳이 깨집니다.</strong> 일괄 치환으로 1.5초가 1.5ms로 바뀐 사고 이후, 흐름 변경과 테스트 수정을 한 묶음으로 처리합니다.</li><li><strong>만든 사람과 하는 사람의 기준은 다릅니다.</strong> 플레이어 피드백 5건이 모두 이 차이에서 나왔고, 이후 결정은 처음 하는 사람 기준으로 점검합니다.</li></ol></div>
   </section>

@@ -177,9 +177,10 @@ export function casePage(c) {
   const first = strip(prob ? prob.body : c.lead).split(/(?<=[.다])\s/).slice(0, 2).join(' ');
   // Screens already run in the strip above; keep only diagrams and charts in the body
   const noShots = b => b.replace(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img[\s\S]*?<\/figure>/g, '').replace(/<div class="shots">[\s\S]*?<\/div>/g, '');
-  const sec = s => `<section class="case-section reveal">
+  const dedupe = b => heroStats.length ? b.replace(new RegExp(`<div class="result"><div class="v">${heroStats[0][0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</div>[\\s\\S]*?</div></div>`), '') : b;
+  const sec = s => `<section class="case-section reveal${s.h === '배운 점' ? ' case-section--lesson' : ''}">
     <h2>${s.h}</h2>
-    <div class="case-body">${noShots(s.body)}</div>
+    <div class="case-body">${dedupe(noShots(s.body))}</div>
   </section>`;
   const shown = c.sections.filter(s => !FOLD.includes(s.h));
   const more = [];
