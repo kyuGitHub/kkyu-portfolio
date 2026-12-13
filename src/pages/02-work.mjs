@@ -28,7 +28,7 @@ const list = {
   description: '대출비교 신사업, 인하우스 광고 운영팀, 차세대 모바일뱅킹, 통합시스템, 데이터 기반 CX, 규제 대응까지 금융 현장에서 만든 성과 7건.',
   body: `
 <section class="wl-hero container">
-  <h1 class="mega">Work<sup class="num">(${cards.length})</sup></h1>
+  <h1 class="mega">Work<sup class="num">(${cards.length} + 3)</sup></h1>
   <div class="wl-bar">
     <div class="wl-filters" role="group" aria-label="필터"><span>Filters:</span>
       ${[['all', 'All'], ['growth', 'Growth'], ['build', 'Build'], ['data', 'Data'], ['reg', 'Regulation']].map(([k, l], i) => `<button type="button" data-filter="${k}" aria-pressed="${i ? 'false' : 'true'}">${l}</button>`).join('')}
@@ -43,7 +43,7 @@ const list = {
     <div class="wl-row wl-row--head mono" aria-hidden="true"><span class="wl-th wl-th--blank"></span><span>Client</span><span>Project</span><span>Type</span><span>Year</span></div>
     ${cards.map(c => `<a class="wl-row" role="listitem" href="${c.href}" data-cat="${c.cat}" data-img="${CASE_IMG[c.href] || ''}"><span class="wl-th"><img src="${CASE_IMG[c.href]}" alt="" loading="lazy" width="160" height="100"></span><span class="wl-c">${c.org}</span><b class="wl-p">${c.title}</b><span class="wl-t">${c.type}</span><span class="wl-y num">${c.year}</span></a>`).join('\n    ')}
     <div class="wl-row wl-row--sep mono" role="presentation"><span>EARLIER · 2007 – 2018</span></div>
-    ${[['NH농협캐피탈', '온라인 대출 채널 0→1', 'Earlier', "'13 – '18"], ['알프스드림', '신용대출 중개·광고대행 창업', 'Earlier', "'10 – '13"], ['SBI저축은행', '홈페이지 4개 → 1개 통합', 'Earlier', "'07 – '10"]].map(([o, t, ty, y]) => `<div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-th wl-th--year mono" aria-hidden="true">${y.slice(0, 3)}</span><span class="wl-c">${o}</span><b class="wl-p">${t}</b><span class="wl-t"></span><span class="wl-y num">${y}</span></div>`).join('\n    ')}
+    ${[['NH농협캐피탈', '온라인 대출 채널 0→1', 'Channel', "'13 – '18"], ['알프스드림', '신용대출 중개·광고대행 창업', 'Startup', "'10 – '13"], ['SBI저축은행', '홈페이지 4개 → 1개 통합', 'Web', "'07 – '10"]].map(([o, t, ty, y]) => `<div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-th wl-th--year mono" aria-hidden="true">${y.slice(0, 3)}</span><span class="wl-c">${o}</span><b class="wl-p">${t}</b><span class="wl-t">${ty}</span><span class="wl-y num">${y}</span></div>`).join('\n    ')}
   </div>
   <div class="wl-grid grid-2">
     ${cards.map((c, i) => caseCard({ ...c, i }).replace('<a class="card reveal"', `<a class="card reveal" data-cat="${c.cat}"`)).join('\n    ')}

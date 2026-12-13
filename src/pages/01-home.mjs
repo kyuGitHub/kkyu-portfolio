@@ -73,15 +73,11 @@ export default {
   <div class="container">
     <div class="philo-top mono"><span class="mono-label">PHILOSOPHY</span><span>0 → 1</span></div>
     <h2 class="manifesto" id="philo-title" data-fill>${manifesto.split(' ').map(w => `<span class="mw">${w}</span>`).join(' ')}</h2>
-    <div class="philo-grid about-teaser">
-      <h2 class="at-line">${F.career.years} 차 디지털금융 PM, 김현규</h2>
-      <dl class="philo-facts">
-        <div><dt class="num">20→35%</dt><dd>제품 전체 Retention</dd></div>
-        <div><dt class="num">10</dt><dd>대출비교 제휴사</dd></div>
-        <div><dt class="num">1st</dt><dd>사내 첫 클라우드 분석 · 팀 단위 AI</dd></div>
-      </dl>
-      <a class="btn-box btn-box--dark" href="/about.html">김현규 소개 ${icon.out}</a>
-    </div>
+    <a class="about-line" href="/about.html">
+      <span class="al-t">${F.career.years} 차 디지털금융 PM, 김현규</span>
+      <span class="al-s">제품 Retention ${F.data.retention} · 대출비교 제휴 ${F.loan.partners} · 사내 첫 클라우드 분석과 팀 단위 AI</span>
+      <span class="al-go">김현규 소개 ${icon.out}</span>
+    </a>
   </div>
 </section>
 

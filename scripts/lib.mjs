@@ -199,7 +199,7 @@ export function casePage(c) {
           </figure>` : `<p class="case-key">${key}</p>${stats.length ? `<dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}`}
         </div>
         <div class="hs-intro-side">
-          ${c.lead ? `<p class="hs-answer">${strip(c.lead).split(/(?<=다\.)\s/)[0]}</p>` : ''}
+          ${c.lead ? `<p class="hs-answer">${strip(c.lead).split(/(?<=다\.)\s/).slice(0, 2).join(' ')}</p>` : ''}
           <span class="mono-label">CREDITS</span>
           <dl class="hs-credits">
             ${c.summary.filter(([k, v]) => k !== '결과' && !(k === '규모' && stats.some(([n]) => strip(v).includes(strip(n))))).map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n            ')}
