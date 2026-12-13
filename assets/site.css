@@ -1815,3 +1815,6 @@ img[src*="knellgrave-1"] { object-position: 50% 30% !important; }
 .wl-tools button, [data-view] { min-height: 44px; padding-inline: 10px; }
 .btn-box--ghost[data-copy] { border: 1px solid var(--ice-line); color: var(--ice); }
 .case-aside { position: static; }
+
+/* 3D render thumbnails: no film grade */
+img[src*="thumb/loan-comparison"], img[src*="thumb/toss-webview"] { filter: none !important; }
