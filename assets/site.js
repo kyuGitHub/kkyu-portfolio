@@ -348,4 +348,19 @@
     });
   };
   if (fits.length) { fitLines(); window.addEventListener('resize', fitLines); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines); }
+
+  // Footer clock with seconds; header hides near the end of the page
+  var cf = document.querySelector('[data-clock-full]');
+  if (cf && window.Intl) {
+    var f2 = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    var t2 = function () { cf.textContent = f2.format(new Date()).replace(',', '').toUpperCase() + ' KST'; };
+    t2(); setInterval(t2, 1000);
+  }
+  if (header) {
+    var hideNearEnd = function () {
+      var left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      header.classList.toggle('hide', left < 300 && window.scrollY > 300);
+    };
+    window.addEventListener('scroll', hideNearEnd, { passive: true });
+  }
 })();

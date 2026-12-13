@@ -19,7 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/site.bundle.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -31,12 +31,13 @@
 <header class="site-header">
   <div class="container">
     <a class="wordmark" href="/" aria-label="KKYU 홈">KKYU</a>
+    <span class="header-tag">First Penguin, Fintech Pathfinder</span>
     <nav class="site-nav" aria-label="주 메뉴">
       <a href="/work.html">Work</a>
       <a href="/ai.html">AI Lab</a>
       <a href="/about.html">About</a>
     </nav>
-    <a class="btn btn--sm header-cta" href="#contact">연락<span class="hide-sm">하기</span></a>
+    <a class="header-cta" href="#contact">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -57,46 +58,50 @@
   </div>
 </section>
 </main>
-<footer class="site-footer" id="contact">
-  <div class="container">
-    <div class="footer-cta">
-      <div>
-        <span class="eyebrow">CONTACT</span>
-        <h2 class="display2">다음 바다도<br>함께 뛰어들어요</h2>
-      </div>
-      <div class="stack">
-        <div class="email-copy">
-          <code>hukami6472@gmail.com</code>
-          <button class="btn btn--sm btn--inverse" type="button" data-copy="hukami6472@gmail.com" aria-describedby="copy-status">주소 복사</button>
-          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--inverse" href="mailto:hukami6472@gmail.com">메일 보내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--secondary" href="https://www.linkedin.com/in/kkyu64" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        </div>
-      </div>
+<section class="cta" id="contact" aria-labelledby="cta-title">
+  <div class="cta-beams" aria-hidden="true"></div>
+  <span class="mono-label">CONTACT</span>
+  <h2 class="cta-title" id="cta-title" data-text="다음 바다로, 함께 뛰어들어요">다음 바다로,<br>함께 뛰어들어요</h2>
+  <div class="cta-actions">
+    <a class="btn-box" href="mailto:hukami6472@gmail.com">메일 보내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <div class="email-copy">
+      <code>hukami6472@gmail.com</code>
+      <button class="btn-box btn-box--ghost" type="button" data-copy="hukami6472@gmail.com" aria-describedby="copy-status">복사</button>
+      <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
     </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
     <div class="footer-grid">
-      <a class="wordmark" href="/">KKYU</a>
-      <div class="footer-col">
-        <span>페이지</span>
+      <div class="footer-about">
+        <p class="footer-statement">먼저 뛰어들고,<br>길을 냅니다.</p>
+        <span class="mono-label">CONTACT</span>
+        <a href="mailto:hukami6472@gmail.com">hukami6472@gmail.com</a>
+        <span>Seoul, Korea</span>
+      </div>
+      <nav class="footer-nav" aria-label="푸터 메뉴">
+        <span class="mono-label">NAVIGATION</span>
+        <a href="/">Home</a>
         <a href="/work.html">Work</a>
         <a href="/ai.html">AI Lab</a>
         <a href="/about.html">About</a>
-      </div>
-      <div class="footer-col">
-        <span>링크</span>
-        <a href="https://www.linkedin.com/in/kkyu64" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/kyuGitHub" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://diary-puce-nine.vercel.app/" target="_blank" rel="noopener noreferrer">에이전트 일기</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-connect">
+        <span class="mono-label">CONNECT</span>
+        <a href="https://www.linkedin.com/in/kkyu64" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a href="https://github.com/kyuGitHub" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a href="https://diary-puce-nine.vercel.app/" target="_blank" rel="noopener noreferrer">에이전트 일기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
-    <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span><span data-fit>FINTECH PATHFINDER</span></div>
-    <div class="footer-base">
-      <span>© 2026 김현규</span>
-      <span>디지털금융 PM</span>
+    <div class="footer-base mono">
+      <span>© 2026 김현규 · KKYU</span>
+      <span>FP · FIRST PENGUIN</span>
+      <span data-clock-full>SEOUL</span>
     </div>
   </div>
+  <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span></div>
 </footer>
 </body>
 </html>

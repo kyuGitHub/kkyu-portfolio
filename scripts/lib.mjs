@@ -35,53 +35,58 @@ function header(active, dark) {
 <header class="site-header${dark ? ' is-dark' : ''}">
   <div class="container">
     <a class="wordmark" href="/" aria-label="KKYU 홈">KKYU</a>
+    <span class="header-tag">First Penguin, Fintech Pathfinder</span>
     <nav class="site-nav" aria-label="주 메뉴">
       ${NAV.map(n => `<a href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('\n      ')}
     </nav>
-    <a class="btn btn--sm header-cta" href="#contact">연락<span class="hide-sm">하기</span></a>
+    <a class="header-cta" href="#contact">Contact ${icon.out}</a>
   </div>
 </header>`;
 }
 
 function footer() {
-  return `<footer class="site-footer" id="contact">
-  <div class="container">
-    <div class="footer-cta">
-      <div>
-        <span class="eyebrow">CONTACT</span>
-        <h2 class="display2">다음 바다도<br>함께 뛰어들어요</h2>
-      </div>
-      <div class="stack">
-        <div class="email-copy">
-          <code>${EMAIL}</code>
-          <button class="btn btn--sm btn--inverse" type="button" data-copy="${EMAIL}" aria-describedby="copy-status">주소 복사</button>
-          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--inverse" href="mailto:${EMAIL}">메일 보내기 ${icon.arrow}</a>
-          <a class="btn btn--secondary" href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon.out}</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-grid">
-      <a class="wordmark" href="/">KKYU</a>
-      <div class="footer-col">
-        <span>페이지</span>
-        ${NAV.map(n => `<a href="${n.href}">${n.label}</a>`).join('\n        ')}
-      </div>
-      <div class="footer-col">
-        <span>링크</span>
-        <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="${LINKS.diary}" target="_blank" rel="noopener noreferrer">에이전트 일기</a>
-      </div>
-    </div>
-    <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span><span data-fit>FINTECH PATHFINDER</span></div>
-    <div class="footer-base">
-      <span>© 2026 김현규</span>
-      <span>디지털금융 PM</span>
+  return `<section class="cta" id="contact" aria-labelledby="cta-title">
+  <div class="cta-beams" aria-hidden="true"></div>
+  <span class="mono-label">CONTACT</span>
+  <h2 class="cta-title" id="cta-title" data-text="다음 바다로, 함께 뛰어들어요">다음 바다로,<br>함께 뛰어들어요</h2>
+  <div class="cta-actions">
+    <a class="btn-box" href="mailto:${EMAIL}">메일 보내기 ${icon.out}</a>
+    <div class="email-copy">
+      <code>${EMAIL}</code>
+      <button class="btn-box btn-box--ghost" type="button" data-copy="${EMAIL}" aria-describedby="copy-status">복사</button>
+      <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
     </div>
   </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <p class="footer-statement">먼저 뛰어들고,<br>길을 냅니다.</p>
+        <span class="mono-label">CONTACT</span>
+        <a href="mailto:${EMAIL}">${EMAIL}</a>
+        <span>Seoul, Korea</span>
+      </div>
+      <nav class="footer-nav" aria-label="푸터 메뉴">
+        <span class="mono-label">NAVIGATION</span>
+        <a href="/">Home</a>
+        ${NAV.map(n => `<a href="${n.href}">${n.label}</a>`).join('\n        ')}
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-connect">
+        <span class="mono-label">CONNECT</span>
+        <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon.out}</a>
+        <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer">GitHub ${icon.out}</a>
+        <a href="${LINKS.diary}" target="_blank" rel="noopener noreferrer">에이전트 일기 ${icon.out}</a>
+      </div>
+    </div>
+    <div class="footer-base mono">
+      <span>© 2026 김현규 · KKYU</span>
+      <span>FP · FIRST PENGUIN</span>
+      <span data-clock-full>SEOUL</span>
+    </div>
+  </div>
+  <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span></div>
 </footer>`;
 }
 
@@ -107,7 +112,7 @@ ${p.noindex ? '' : `<meta property="og:url" content="${url}">`}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/site.bundle.css">
 <script>document.documentElement.classList.add('js')</script>${p.jsonld ? `\n<script type="application/ld+json">${JSON.stringify(p.jsonld)}</script>` : ''}
