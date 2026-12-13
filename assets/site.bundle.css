@@ -1643,3 +1643,8 @@ a.wl-row:hover .wl-th img { transform: scale(1.08); }
 .wl-th { width: 104px; }
 .wl-row { grid-template-columns: 104px minmax(0, 3.4fr) minmax(0, 5fr) minmax(0, 2fr) minmax(0, 1.2fr); }
 @media (max-width: 719px) { .wl-row { grid-template-columns: 72px minmax(0, 1fr) auto; } .wl-th { width: 72px; } }
+@media (min-width: 1024px) {
+  .js .hs.is-h .hs-cover { width: 100%; max-width: none; height: auto; aspect-ratio: 16 / 9; max-height: calc(100svh - 300px); }
+  .js .hs.is-h .hs-intro-main { justify-items: stretch; }
+  .js .hs.is-h .hs-intro-main > :not(.hs-cover) { justify-self: start; }
+}
