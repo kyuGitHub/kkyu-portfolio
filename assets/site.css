@@ -1803,3 +1803,15 @@ img[src*="knellgrave-1"] { object-position: 50% 30% !important; }
 .rows .row dt { color: #b3c4cc; }
 @media (max-width: 719px) { .site-header nav a, header nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 6px; } }
 .tools-h { margin: 32px 0 0; }
+
+/* ===================== R14 · review round 14 ===================== */
+@media (min-width: 1024px) { .flow { grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr)) !important; } .flow:has(li:nth-child(4):last-child) { --steps: 4; } .flow:has(li:nth-child(3):last-child) { --steps: 3; } }
+@media (max-width: 719px) { .flow { grid-template-columns: 1fr !important; } }
+.case-body > p, .case-body li { color: #c9d3de; font-size: 17px; }
+.case-body h3 { font-size: clamp(18px, 1.5vw, 20px); font-weight: 700; }
+.manifesto .mw { color: rgba(223,244,247, calc(.45 + var(--f, 0) * .55)); }
+.kv-proof span, .kv-proof small, .hs-stats dd { font-size: max(12px, 1em); }
+@media (max-width: 767px) { .depth-v, .depth > span:first-child { display: none; } }
+.wl-tools button, [data-view] { min-height: 44px; padding-inline: 10px; }
+.btn-box--ghost[data-copy] { border: 1px solid var(--ice-line); color: var(--ice); }
+.case-aside { position: static; }
