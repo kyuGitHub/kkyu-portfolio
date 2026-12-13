@@ -6,6 +6,8 @@ const featured = [
   { href: '/work/data-cx.html', org: '페퍼저축은행', type: 'Data', big: '데이터 CX', bigWord: true, unit: `행동 이벤트 ${F.data.events}개 설계`, image: '/assets/img/work/cover-data.webp', imageAlt: '행동 데이터 이벤트를 점으로 표현한 커버', cover: true, title: '데이터 파이프라인', desc: '사내 첫 클라우드 분석', fp: '사내 최초' },
   { href: '/work/system-integration.html', org: '페퍼저축은행', type: 'System', big: '통합시스템', bigWord: true, unit: `예산 ${F.integration.budget} 확보`, image: '/assets/img/work/cover-integration.webp', imageAlt: '시스템 4개가 하나로 합쳐지는 커버', cover: true, title: '통합시스템 PM', desc: `${F.integration.budget} · ${F.integration.people} · 진행 중` },
   { href: '/work/mobile-banking.html', org: '페퍼저축은행', type: '0→1', big: '모바일뱅킹', bigWord: true, unit: '비대면 채널 0→1', image: '/assets/img/thumb/mobile-banking.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 화면', title: '차세대 모바일뱅킹', desc: '비대면 채널 0→1', fp: '0→1' },
+  { href: '/work/toss-webview.html', org: '페퍼저축은행 × 토스', type: 'Partnership', unit: '토스 앱 안에서 대출 신청 완결', image: '/assets/img/thumb/toss-webview.webp', imageAlt: '토스 앱 안에서 열리는 페퍼저축은행 대출 신청 화면', title: '웹뷰인토스 대출신청' },
+  { href: '/work/inhouse-marketing.html', org: '페퍼저축은행', type: 'Marketing', unit: `${F.marketing.spend} 직접 집행`, image: '/assets/img/thumb/inhouse-marketing.webp', imageAlt: '네온 골목에 선 젊은 마케팅 팀', title: '인하우스 광고 운영팀 0→1', fp: '0→1' },
 ];
 
 const aiTeaser = [
@@ -64,7 +66,7 @@ export default {
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type} <span aria-hidden="true">↗</span></span></span>
       </a>`).join('\n      ')}
     </div>
-    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">나머지 케이스 3건 더 보기 →</a></div>
+    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">나머지 케이스 1건 더 보기 →</a></div>
   </div>
 </section>
 
