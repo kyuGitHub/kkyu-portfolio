@@ -34,7 +34,6 @@ export default {
   </div>
   <div class="kv" aria-hidden="true">
     ${[0, 1].map(i => `<div class="kv-half kv-half--${i ? 'bottom' : 'top'}"><span class="kv-word"><span class="kv-full"><span class="kv-a">FIRST PENGUIN</span><span class="kv-b">FINTECH PATHFINDER</span></span><span class="kv-short">FP</span></span></div>`).join(`
-    <div class="kv-band"><div class="kv-track">${'<span>FINTECH</span><i>×</i><span>PLANNING</span><i>×</i><span>DESIGN</span><i>×</i><span>AI AGENTS</span><i>×</i>'.repeat(4)}</div></div>
     `)}
   </div>
   <div class="container kv-foot">
