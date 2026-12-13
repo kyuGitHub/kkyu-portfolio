@@ -45,7 +45,6 @@ function header(active, dark) {
 
 function footer() {
   return `<footer class="site-footer" id="contact">
-  <div class="footer-photo" aria-hidden="true"><img src="/assets/img/fp/penguin-swim.webp" alt="" width="1536" height="864" loading="lazy"></div>
   <div class="container">
     <div class="footer-cta">
       <div>
