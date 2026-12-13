@@ -2360,3 +2360,21 @@ img[src*="cover-integration"] { filter: saturate(.75) brightness(.9) !important;
 .case-body .results .result:first-child .v { white-space: normal !important; font-size: clamp(72px, 10vw, 180px) !important; }
 .kv-hero > .kv-water { position: absolute !important; z-index: 0 !important; }
 main { overflow-x: clip; }
+
+/* ===== R7: AD R5 fixes ===== */
+.case-section:has(.results) > .case-body { grid-column: 1 / -1 !important; }
+.case-section:has(.results) > h2 { font: 700 12px/1 var(--mono); letter-spacing: .06em; color: var(--ice-2); }
+@media (max-width: 719px) { .case-body .results .result:first-child .v { white-space: nowrap !important; font-size: clamp(56px, 17vw, 72px) !important; } .case-body .results .result .v .arr { font-size: .45em; } }
+/* Mobile banking: show a detail crop on a dark mat instead of the white sheet */
+.cg-item:has(img[src*="banking-app"]) { background: #0b1f29 !important; padding: clamp(24px, 4vw, 56px) !important; }
+.cg-item img[src*="banking-app"] { aspect-ratio: 704 / 1000; height: 100%; width: auto; object-fit: cover; object-view-box: inset(0 27% 0 29%); border-radius: 12px; }
+@media (max-width: 719px) { .cg-item:has(img[src*="banking-app"]) { width: 84vw; padding: 20px !important; } .cg-item img[src*="banking-app"] { width: 100%; height: auto; max-height: none; } }
+/* The colour gets deeper as you go down: the close is the deepest plate */
+.close { background: linear-gradient(180deg, #0a1e28, #031219) !important; }
+.close h2, .close .close-title { color: var(--ice, #eef7f9); }
+main > section:nth-last-of-type(-n+2) { background-color: rgba(13,29,37,.55); }
+/* Mobile hero crop: head right of the copy, eyes clear of the buttons */
+@media (max-width: 719px) { .kv-bg { object-position: 57% 62% !important; } }
+.kv-proof span { word-break: keep-all; }
+.feat-media img[src*="cover-integration"], .wl-th img[src*="cover-integration"], .np-media img[src*="cover-integration"] { filter: saturate(.8) hue-rotate(-8deg) brightness(.9) !important; }
+.lab-stats dt { font: 900 clamp(40px, 4vw, 64px)/1 'Archivo', var(--wds-font) !important; font-stretch: 112%; letter-spacing: -.03em; }
