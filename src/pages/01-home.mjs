@@ -44,9 +44,9 @@ export default {
   </div>
   <div class="container kv-foot">
     <ul class="kv-proof" role="list" aria-label="대표 성과">
-      <li><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대</span></li>
+      <li><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 제휴 ${F.loan.partners} 총괄 · 월 최대</span></li>
       <li><i class="kv-y mono">'19 – '21</i><b class="num">${F.banking.mau}</b><span>모바일뱅킹 1년 차 MAU</span></li>
-      <li><i class="kv-y mono">'25</i><b class="num">${F.regulation.csStaff}</b><span>1:1 문의 인력 · 표준화·전산화</span></li>
+      <li><i class="kv-y mono">'26</i><b class="num">${F.integration.budget}</b><span>통합시스템 4→1 제안·발주 총괄 · ${F.integration.people}</span></li>
     </ul>
   </div>
 </section>

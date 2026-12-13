@@ -54,8 +54,8 @@ export default {
   <div class="container">
     <div class="sh-row"><h2 class="title1" id="career-title">경력</h2></div>
     <div class="wl-list" role="list">
-      <div class="wl-row wl-row--head mono" aria-hidden="true"><span>Company</span><span>Role</span><span>Type</span><span>Years</span></div>
-      ${[['페퍼저축은행', '디지털뱅킹 매니저(팀장)', '저축은행', "'18 – Now"], ['NH농협캐피탈', '다이렉트금융팀 파트장', '캐피탈', "'13 – '18"], ['알프스드림', '대표 (창업)', '창업', "'10 – '13"], ['SBI저축은행', '웹 PM', '저축은행', "'07 – '10"]].map(([c, r, t, y]) => `<div class="wl-row" role="listitem"><b class="wl-c">${c}</b><span class="wl-p">${r}</span><span class="wl-t">${t}</span><span class="wl-y num">${y}</span></div>`).join('\n      ')}
+      <div class="wl-row wl-row--head mono" aria-hidden="true"><span>회사</span><span>직무</span><span>유형</span><span>기간</span></div>
+      ${[['페퍼저축은행', '디지털뱅킹 매니저(팀장)', '저축은행', "'18 – 현재"], ['NH농협캐피탈', '다이렉트금융팀 파트장', '캐피탈', "'13 – '18"], ['알프스드림', '대표 (창업)', '창업', "'10 – '13"], ['SBI저축은행', '웹 PM', '저축은행', "'07 – '10"]].map(([c, r, t, y]) => `<div class="wl-row" role="listitem"><b class="wl-c">${c}</b><span class="wl-p">${r}</span><span class="wl-t">${t}</span><span class="wl-y num">${y}</span></div>`).join('\n      ')}
     </div>
     <h3 class="tools-h mono-label">도구</h3>
     <ul class="tools" aria-label="도구">${["Figma","Amplitude","AppsFlyer","Tableau","Claude Code","MCP","Obsidian","WBS","RFP"].map(t => `<li>${t}</li>`).join("")}</ul>
