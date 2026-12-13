@@ -30,9 +30,9 @@ const NAV = [
   { href: '/about.html', label: 'About', key: 'about' },
 ];
 
-function header(active) {
+function header(active, dark) {
   return `<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-header">
+<header class="site-header${dark ? ' is-dark' : ''}">
   <div class="container">
     <a class="wordmark" href="/" aria-label="KKYU 홈">KKYU</a>
     <nav class="site-nav" aria-label="주 메뉴">
@@ -105,14 +105,14 @@ ${p.noindex ? '' : `<meta property="og:url" content="${url}">`}
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>${p.darkHeader ? '\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap">' : ''}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/site.bundle.css">
 <script>document.documentElement.classList.add('js')</script>${p.jsonld ? `\n<script type="application/ld+json">${JSON.stringify(p.jsonld)}</script>` : ''}
 <script src="/assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
-${header(p.nav)}
+${header(p.nav, p.darkHeader)}
 <main id="main" tabindex="-1">
 ${p.body.trim()}
 </main>

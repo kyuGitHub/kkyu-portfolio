@@ -17,23 +17,36 @@ export default {
   path: 'index.html',
   jsonld: { '@context': 'https://schema.org', '@type': 'Person', name: '김현규', alternateName: 'Kim Hyunkyu', jobTitle: '디지털금융 PM', worksFor: { '@type': 'Organization', name: '페퍼저축은행' }, url: 'https://kkyu-portfolio.vercel.app/', email: 'mailto:hukami6472@gmail.com', sameAs: [LINKS.linkedin, LINKS.github] },
   nav: 'home',
+  darkHeader: true,
   title: '김현규 · 고객채널을 디렉팅하는 디지털금융 PM',
   description: `금융·핀테크 ${F.career.years}, 대출 채널을 월 최대 ${F.loan.peak}까지 키우고 차세대 모바일뱅킹을 만든 디지털금융 PM. 지금은 AI 에이전트와 함께 직접 만듭니다.`,
   body: `
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">PORTFOLIO</span>
-    <p class="hero-name">김현규</p>
-    <h1 class="hero-title">고객채널을 디렉팅하는<br>디지털금융 PM</h1>
-    <p class="lead">${F.career.years}간 저축은행과 캐피탈의 대출·뱅킹 채널을 처음부터 만들고 키웠습니다. 지금은 AI 에이전트와 일하며 기획한 것을 직접 구현합니다.</p>
-    <div class="btn-row">
-      <a class="btn" href="#contact">연락하기 ${icon.arrow}</a>
-      <a class="btn btn--secondary" href="#work">작업 보기</a>
+<section class="kv-hero" aria-labelledby="hero-title">
+  <div class="container kv-top">
+    <div class="kv-intro">
+      <p class="kv-name">김현규 <span>· 금융·핀테크 ${F.career.years}</span></p>
+      <h1 class="kv-title" id="hero-title">고객채널을 디렉팅하는<br>디지털금융 PM</h1>
+      <p class="kv-lead">대출·뱅킹 채널을 처음부터 기획하고, 화면을 설계하고, 지금은 AI 에이전트와 함께 직접 만듭니다.</p>
+      <div class="btn-row">
+        <a class="btn btn--inverse" href="#work">대표 작업 보기 ${icon.arrow}</a>
+        <a class="btn btn--line" href="#contact">연락하기</a>
+      </div>
     </div>
-    <div class="hero-meta">
-      <span><b>현재</b>${F.role}</span>
-      <span><b>진행 중</b>통합시스템 구축 총괄 PM (${F.integration.budget})</span>
-    </div>
+    <ul class="kv-roles" role="list" aria-label="역할">
+      <li><b>Fintech</b><span>대출비교 월 최대 ${F.loan.peak}</span></li>
+      <li><b>Planner</b><span>차세대 뱅킹 · 통합시스템 PM</span></li>
+      <li><b>Designer</b><span>디자인 전공 · 화면설계 직접 작성</span></li>
+    </ul>
+  </div>
+  <div class="kv" aria-hidden="true">
+    <div class="kv-half kv-half--top"><span class="kv-word">KKYU</span></div>
+    <div class="kv-band"><div class="kv-track">${'<span>FINTECH</span><i>×</i><span>PLANNING</span><i>×</i><span>DESIGN</span><i>×</i><span>AI AGENTS</span><i>×</i>'.repeat(4)}</div></div>
+    <div class="kv-half kv-half--bottom"><span class="kv-word">KKYU</span></div>
+  </div>
+  <div class="container kv-foot">
+    <span><span data-clock>SEOUL</span></span>
+    <a href="#numbers-title">Scroll to explore</a>
+    <span>PORTFOLIO 2026</span>
   </div>
 </section>
 

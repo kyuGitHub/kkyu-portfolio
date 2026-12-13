@@ -2,8 +2,13 @@
 (function () {
   // Sticky header: translucent after scrolling
   var header = document.querySelector('.site-header');
+  var kvHero = document.querySelector('.kv-hero');
+  var darkHeader = header && header.classList.contains('is-dark');
   if (header) {
-    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+    var onScroll = function () {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+      if (darkHeader && kvHero) header.classList.toggle('is-dark', kvHero.getBoundingClientRect().bottom > header.offsetHeight);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -28,6 +33,52 @@
   var showAll = function () { items.forEach(function (el) { el.classList.add('in'); }); };
   window.addEventListener('beforeprint', showAll);
   setTimeout(showAll, 4000);
+
+  // Key visual: fit the wordmark to the width, open the band on scroll, Seoul clock
+  var kv = document.querySelector('.kv');
+  if (kv) {
+    var word = kv.querySelector('.kv-word');
+    var fit = function () {
+      kv.style.setProperty('--fs', '100px');
+      var cs = getComputedStyle(kv);
+      var avail = kv.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var w = word.scrollWidth || 1;
+      var fs = Math.max(60, Math.floor(100 * avail / w));
+      kv.style.setProperty('--fs', fs + 'px');
+      // Split exactly through the middle of the capital letters, measured from the font itself
+      var c = document.createElement('canvas').getContext('2d');
+      c.font = getComputedStyle(word).fontStretch + ' 900 ' + fs + 'px Archivo';
+      c.font = '900 ' + fs + 'px Archivo';
+      var m = c.measureText('KKYU');
+      if (m.actualBoundingBoxAscent && m.fontBoundingBoxAscent) {
+        var cap = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+        var half = (fs - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+        var top = half + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent);
+        kv.style.setProperty('--kv-half', (cap / 2).toFixed(1) + 'px');
+        kv.style.setProperty('--kv-off', (-top).toFixed(1) + 'px');
+        kv.style.setProperty('--kv-off2', (-(top + cap / 2)).toFixed(1) + 'px');
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      var band = function () {
+        var r = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.6)));
+        kv.style.setProperty('--kv-gap', (0.09 + r * 0.12).toFixed(3) + 'em');
+      };
+      window.addEventListener('scroll', band, { passive: true });
+      band();
+    }
+  }
+  var clock = document.querySelector('[data-clock]');
+  if (clock && window.Intl) {
+    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
+    var tick = function () { clock.textContent = 'SEOUL ' + fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 30000);
+  }
 
   // Email copy buttons
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
