@@ -363,4 +363,45 @@
     };
     window.addEventListener('scroll', hideNearEnd, { passive: true });
   }
+
+  // Work list: filters, list/grid, direction-aware hover, cursor preview
+  var wl = document.querySelector('[data-wl]');
+  if (wl) {
+    var fbtn = document.querySelectorAll('[data-filter]'), vbtn = document.querySelectorAll('[data-view]');
+    fbtn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-filter');
+        fbtn.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        wl.querySelectorAll('[data-cat]').forEach(function (el) { el.classList.toggle('is-off', k !== 'all' && el.getAttribute('data-cat') !== k); });
+      });
+    });
+    vbtn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        vbtn.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        wl.setAttribute('data-view-mode', b.getAttribute('data-view'));
+        wl.querySelectorAll('.reveal, .img-reveal').forEach(function (el) { el.classList.add('in', 'is-in'); });
+      });
+    });
+    var pv = document.querySelector('.wl-preview'), pvi = pv && pv.querySelector('img');
+    wl.querySelectorAll('a.wl-row').forEach(function (r) {
+      r.addEventListener('pointerenter', function (e) {
+        var rc = r.getBoundingClientRect();
+        r.style.setProperty('--o-y', e.clientY < rc.top + rc.height / 2 ? '50% 0%' : '50% 100%');
+        r.classList.add('is-hover');
+        var src = r.getAttribute('data-img');
+        if (pv && src && FINE && !RM) { pvi.src = src; pv.classList.add('on'); }
+      });
+      r.addEventListener('pointerleave', function (e) {
+        var rc = r.getBoundingClientRect();
+        r.style.setProperty('--o-y', e.clientY < rc.top + rc.height / 2 ? '50% 0%' : '50% 100%');
+        r.classList.remove('is-hover');
+        if (pv) pv.classList.remove('on');
+      });
+      r.addEventListener('pointermove', function (e) {
+        if (!pv) return;
+        pv.style.setProperty('--px', (e.clientX + 24) + 'px');
+        pv.style.setProperty('--py', (e.clientY - 90) + 'px');
+      });
+    });
+  }
 })();

@@ -40,18 +40,34 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">WORK</span>
-    <h1 class="display2">먼저 뛰어든 일</h1>
+<section class="wl-hero container">
+  <h1 class="mega">Work<sup class="num">(7)</sup></h1>
+  <div class="wl-bar">
+    <div class="wl-filters" role="group" aria-label="필터"><span>Filters:</span>
+      <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="growth" aria-pressed="false">Growth</button><button type="button" data-filter="build" aria-pressed="false">Build</button><button type="button" data-filter="data" aria-pressed="false">Data</button><button type="button" data-filter="reg" aria-pressed="false">Regulation</button>
+    </div>
+    <div class="wl-views mono" role="group" aria-label="보기 방식">
+      <button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="grid" aria-pressed="false">Grid</button>
+    </div>
   </div>
 </section>
-<section class="section section--tight" aria-labelledby="cases-title">
-  <div class="container">
-    <h2 class="sr-only" id="cases-title">케이스</h2>
-    <div class="grid-2">
-      <a class="card reveal" href="/work/loan-comparison.html">
-  <div class="card-media"><img src="/assets/img/work/loan-toss.webp" alt="토스 내게 맞는 대출찾기에서 페퍼저축은행 대출로 이어지는 화면" loading="eager" fetchpriority="high" width="1600" height="1000"></div>
+<section class="container wl" data-wl data-view-mode="list" aria-label="케이스 목록">
+  <div class="wl-list" role="list">
+    <div class="wl-row wl-row--head mono" aria-hidden="true"><span>Client</span><span>Project</span><span>Type</span><span>Year</span></div>
+    <a class="wl-row" role="listitem" href="/work/loan-comparison.html" data-cat="growth" data-img="/assets/img/work/loan-toss.webp"><span class="wl-c">페퍼저축은행</span><b class="wl-p">대출비교 신사업과 제휴 10개사</b><span class="wl-t">Growth</span><span class="wl-y num">'18 –</span></a>
+    <a class="wl-row" role="listitem" href="/work/toss-webview.html" data-cat="growth" data-img="/assets/img/work/toss-card.webp"><span class="wl-c">페퍼저축은행 × 토스</span><b class="wl-p">웹뷰인토스 대출신청</b><span class="wl-t">Partnership</span><span class="wl-y num">'26</span></a>
+    <a class="wl-row" role="listitem" href="/work/inhouse-marketing.html" data-cat="growth" data-img=""><span class="wl-c">페퍼저축은행</span><b class="wl-p">인하우스 광고 운영팀 0→1</b><span class="wl-t">Marketing</span><span class="wl-y num">'18 – '19</span></a>
+    <a class="wl-row" role="listitem" href="/work/mobile-banking.html" data-cat="build" data-img="/assets/img/work/banking-app.webp"><span class="wl-c">페퍼저축은행</span><b class="wl-p">차세대 모바일뱅킹 0→1</b><span class="wl-t">0→1 Build</span><span class="wl-y num">'19 –</span></a>
+    <a class="wl-row" role="listitem" href="/work/system-integration.html" data-cat="build" data-img=""><span class="wl-c">페퍼저축은행</span><b class="wl-p">통합시스템 구축 총괄 PM</b><span class="wl-t">System</span><span class="wl-y num">'26 –</span></a>
+    <a class="wl-row" role="listitem" href="/work/data-cx.html" data-cat="data" data-img=""><span class="wl-c">페퍼저축은행</span><b class="wl-p">데이터 파이프라인 구축과 고객경험 개선</b><span class="wl-t">Data</span><span class="wl-y num">'21 – '24</span></a>
+    <a class="wl-row" role="listitem" href="/work/regulation.html" data-cat="reg" data-img=""><span class="wl-c">페퍼저축은행</span><b class="wl-p">규제를 설계로 풀기</b><span class="wl-t">Regulation</span><span class="wl-y num">'25 –</span></a>
+    <div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-c">NH농협캐피탈</span><b class="wl-p">온라인 대출 채널 0→1</b><span class="wl-t">Earlier</span><span class="wl-y num">'13 – '18</span></div>
+    <div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-c">알프스드림</span><b class="wl-p">신용대출 중개·광고대행 창업</b><span class="wl-t">Earlier</span><span class="wl-y num">'10 – '13</span></div>
+    <div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-c">SBI저축은행</span><b class="wl-p">홈페이지 4개 → 1개 통합</b><span class="wl-t">Earlier</span><span class="wl-y num">'07 – '10</span></div>
+  </div>
+  <div class="wl-grid grid-2">
+    <a class="card reveal" data-cat="growth" href="/work/loan-comparison.html">
+  <div class="card-media"><img src="/assets/img/work/loan-toss.webp" alt="토스 내게 맞는 대출찾기에서 페퍼저축은행 대출로 이어지는 화면" loading="lazy" width="1600" height="1000"></div>
   <div class="card-body">
     <span class="card-eyebrow num">'18 –</span>
     <h3 class="card-title">대출비교 신사업과 제휴 10개사</h3>
@@ -59,7 +75,7 @@
     
   </div>
 </a>
-      <a class="card reveal" href="/work/toss-webview.html">
+    <a class="card reveal" data-cat="growth" href="/work/toss-webview.html">
   <div class="card-media"><img src="/assets/img/work/toss-card.webp" alt="토스 앱 안에서 진행하는 페퍼저축은행 대출 신청 화면: 정보 확인, 조건 확인, 신청 완료" loading="lazy" width="1600" height="1000"></div>
   <div class="card-body">
     <span class="card-eyebrow num">'26</span>
@@ -68,7 +84,7 @@
     
   </div>
 </a>
-      <a class="card reveal" href="/work/inhouse-marketing.html">
+    <a class="card reveal" data-cat="growth" href="/work/inhouse-marketing.html">
   <div class="card-media card-media--type"><span class="big num">3~5억<small>/월</small></span><span class="cap">대행사 없이 5명이 직접 집행</span></div>
   <div class="card-body">
     <span class="card-eyebrow num">'18 – '19</span>
@@ -77,7 +93,7 @@
     
   </div>
 </a>
-      <a class="card reveal" href="/work/mobile-banking.html">
+    <a class="card reveal" data-cat="build" href="/work/mobile-banking.html">
   <div class="card-media"><img src="/assets/img/work/banking-app.webp" alt="페퍼저축은행 모바일뱅킹 앱 메인 화면" loading="lazy" width="1600" height="1000"></div>
   <div class="card-body">
     <span class="card-eyebrow num">'19 –</span>
@@ -86,7 +102,7 @@
     
   </div>
 </a>
-      <a class="card reveal" href="/work/system-integration.html">
+    <a class="card reveal" data-cat="build" href="/work/system-integration.html">
   <div class="card-media card-media--type"><span class="big num">30억</span><span class="cap">45명 · 8개월 · 진행 중</span></div>
   <div class="card-body">
     <span class="card-eyebrow num">'26 –</span>
@@ -95,7 +111,7 @@
     
   </div>
 </a>
-      <a class="card reveal" href="/work/data-cx.html">
+    <a class="card reveal" data-cat="data" href="/work/data-cx.html">
   <div class="card-media card-media--type"><span class="big num">20→35<small>%</small></span><span class="cap">제품 전체 Retention</span></div>
   <div class="card-body">
     <span class="card-eyebrow num">'21 – '24</span>
@@ -104,7 +120,7 @@
     
   </div>
 </a>
-      <a class="card reveal" href="/work/regulation.html">
+    <a class="card reveal" data-cat="reg" href="/work/regulation.html">
   <div class="card-media card-media--type"><span class="big num">제3안</span><span class="cap">준법과 운영의 교착을 합의로 푼 주민번호 수집 최소화</span></div>
   <div class="card-body">
     <span class="card-eyebrow num">'25 –</span>
@@ -113,21 +129,9 @@
     
   </div>
 </a>
-    </div>
   </div>
 </section>
-<section class="section" aria-labelledby="earlier-title">
-  <div class="container">
-    <div class="sh-split">
-      <div><span class="eyebrow">EARLIER</span><h2 class="title1" id="earlier-title">이전 경력의 주요 작업</h2></div>
-    </div>
-    <dl class="rows">
-      <div class="row reveal"><dt>NH농협캐피탈 · 2013 – 2018</dt><dd class="row-body"><h3>온라인 대출 채널 0→1</h3></dd></div>
-      <div class="row reveal"><dt>알프스드림 · 2010 – 2013</dt><dd class="row-body"><h3>신용대출 중개·광고대행 창업</h3></dd></div>
-      <div class="row reveal"><dt>SBI저축은행 · 2007 – 2010</dt><dd class="row-body"><h3>홈페이지 4개 → 1개 통합</h3></dd></div>
-    </dl>
-  </div>
-</section>
+<div class="wl-preview" aria-hidden="true"><img alt=""></div>
 </main>
 <section class="cta" id="contact" aria-labelledby="cta-title">
   <div class="cta-beams" aria-hidden="true"></div>
