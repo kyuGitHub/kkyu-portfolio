@@ -45,11 +45,9 @@ const list = {
   title: 'AI Lab · 김현규',
   description: `세컨브레인, 넬그레이브, 어드민 화면 제너레이터까지 AI로 직접 만든 프로젝트 3개와, 역할을 나눠 일하는 업무용 AI 에이전트 ${F.agents.count}의 구성.`,
   body: `
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">LAB</span>
-    <h1 class="display2">AI도 먼저 씁니다</h1>
-  </div>
+<section class="wl-hero container">
+    <h1 class="mega">AI Lab<sup class="num">(${cards.length})</sup></h1>
+    <div class="feat-head ai-head"><p class="statement">AI도 먼저 씁니다.</p><span class="mono-label">PROJECTS · AGENTS · PRINCIPLES</span></div>
 </section>
 
 <section class="section section--tight" aria-labelledby="projects-title">
@@ -57,8 +55,11 @@ const list = {
     <div class="sh-split">
       <div><span class="eyebrow">PROJECTS</span><h2 class="title1" id="projects-title">AI로 만든 것</h2></div>
     </div>
-    <div class="grid-3">
-      ${cards.map(caseCard).join('\n      ')}
+    <div class="feat-grid">
+      ${cards.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
+        <figure class="feat-media"><img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000"></figure>
+        <span class="feat-cap"><span class="feat-client">${c.year}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.key}</span></span>
+      </a>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -93,7 +94,7 @@ const list = {
   </div>
 </section>
 
-<section class="section" aria-labelledby="principles-title">
+<section class="section ice principles" aria-labelledby="principles-title">
   <div class="container">
     <div class="sh-split">
       <div><span class="eyebrow">PRINCIPLES</span><h2 class="title1" id="principles-title">금융 회사에서<br>AI를 쓰는 원칙</h2></div>

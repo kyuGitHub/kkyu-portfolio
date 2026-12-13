@@ -18,7 +18,7 @@
 | 시대 | 1990년대 서울. CRT 모니터, 공중전화, 지점 창구, 블라인드, 형광등, 벽돌 골목 |
 | 초현실 포인트 | **하나만**, 화면의 10~30%. 빛·부유·투명 화면·입자 등 미래적이고 초자연적인 것 |
 | 주변 인물 | 놀라지 않는다. 초현실을 일상처럼 받아들이는 태도가 실사감을 만든다 |
-| 본인 등장 | 필요한 컷만. 미드저니 `--oref`로 본인 사진 사용 |
+| 본인 등장 | **최소화.** 얼굴이 보이는 컷은 쓰지 않는다. 필요하면 뒷모습, 실루엣, 손만 작게. `--oref`는 쓰지 않는다 |
 | 글자 | 이미지 안에 읽히는 글자는 넣지 않는다(`--no text, letters, logo`). 간판은 초점 밖 |
 | 날짜 각인 | 사이트에서 CSS로 얹는다. 해당 작업의 실제 연도 사용. 이미지에는 넣지 않는다 |
 | 비율 | 케이스 커버 16:10, 메인·섹션 배경 21:9, 인물 4:5 |
@@ -72,18 +72,18 @@
 #### W5. 통합시스템 구축 총괄 PM (`work/system-integration`)
 - **이야기:** 부서마다 따로 쓰던 시스템 4개를 하나로 묶자고 직접 제안했다. 19년 전 첫 프로젝트도 4개를 1개로.
 - **장면:** 90년대 사무실, 블라인드 사이로 들어오는 오후 빛. 서로 떨어진 책상 4개에 CRT 모니터가 하나씩.
-- **초현실 포인트:** 4대 모니터의 케이블이 공중으로 떠올라 천천히 꼬이며 한 가닥의 빛나는 케이블이 되어, 방 한가운데 떠 있는 하나의 투명한 화면으로 이어진다. 본인은 그 앞에 서 있다.
+- **초현실 포인트:** 4대 모니터의 케이블이 공중으로 떠올라 천천히 꼬이며 한 가닥의 빛나는 케이블이 되어, 방 한가운데 떠 있는 하나의 투명한 화면으로 이어진다. 그 앞에 뒷모습의 사람 한 명이 작게 서 있다.
 - **미장센:** 대칭 구도, 투명 화면이 중앙. 블라인드 그림자 줄무늬가 바닥에. 웜톤.
 - **날짜 각인:** '26 06 (선택: 같은 구도의 '07 07 버전을 About에 배치)
 ```
-1990s office film photograph, afternoon light through venetian blinds, four separate desks each with an old crt monitor, the cables from the four monitors float up into the air and slowly braid together into one glowing cable leading to a single translucent floating screen in the middle of the room, a korean man in a navy suit and round wire glasses standing calmly in front of it, symmetrical composition, warm tones, kodak portra 400, grain, realistic --no text, letters, logo --ar 16:10 --v 7 --ow 180 --style raw
+1990s office film photograph, afternoon light through venetian blinds, four separate desks each with an old crt monitor, the cables from the four monitors float up into the air and slowly braid together into one glowing cable leading to a single translucent floating screen in the middle of the room, a small figure seen from behind standing in front of it, symmetrical composition, warm tones, kodak portra 400, grain, realistic --no text, letters, logo --ar 16:10 --v 7 --style raw
 ```
 
 #### W6. 데이터 파이프라인과 고객경험 개선 (`work/data-cx`)
 - **이야기:** 현업이 데이터를 직접 볼 수 없던 금융사에 이벤트 432개를 설계하고 사내 첫 클라우드 분석을 도입했다.
 - **장면:** 불 꺼진 90년대 사무실. 책상 위 CRT 하나만 켜져 있다.
 - **초현실 포인트:** 방 안 공중에 수백 개의 작은 빛점(이벤트)이 반딧불처럼 떠 있고, 일부가 줄지어 이어지며 고객 여정 같은 빛의 길을 그린다. 그 길의 대부분이 한 방향으로 흐른다.
-- **미장센:** 어두운 방, 빛점만이 광원. 본인은 실루엣. 블루 계열 + 빛점은 따뜻한 노랑.
+- **미장센:** 어두운 방, 빛점만이 광원. 사람은 작은 실루엣. 블루 계열 + 빛점은 따뜻한 노랑.
 - **날짜 각인:** '21 03
 ```
 1990s film photograph of a dark office at night, only one crt monitor glowing on a desk, hundreds of tiny warm points of light floating in the air like fireflies, some of them connected in lines forming flowing paths across the room like customer journeys, a silhouette of a man in a suit watching them, deep blue shadows, realistic, kodak portra 800, heavy grain --no text, letters, logo --ar 16:10 --v 7 --style raw
@@ -133,23 +133,23 @@
 
 #### A4. 업무용 AI 에이전트 5개 (`ai` 페이지 에이전트 섹션)
 - **이야기:** 역할과 권한을 나눈 에이전트 5개와 일한다.
-- **장면:** 90년대 네온 골목, 플라스틱 의자에 앉아 노트북을 켠 본인.
-- **초현실 포인트:** 벽에 비친 그림자가 다섯 개로 갈라져 각자 다른 일을 한다(전화, 서류, 계산기, 망원경, 체크리스트).
-- **미장센:** 인물은 화면 왼쪽 1/3, 그림자 벽이 오른쪽 2/3. 마젠타·시안 네온.
+- **장면:** 90년대 네온 골목, 플라스틱 의자 위에 켜진 노트북 한 대. 사람은 화면 밖에 있다.
+- **초현실 포인트:** 노트북 화면 빛이 벽에 만든 그림자가 다섯 개의 사람 그림자로 갈라져 각자 다른 일을 한다(전화, 서류, 계산기, 망원경, 체크리스트).
+- **미장센:** 노트북은 화면 왼쪽 1/3, 그림자 벽이 오른쪽 2/3. 마젠타·시안 네온.
 - **날짜 각인:** '25 09
 ```
-1990s night film photograph in a seoul back alley lit by pink and cyan neon, a korean man in a navy suit and round glasses sitting on a plastic stool working on a laptop on the left third of the frame, on the wall to the right his shadow splits into five separate shadows each doing a different task, one on a phone, one reading documents, one with a calculator, one with a telescope, one checking a list, realistic, film grain, out-of-focus signage --no text, letters, logo --ar 16:10 --v 7 --ow 180 --style raw
+1990s night film photograph in a seoul back alley lit by pink and cyan neon, an open glowing laptop on a plastic stool on the left third of the frame, no person visible, on the wall to the right the laptop light casts five separate human shadows each doing a different task, one on a phone, one reading documents, one with a calculator, one with a telescope, one checking a list, realistic, film grain, out-of-focus signage --no text, letters, logo --ar 16:10 --v 7 --style raw
 ```
 
 ### 페이지 대표 이미지
 
 | 위치 | 장면 | 초현실 포인트 | 각인 |
 |---|---|---|---|
-| 홈 메인 | 서울 벽돌 골목을 걷는 본인 | 펭귄 한 마리가 뒤따라온다 | '26 12 |
-| About | 여름 거리 정면 포트레이트 | 본인 발밑에만 빙판, 입김 | '26 09 |
+| 홈 메인 | 빙벽 끝의 펭귄 (현재 사용 중) | 유지 | '26 12 |
+| About | 여름 거리, 사람 없는 횡단보도 | 횡단보도 한 칸만 빙판, 그 위에 발자국 | '26 09 |
 | 문의 섹션 | 눈 덮인 블루아워 골목 | 골목 끝 문이 햇살 가득한 여름 바다로 열려 있다 | 없음 |
 
-프롬프트는 `docs/reference-moodboard` 4-2의 1, 5, 6번을 그대로 쓴다.
+문의 섹션은 `docs/reference-moodboard` 4-2의 6번 프롬프트를 쓴다. 본인 얼굴이 나오는 1, 5번은 쓰지 않는다. 본인 사진은 About의 작은 흑백 썸네일 한 장으로만 쓴다.
 
 ---
 

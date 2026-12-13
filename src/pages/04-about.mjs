@@ -40,7 +40,7 @@ export default {
   </div>
 </section>
 
-<section class="section" aria-labelledby="tl-title">
+<section class="section ice" aria-labelledby="tl-title">
   <div class="container">
     <div class="sh-row"><h2 class="title1" id="tl-title">먼저 뛰어든 기록</h2><span class="fp-note"><span class="fp-badge">FP</span> 처음</span></div>
     <ol class="timeline" role="list">
@@ -63,12 +63,10 @@ export default {
 <section class="section" aria-labelledby="career-title">
   <div class="container">
     <div class="sh-row"><h2 class="title1" id="career-title">경력</h2></div>
-    <dl class="rows">
-      <div class="row reveal"><dt class="num">2018 – 현재</dt><dd><h3>페퍼저축은행</h3><p>디지털뱅킹 매니저(팀장)</p></dd></div>
-      <div class="row reveal"><dt class="num">2013 – 2018</dt><dd><h3>NH농협캐피탈</h3><p>다이렉트금융팀 파트장</p></dd></div>
-      <div class="row reveal"><dt class="num">2010 – 2013</dt><dd><h3>알프스드림</h3><p>대표 (창업)</p></dd></div>
-      <div class="row reveal"><dt class="num">2007 – 2010</dt><dd><h3>SBI저축은행</h3><p>웹 PM</p></dd></div>
-    </dl>
+    <div class="wl-list" role="list">
+      <div class="wl-row wl-row--head mono" aria-hidden="true"><span>Company</span><span>Role</span><span>Type</span><span>Years</span></div>
+      ${[['페퍼저축은행', '디지털뱅킹 매니저(팀장)', 'Savings bank', "'18 – Now"], ['NH농협캐피탈', '다이렉트금융팀 파트장', 'Capital', "'13 – '18"], ['알프스드림', '대표 (창업)', 'Startup', "'10 – '13"], ['SBI저축은행', '웹 PM', 'Savings bank', "'07 – '10"]].map(([c, r, t, y]) => `<div class="wl-row" role="listitem"><b class="wl-c">${c}</b><span class="wl-p">${r}</span><span class="wl-t">${t}</span><span class="wl-y num">${y}</span></div>`).join('\n      ')}
+    </div>
     <p class="tools">Figma · Amplitude · AppsFlyer · Tableau · Claude Code · MCP · Obsidian · WBS · RFP</p>
   </div>
 </section>
