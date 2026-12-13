@@ -43,13 +43,12 @@
       var cs = getComputedStyle(kv);
       var avail = kv.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var w = word.scrollWidth || 1;
-      var fs = Math.max(60, Math.floor(100 * avail / w));
+      var fs = Math.max(60, Math.floor(97 * avail / w));
       kv.style.setProperty('--fs', fs + 'px');
       // Split exactly through the middle of the capital letters, measured from the font itself
       var c = document.createElement('canvas').getContext('2d');
-      c.font = getComputedStyle(word).fontStretch + ' 900 ' + fs + 'px Archivo';
       c.font = '900 ' + fs + 'px Archivo';
-      var m = c.measureText('KKYU');
+      var m = c.measureText('H'); // flat cap height, no overshoot from round letters
       if (m.actualBoundingBoxAscent && m.fontBoundingBoxAscent) {
         var cap = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
         var half = (fs - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;

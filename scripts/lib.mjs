@@ -49,10 +49,10 @@ function footer() {
     <div class="footer-cta">
       <div>
         <span class="eyebrow">CONTACT</span>
-        <h2 class="display2">채용과 협업 제안을<br>기다립니다</h2>
+        <h2 class="display2">다음 바다도<br>함께 뛰어들어요</h2>
       </div>
       <div class="stack">
-        <p>이메일이나 링크드인으로 연락 주세요. 채용, 협업, 강연 제안 모두 환영합니다.</p>
+        <p>채용, 협업, 강연 제안 모두 환영합니다.</p>
         <div class="email-copy">
           <code>${EMAIL}</code>
           <button class="btn btn--sm btn--inverse" type="button" data-copy="${EMAIL}" aria-describedby="copy-status">주소 복사</button>
@@ -126,15 +126,16 @@ ${footer()}
 export function caseCard(c, i = 9) {
   const load = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   const media = c.image
-    ? `<div class="card-media"><img src="${c.image}" alt="${c.imageAlt}" ${load} width="1600" height="1000"></div>`
+    ? `<div class="card-media"><img${c.cover ? ' class="is-cover"' : ''} src="${c.image}" alt="${c.imageAlt}" ${load} width="1600" height="1000"></div>`
     : `<div class="card-media card-media--type${c.dark ? ' card-media--dark' : ''}"><span class="big num">${c.big}</span><span class="cap">${c.cap}</span></div>`;
+  const meta = [c.fp ? `<span class="fp-badge" title="First Penguin">FP</span><span class="fp-text">${c.fp}</span>` : '', ...(c.badges || []).map(b => `<span class="badge">${b}</span>`)].join('');
   return `<a class="card reveal" href="${c.href}">
   ${media}
   <div class="card-body">
-    <span class="card-eyebrow">${c.eyebrow}</span>
+    ${c.eyebrow ? `<span class="card-eyebrow">${c.eyebrow}</span>` : ''}
     <h3 class="card-title">${c.title}</h3>
     <p class="card-desc">${c.desc}</p>
-    <span class="card-meta">${c.badges.map(b => `<span class="badge">${b}</span>`).join('')}</span>
+    ${meta ? `<span class="card-meta">${meta}</span>` : ''}
   </div>
 </a>`;
 }
@@ -168,7 +169,14 @@ export const PRESS = [
   { src: '모바일히어로즈', kind: '마케터 커뮤니티', date: '2020 – 2023', title: '리프트오프 주관 마케터 모임 · 인터뷰 게재', desc: '모바일 앱 마케터 커뮤니티에서 활동하며 인하우스 퍼포먼스 마케팅 경험을 공유했고, 인터뷰가 게재됐습니다.', href: '' },
 ];
 
-export const pressSection = (id = 'press') => `<section class="section" id="${id}" aria-labelledby="${id}-title">
+export const pressSection = (id = 'press', minimal = false) => minimal ? `<section class="section" id="${id}" aria-labelledby="${id}-title">
+  <div class="container">
+    <div class="sh-row"><h2 class="title1" id="${id}-title">외부 소개</h2></div>
+    <dl class="rows">
+      ${PRESS.map(x => `<div class="row reveal"><dt>${x.src}</dt><dd>${x.href ? `<a class="text-link" href="${x.href}" target="_blank" rel="noopener noreferrer">${x.title}${icon.out}</a>` : `<p>${x.title}</p>`}</dd></div>`).join('\n      ')}
+    </dl>
+  </div>
+</section>` : `<section class="section" id="${id}" aria-labelledby="${id}-title">
   <div class="container">
     <div class="sh-split">
       <div><span class="eyebrow">PRESS</span><h2 class="title1" id="${id}-title">외부에 소개된 일</h2></div>
