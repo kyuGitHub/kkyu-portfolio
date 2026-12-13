@@ -67,7 +67,7 @@ export default {
       <div class="wl-row wl-row--head mono" aria-hidden="true"><span>Company</span><span>Role</span><span>Type</span><span>Years</span></div>
       ${[['페퍼저축은행', '디지털뱅킹 매니저(팀장)', 'Savings bank', "'18 – Now"], ['NH농협캐피탈', '다이렉트금융팀 파트장', 'Capital', "'13 – '18"], ['알프스드림', '대표 (창업)', 'Startup', "'10 – '13"], ['SBI저축은행', '웹 PM', 'Savings bank', "'07 – '10"]].map(([c, r, t, y]) => `<div class="wl-row" role="listitem"><b class="wl-c">${c}</b><span class="wl-p">${r}</span><span class="wl-t">${t}</span><span class="wl-y num">${y}</span></div>`).join('\n      ')}
     </div>
-    <p class="tools">Figma · Amplitude · AppsFlyer · Tableau · Claude Code · MCP · Obsidian · WBS · RFP</p>
+    <ul class="tools" aria-label="도구">${["Figma","Amplitude","AppsFlyer","Tableau","Claude Code","MCP","Obsidian","WBS","RFP"].map(t => `<li>${t}</li>`).join("")}</ul>
   </div>
 </section>
 

@@ -197,6 +197,7 @@ export function casePage(c) {
           </figure>` : `<p class="case-key">${key}</p>${stats.length ? `<dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}`}
         </div>
         <div class="hs-intro-side">
+          ${c.lead ? `<p class="hs-answer">${strip(c.lead).split(/(?<=다\.)\s/)[0]}</p>` : ''}
           <span class="mono-label">CREDITS</span>
           <dl class="hs-credits">
             ${c.summary.filter(([k, v]) => k !== '결과' && !(k === '규모' && stats.some(([n]) => strip(v).includes(strip(n))))).map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n            ')}
@@ -231,7 +232,7 @@ export const PRESS = [
 
 export const pressSection = (id = 'press', minimal = false) => minimal ? `<section class="section" id="${id}" aria-labelledby="${id}-title">
   <div class="container">
-    <div class="sh-row"><h2 class="title1" id="${id}-title">외부 소개</h2></div>
+    <div class="sh-row sh-row--minor"><h2 class="title3" id="${id}-title">외부 소개</h2></div>
     <dl class="rows">
       ${PRESS.map(x => `<div class="row reveal"><dt>${x.src}</dt><dd>${x.href ? `<a class="text-link" href="${x.href}" target="_blank" rel="noopener noreferrer">${x.title}${icon.out}</a>` : `<p>${x.title}</p>`}</dd></div>`).join('\n      ')}
     </dl>

@@ -3,9 +3,9 @@ import { F, icon, LINKS, stamp } from '../../scripts/lib.mjs';
 // FP = First Penguin: marks things done first (사내·업계 최초, 0→1)
 const featured = [
   { href: '/work/loan-comparison.html', org: '페퍼저축은행', type: 'Growth', big: '대출비교', bigWord: true, unit: `월 ${F.loan.start} → ${F.loan.peak}`, image: '/assets/img/thumb/loan-comparison.webp', imageAlt: '토스에서 페퍼저축은행 대출로 이어지는 화면', title: '대출비교 신사업', desc: `월 ${F.loan.start}에서 ${F.loan.peak}으로`, fp: '0→1' },
-  { href: '/work/mobile-banking.html', org: '페퍼저축은행', type: '0→1', big: '모바일뱅킹', bigWord: true, unit: '비대면 채널 0→1', image: '/assets/img/thumb/mobile-banking.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 화면', title: '차세대 모바일뱅킹', desc: '비대면 채널 0→1', fp: '0→1' },
   { href: '/work/data-cx.html', org: '페퍼저축은행', type: 'Data', big: '데이터 CX', bigWord: true, unit: `행동 이벤트 ${F.data.events}개 설계`, image: '/assets/img/work/cover-data.webp', imageAlt: '행동 데이터 이벤트를 점으로 표현한 커버', cover: true, title: '데이터 파이프라인', desc: '사내 첫 클라우드 분석', fp: '사내 최초' },
   { href: '/work/system-integration.html', org: '페퍼저축은행', type: 'System', big: '통합시스템', bigWord: true, unit: '4개 시스템 → 1', image: '/assets/img/work/cover-integration.webp', imageAlt: '시스템 4개가 하나로 합쳐지는 커버', cover: true, title: '통합시스템 PM', desc: `${F.integration.budget} · ${F.integration.people} · 진행 중` },
+  { href: '/work/mobile-banking.html', org: '페퍼저축은행', type: '0→1', big: '모바일뱅킹', bigWord: true, unit: '비대면 채널 0→1', image: '/assets/img/thumb/mobile-banking.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 화면', title: '차세대 모바일뱅킹', desc: '비대면 채널 0→1', fp: '0→1' },
 ];
 
 const aiTeaser = [
@@ -54,7 +54,7 @@ export default {
   <div class="container">
     <div class="feat-head">
       <h2 class="statement" id="work-title">금융의 새 채널을<br>먼저 열어 온 기록.</h2>
-      <span class="mono-label">FEATURED WORK</span>
+      <a class="feat-all" href="/work.html"><span class="mono-label">FEATURED WORK</span><span class="feat-all-t">케이스 7건 · Work 전체 보기 ${icon.out}</span></a>
     </div>
     <div class="feat-grid">
       ${featured.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
@@ -65,10 +65,7 @@ export default {
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type} <span aria-hidden="true">↗</span></span></span>
       </a>`).join('\n      ')}
     </div>
-    <div class="feat-more">
-      <p class="statement">케이스 7건,<br>전부 먼저 뛰어든 일</p>
-      <a class="btn-box btn-box--solid" href="/work.html">Work 전체 보기 ${icon.out}</a>
-    </div>
+    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">나머지 케이스 3건 더 보기 →</a></div>
   </div>
 </section>
 

@@ -1715,3 +1715,37 @@ main > :last-child:not(.close) { margin-bottom: 0; }
 @media (max-width: 719px) { .falls { gap: 24px; } }
 @media (min-width: 1024px) { .js .hs.is-h .hs-back { position: static; margin-bottom: 4px; } }
 .feat-media.is-cover { background: radial-gradient(80% 70% at 50% 60%, rgba(255,170,90,.10), transparent 70%), #0a0f13; }
+
+/* ===================== R8 · review round 8 ===================== */
+.case-body .results { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important; }
+@media (max-width: 719px) { .case-body .results { grid-template-columns: 1fr 1fr !important; } }
+/* hero side: one-line answer + credits, bottom-aligned to the cover */
+.hs-answer { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.55; font-weight: 600; color: var(--ice); letter-spacing: -0.02em; margin: 0 0 20px; }
+@media (min-width: 1024px) { .js .hs.is-h .hs-intro-side { align-self: end; align-content: end; border-top: 0; padding: 0 0 4px; } }
+/* strip: screens on a dark mat, last card finishes inside the viewport */
+@media (min-width: 1024px) {
+  .js .hs.is-h .hs-frame { background: #0b1117; padding: 5vh 2vw; }
+  .js .hs.is-h .hs-frame img { background: #1a2128; padding: 14px; border: 1px solid rgba(159,211,221,.12); filter: brightness(.82) contrast(1.05); box-sizing: border-box; }
+  .js .hs.is-h .hs-track { padding-right: 4vw; }
+}
+/* home featured: one header row above the grid */
+.feat-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.feat-all { display: grid; gap: 8px; justify-items: end; text-decoration: none; color: var(--ice); }
+.feat-all-t { font-weight: 600; font-size: 15px; display: inline-flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--ice-line); padding-bottom: 4px; }
+.feat-all:hover .feat-all-t { border-color: var(--ice); }
+.feat-more--slim { display: flex; justify-content: flex-end; padding-top: 28px; margin-top: 0; min-height: 0; border: 0; }
+@media (max-width: 719px) { .feat-all { justify-items: start; } }
+/* case body wider on desktop */
+@media (min-width: 1024px) { .case-body > p, .case-body > ul, .case-body > ol, .case-body > h3 { max-width: 820px; } }
+/* labels */
+.mono-label, .hs-credits dt, .wl-row--head, .close-base .mono, .depth, .feat-client, .hs-stats dd, .kv-proof span { font-size: max(12px, 1em); color: #9fb3bd; }
+.hs-credits dt { font-size: 12px; }
+@media (max-width: 479px) { .site-nav a, header nav a { padding: 12px 6px; } }
+/* about */
+.tools { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tools li { border: 1px solid var(--ice-line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--ice-2); }
+.sh-row--minor .title3 { font-size: clamp(20px, 1.8vw, 26px); }
+#press-about { padding-top: clamp(40px, 5vw, 64px); }
+.section + .section { padding-top: clamp(72px, 8vw, 120px); }
+.feat-all-t { white-space: nowrap; }
+.feat-all-t svg { width: 14px; height: 14px; flex: none; }
