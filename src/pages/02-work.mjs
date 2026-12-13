@@ -57,6 +57,7 @@ const loan = {
   title: '대출비교 신사업과 제휴 10개사 · 김현규',
   description: `광고 운영팀 0→1부터 대출비교 신사업 승격, 제휴 10개사 운영까지. 월 ${F.loan.start}에서 월 최대 ${F.loan.peak}.`,
   body: casePage({
+    cover: '/assets/img/work/loan-toss.webp',
     back, eyebrow: '페퍼저축은행 · 2018.08 – 현재',
     title: `월 ${F.loan.start}이던 대출 채널을<br>월 최대 ${F.loan.peak}으로`,
     lead: `대출비교 서비스를 초기부터 주도해 월 ${F.loan.start}이던 신용대출을 ${F.loan.early}으로 키웠습니다. 이후 토스·카카오뱅크 등 제휴 ${F.loan.partners}로 넓혀 월 최대 ${F.loan.peak}을 기록했고, 계약부터 정산과 내부통제까지 총괄합니다.`,
@@ -76,6 +77,7 @@ const toss = {
   title: '웹뷰인토스 대출신청 · 김현규',
   description: '토스 앱 안에서 페퍼저축은행 대출 신청을 끝까지 마치는 웹뷰 프로젝트. 준법·정보보호 검토, 요구사항, WBS를 맡은 프로젝트 PM.',
   body: casePage({
+    cover: '/assets/img/work/toss-card.webp',
     back, eyebrow: '페퍼저축은행 × 토스 · 2026.03 – 2026.06',
     title: '토스 앱 안에서<br>대출 신청을 끝까지 마치기',
     lead: '토스 사용자가 앱을 떠나지 않고 페퍼저축은행 대출을 신청부터 약정까지 마치는 웹뷰를 만든 프로젝트입니다. 프로젝트 PM으로 준법·정보보호 검토, 요구사항, WBS와 마일스톤을 맡아 개발을 완료했습니다.',
@@ -96,6 +98,7 @@ const mkt = {
   title: '인하우스 광고 운영팀 0→1 · 김현규',
   description: `마케팅 조직이 없던 저축은행에 광고 운영팀을 0에서 세팅. 대행사 없이 ${F.marketing.team}이 ${F.marketing.spend} 광고비를 직접 집행하고 본부 조직으로 승격.`,
   body: casePage({
+    cover: '/assets/img/work/cover-inhouse.webp',
     back, eyebrow: '페퍼저축은행 · 2018.08 – 2019.10',
     title: '대행사 없이<br>광고를 직접 운영하는 팀 만들기',
     lead: '합류 당시 회사에는 마케팅 조직이 없었습니다. 광고 운영팀을 0에서 세팅하고, 대행사에 맡기지 않고 팀이 직접 매체를 다루며 학습하는 인하우스 모델을 만들었습니다. 성과를 데이터로 인정받아 팀은 본부 조직으로 승격됐습니다.',
@@ -115,6 +118,7 @@ const bank = {
   title: '차세대 모바일뱅킹 0→1 · 김현규',
   description: `비대면 채널이 없던 저축은행의 차세대 모바일뱅킹을 설계한 서비스기획 PM. 예산 ${F.banking.budget}, 출시 1년 MAU ${F.banking.mau}.`,
   body: casePage({
+    cover: '/assets/img/work/banking-app.webp',
     back, eyebrow: `페퍼저축은행 · ${F.banking.period}`,
     title: '비대면 채널이 없던 저축은행에<br>모바일뱅킹을 만들기',
     lead: `서비스기획 PM이자 발주자로 APP·WEB·ADMIN 전 범위를 설계하고, 출시 후 운영까지 책임졌습니다. 출시 1년 만에 예금 ${F.banking.deposit}, 대출 ${F.banking.loan}, MAU ${F.banking.mau}을 기록했습니다.`,
@@ -134,6 +138,7 @@ const integ = {
   title: '통합시스템 구축 총괄 PM · 김현규',
   description: `부서별 시스템 4개를 하나로 통합하는 프로젝트를 직접 제안하고 발주한 총괄 PM. 예산 ${F.integration.budget}, ${F.integration.people}, ${F.integration.months}.`,
   body: casePage({
+    cover: '/assets/img/work/cover-integration.webp',
     back, eyebrow: '페퍼저축은행 · 2026.06 – 진행 중',
     title: '부서마다 따로 쓰던 시스템 4개를<br>하나로 묶자고 제안하기',
     lead: `고객, 상품, 정산 업무가 부서별 시스템에서 중복 운영되는 기술 부채를 문제로 정의하고, 통합을 직접 제안해 예산을 확보했습니다. 지금은 ${F.integration.people} 규모 프로젝트의 총괄 PM입니다. 19년 전 첫 프로젝트도 4개를 1개로 합치는 일이었습니다.`,
@@ -153,6 +158,7 @@ const data = {
   title: '데이터 파이프라인 구축과 고객경험 개선 · 김현규',
   description: `AppsFlyer·Amplitude·Tableau 데이터 파이프라인 구축, 사내 첫 클라우드 분석 환경 도입, 행동 데이터 ${F.data.events}개 이벤트 설계. Retention ${F.data.retention}.`,
   body: casePage({
+    cover: '/assets/img/work/cover-data.webp',
     back, eyebrow: '페퍼저축은행 · 2021.03 – 2024.12',
     title: '금융사 안에 데이터 파이프라인을<br>직접 깔기',
     lead: '모바일뱅킹 출시 후, 의사결정에 필요한 데이터를 현업이 직접 볼 수 없다는 것이 가장 큰 병목이었습니다. CXM팀을 만들고 사내 첫 클라우드 분석 환경을 도입해 현업이 대시보드를 직접 만드는 단계까지 정착시켰습니다.',
@@ -173,6 +179,7 @@ const reg = {
   title: '규제를 설계로 풀기 · 김현규',
   description: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템, 소송 대응까지. 규제 대응을 화면과 운영 프로세스로 고정한 사례.',
   body: casePage({
+    cover: '/assets/img/work/cover-regulation.webp',
     back, eyebrow: '페퍼저축은행 · 2025.01 – 현재',
     title: '규제 대응을<br>화면과 프로세스에 녹이기',
     lead: '준법과 운영이 서로 다른 답을 낼 때 양쪽이 받아들일 안을 만들고, 그 안을 화면과 시스템에 녹였습니다. 2025년부터 디지털기획 담당으로 맡은 규제·운영 과제 네 가지입니다.',

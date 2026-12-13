@@ -404,4 +404,32 @@
       });
     });
   }
+
+  // Case pages: vertical scroll drives a horizontal strip on wide screens
+  var hs = document.querySelector('[data-hs]');
+  if (hs && !RM) {
+    var track = hs.querySelector('.hs-track'), sticky = hs.querySelector('.hs-sticky');
+    var bar = document.createElement('span'); bar.className = 'hs-progress'; bar.setAttribute('aria-hidden', 'true'); sticky.appendChild(bar);
+    var dist = 0;
+    var setup = function () {
+      var wide = window.innerWidth >= 1024;
+      hs.classList.toggle('is-h', wide);
+      if (!wide) { hs.style.height = ''; track.style.setProperty('--hx', '0px'); return; }
+      dist = Math.max(0, track.scrollWidth - window.innerWidth);
+      hs.style.height = (sticky.offsetHeight + dist) + 'px';
+      move();
+    };
+    var move = function () {
+      if (!hs.classList.contains('is-h')) return;
+      var top = hs.getBoundingClientRect().top - (header ? header.offsetHeight : 0);
+      var k = Math.min(1, Math.max(0, -top / Math.max(1, dist)));
+      track.style.setProperty('--hx', (-k * dist).toFixed(1) + 'px');
+      sticky.style.setProperty('--hp', k.toFixed(4));
+    };
+    setup();
+    window.addEventListener('resize', setup);
+    window.addEventListener('load', setup);
+    hs.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', setup); });
+    window.addEventListener('scroll', move, { passive: true });
+  }
 })();

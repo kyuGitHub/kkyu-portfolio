@@ -149,24 +149,43 @@ export function caseCard(c, i = 9) {
 }
 
 const SHOW = ['결과', '화면', '목표 지표'];
+const strip = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 export function casePage(c) {
   const key = (c.summary.find(([k]) => k === '결과') || c.summary[c.summary.length - 1])[1];
+  const all = c.sections.map(s => s.body).join('');
+  // Up to three result numbers for the intro, taken from the results block
+  const stats = [...all.matchAll(/<div class="v">(.*?)<\/div><div class="k">(.*?)<\/div>/g)].slice(0, 3).map(m => [m[1], strip(m[2])]);
+  // Every image in the case becomes a frame on the horizontal strip
+  const imgs = [...all.matchAll(/<img [^>]*>/g)].map(m => m[0].replace(/ loading="(eager|lazy)"/, ' decoding="async"'));
+  const first = strip(c.lead).split(/(?<=[.다])\s/)[0];
   const sec = s => `<section class="case-section reveal">
     <h2>${s.h}</h2>
     <div class="case-body">${s.body}</div>
   </section>`;
-  const shown = c.sections.filter(s => SHOW.includes(s.h));
+  const shown = c.sections.filter(s => SHOW.includes(s.h) && s.h !== '화면');
   const more = c.sections.filter(s => !SHOW.includes(s.h));
-  return `<div class="container">
-  <section class="case-hero">
-    <a class="text-link back" href="${c.back.href}">${icon.back}${c.back.label}</a>
-    <span class="case-meta num">${c.eyebrow}</span>
-    <h1 class="display2">${c.title}</h1>
-    <p class="case-key">${key}</p>
-  </section>
-  <dl class="summary">
-    ${c.summary.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n    ')}
-  </dl>
+  return `<div class="hs" data-hs>
+  <div class="hs-sticky">
+    <div class="hs-track">
+      <section class="hs-panel hs-intro">
+        <a class="hs-back mono" href="${c.back.href}">← Back to ${c.back.label}</a>
+        <span class="hs-client">${c.eyebrow}</span>
+        <h1 class="hs-title">${c.title}</h1>
+        ${c.cover ? `<figure class="hs-cover film"><img src="${c.cover}" alt="" width="1600" height="1000"></figure>` : `<p class="case-key">${key}</p>`}
+        ${stats.length ? `<span class="hs-label mono">FP delivered</span>
+        <dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}
+      </section>
+      <section class="hs-panel hs-statement">
+        <p class="statement">${first}</p>
+        <dl class="hs-credits">
+          ${c.summary.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n          ')}
+        </dl>
+      </section>
+      ${imgs.map((im, i) => `<figure class="hs-panel hs-frame${/height="(\d+)"/.exec(im) && +/height="(\d+)"/.exec(im)[1] > +(/width="(\d+)"/.exec(im) || [0, 9999])[1] ? ' hs-frame--tall' : ''}">${im}</figure>`).join('\n      ')}
+    </div>
+  </div>
+</div>
+<div class="container case-rest">
   ${shown.map(sec).join('\n  ')}
   ${more.length ? `<details class="case-more">
     <summary><span>과정 펼치기</span><i aria-hidden="true"></i></summary>

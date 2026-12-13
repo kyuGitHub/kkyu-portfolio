@@ -115,6 +115,7 @@ const sb = {
   title: '세컨브레인 · 김현규',
   description: `회의록·요구사항·의사결정을 연결된 지식으로 쌓는 팀 단위 AI 시스템. 회의록 작성 ${F.secondBrain.minutes}, 요구사항 ${F.secondBrain.requirements} 축적.`,
   body: casePage({
+    cover: '/assets/img/work/secondbrain-1.webp',
     back, eyebrow: 'AI · 2025.02 – 현재 · 운영 중',
     title: '휘발되던 회의와 결정을<br>추적 가능한 자산으로',
     lead: `회의록, 요구사항, 의사결정이 사람의 기억과 메신저에 흩어져 사라지던 문제를 풀기 위해 만든 시스템입니다. 30억 규모 통합시스템 프로젝트 팀에 사내 최초로 팀 단위로 적용했습니다.`,
@@ -135,6 +136,7 @@ const kg = {
   title: '넬그레이브 · 김현규',
   description: 'AI 에이전트와 1인 개발한 세로형 다크판타지 서바이버 슈팅 게임. 기획과 품질 기준은 사람이, 개발은 AI가.',
   body: casePage({
+    cover: '/assets/img/work/knellgrave-1.webp',
     back, eyebrow: `개인 프로젝트 · 프로토타입 ${F.knellgrave.version}`,
     title: '개발 전문가가 아닌 PM이<br>AI 에이전트와 게임 만들기',
     lead: '『넬그레이브: 마지막 종지기』는 한 손으로 15분 한 판을 즐기는 세로형 다크판타지 서바이버 슈팅 게임입니다. PM이 AI 에이전트만으로 실제 제품을 어디까지 만들 수 있는지 확인하려고 시작했습니다.',
@@ -155,6 +157,7 @@ const ad = {
   title: '어드민 화면 제너레이터 · 김현규',
   description: '요구사항을 넣으면 디자인 시스템 규격대로 어드민 화면과 화면정의서를 만드는 AI 도구. PPT 화면설계서를 대체하는 것이 목표.',
   body: casePage({
+    cover: '/assets/img/work/admin-generator.webp',
     back, eyebrow: '개인 프로젝트 · 2026.10 · 약 4주 · 사내 파일럿 제안 준비',
     title: 'PPT 화면설계서 대신<br>동작하는 화면을 넘기기',
     lead: 'PM이 요구사항을 넣으면 디자인 시스템 규격대로 동작하는 어드민 화면을 AI가 만들고, PM은 클릭으로 고친 뒤 화면정의서와 함께 개발자에게 넘깁니다. 문제 정의, PRD, 구현까지 약 4주 동안 직접 진행했습니다.',
