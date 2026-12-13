@@ -5,12 +5,14 @@ const T = {
   sb: { href: '/ai/second-brain.html', title: '세컨브레인' },
   kg: { href: '/ai/knellgrave.html', title: '넬그레이브' },
   ad: { href: '/ai/admin-generator.html', title: '어드민 화면 제너레이터' },
+  hub: { href: '/ai/project-hub.html', title: '프로젝트 허브' },
 };
 
 const cards = [
   { ...T.sb, year: "'25 –", key: `회의록 ${F.secondBrain.minutes}`, image: '/assets/img/work/secondbrain-1.webp', imageAlt: '세컨브레인 지식 그래프 화면 (샘플 데이터)', eyebrow: '2025.02 – 현재 · 운영 중', title: '세컨브레인', desc: `Plaud 녹음 → Claude 변환 → 옵시디언 위키로 이어지는 팀 지식 시스템. 30억 통합 프로젝트 팀에 사내 최초로 적용해 요구사항 ${F.secondBrain.requirements}, 의사결정 ${F.secondBrain.decisions}을 쌓았습니다.`, badges: ['사내 최초 팀 적용', '운영 중'] },
   { ...T.kg, year: "'26", key: 'PM × AI 에이전트 게임', image: '/assets/img/work/knellgrave-1.webp', imageAlt: '넬그레이브 게임 화면', eyebrow: `개인 프로젝트 · 프로토타입 ${F.knellgrave.version}`, title: '넬그레이브', desc: '세로형 다크판타지 서바이버 슈팅 게임. 기획·플레이 피드백·아트 디렉팅은 사람이, 코드·테스트·픽셀 아트 생성은 AI가 맡아 1인 개발했습니다.', badges: ['게임', '프로토타입'] },
   { ...T.ad, year: "'26", key: 'PPT 대신 동작하는 화면', image: '/assets/img/work/admin-generator.webp', imageAlt: '어드민 화면 제너레이터의 화면 목록',  eyebrow: '개인 프로젝트 · 2026.10 · 약 4주', title: '어드민 화면 제너레이터', desc: '요구사항을 넣으면 디자인 시스템 규격대로 어드민 화면과 화면정의서를 만드는 도구. PPT 화면설계서를 대체하는 것이 목표입니다.', badges: ['업무 도구', '사내 파일럿 제안'] },
+  { ...T.hub, year: "'26 –", key: `회의 전 화면 한 장 ${F.hub.screen}`, image: '/assets/img/work/project-hub.webp', imageAlt: '프로젝트 허브 운영 구조도: 사용자, 지식관리, 클라우드, 외부 서비스 4개 영역', eyebrow: '2026.11 – 현재 · 개발 중', title: '프로젝트 허브', desc: '세컨브레인, 화면 제너레이터, 산출물 검증을 한 앱으로 합치고 있습니다. 요구사항·프로세스·화면설계를 한곳에서 관리하고 AI로 서로 대조합니다.', badges: ['팀 단위 AI', '개발 중'] },
 ];
 
 const agents = [
@@ -43,7 +45,7 @@ const by = layer => agents.filter(a => a.layer === layer);
 const list = {
   path: 'ai.html', nav: 'ai',
   title: 'AI Lab · 김현규',
-  description: `세컨브레인, 넬그레이브, 어드민 화면 제너레이터까지 AI로 직접 만든 프로젝트 3개와, 역할을 나눠 일하는 업무용 AI 에이전트 ${F.agents.count}의 구성.`,
+  description: `세컨브레인, 넬그레이브, 어드민 화면 제너레이터, 프로젝트 허브까지 AI로 직접 만든 프로젝트 4개와, 역할을 나눠 일하는 업무용 AI 에이전트 ${F.agents.count}의 구성.`,
   body: `
 <section class="wl-hero container">
     <h1 class="mega">AI Lab<sup class="num">(${cards.length})</sup></h1>
@@ -55,7 +57,7 @@ const list = {
     <div class="sh-split">
       <div><h2 class="eyebrow" id="projects-title">PROJECTS · AI로 만든 것</h2></div>
     </div>
-    <div class="feat-grid feat-grid--3">
+    <div class="feat-grid feat-grid--3 feat-grid--quad">
       ${cards.map((c, i) => `<a class="feat-item" href="${c.href}">
         <figure class="feat-media${/knellgrave/.test(c.image) ? "" : " is-shot"}"><img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000">${stamp(c.image)}</figure>
         <span class="feat-cap"><span class="feat-client">${c.year}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.key}</span></span>
@@ -104,6 +106,7 @@ const list = {
       <div class="row reveal"><dt>검증</dt><dd class="row-body"><h3>실수하면 안 되는 일일수록 원문 대조</h3></dd></div>
       <div class="row reveal"><dt>권한</dt><dd class="row-body"><h3>역할별 권한과 금지 규칙을 문서로</h3></dd></div>
       <div class="row reveal"><dt>확산</dt><dd class="row-body"><h3>혼자 쓰지 않고 팀에 퍼뜨리기</h3></dd></div>
+      <div class="row reveal"><dt>체험</dt><dd class="row-body"><h3>사용법 교육보다 바로 쓰는 환경을 먼저</h3></dd></div>
     </dl>
     <p class="caption press">더 보기 · ${ext(LINKS.diary, '에이전트 일기')}</p>
   </div>
@@ -170,8 +173,29 @@ const ad = {
       { h: '목표 지표', body: results([['30분 이내', '새 화면 하나 (현재 30분~3시간)', '목표'], ['10개 이상', '1시간에 만드는 화면 컨셉', '목표'], ['0건', '개발자가 되묻는 항목', '목표']]) + '<p class="caption">파일럿 전이라 모두 목표치입니다. 결과가 나오면 업데이트합니다.</p>' },
       { h: '배운 점', body: '<p>AI에게 자유를 줄수록 결과를 믿기 어려웠습니다. 출력 형식을 스키마로 묶고 검증과 재시도를 붙이자, 현업에 넘길 수 있는 수준으로 결과가 안정됐습니다.</p>' },
     ],
-    prev: T.kg,
+    prev: T.kg, next: T.hub,
   }),
 };
 
-export default [list, sb, kg, ad];
+const hub = {
+  path: 'ai/project-hub.html', nav: 'ai',
+  title: '프로젝트 허브 · 김현규',
+  description: `세컨브레인, 화면 제너레이터, 산출물 검증을 한 앱으로 합친 팀 단위 AI 허브. 팀원은 회의 전에 화면 한 장을 ${F.hub.screen}에 만들어 갑니다.`,
+  body: casePage({
+    cover: '/assets/img/work/project-hub.webp', heroStat: false,
+    back, eyebrow: 'AI · 2026.11 – 현재 · 개발 중',
+    title: '흩어진 AI 도구를<br>프로젝트 허브 하나로',
+    lead: '세컨브레인, 화면 제너레이터, 산출물 검증을 한 앱으로 합치고 있습니다. 요구사항·프로세스·화면설계를 한곳에서 관리하고 AI로 서로 대조해, 감리·검수 증적과 PM 품질관리에 씁니다.',
+    summary: [['역할', '기획 · 설계 · 개발 지휘 · 운영 관리'], ['기간', '2026.11 – 현재'], ['사용자', '팀원 · 관리자 · 외부 개발사'], ['결과', `화면 한 장 ${F.hub.screen}`]],
+    sections: [
+      { h: '문제', body: `<p>통합시스템 프로젝트는 ${F.integration.vendor}이 함께 움직입니다. 내부 직원이 원하는 기능을 개발사에 설명하고 확인받는 일이 매일 반복됩니다. 말과 문서로 설명하면 서로 다르게 이해해, 같은 설명을 몇 번씩 되풀이하는 일이 많았습니다.</p><p>팀원들도 AI를 써 보고 싶어 했습니다. 하지만 회의, 보고, 문서 작업에 하루가 다 가서 새 도구를 배울 시간을 낼 수 없었습니다.</p><h3>목표 두 가지</h3><ol class="case-list"><li>개발사에 원하는 걸 빠르고 정확하게 전달합니다.</li><li>팀원이 따로 시간을 내지 않아도 AI 덕을 보게 합니다.</li></ol>` },
+      { h: '구조', body: `<p>운영 구조를 사용자, 지식관리, 클라우드, 외부 서비스 4개 영역으로 나눴습니다. 위 그림이 그 구조도입니다.</p><dl class="rows"><div class="row"><dt>사용자</dt><dd class="row-body"><p>팀원은 요청하고 결과를 받아 봅니다. 관리자는 지식, 허브 계정, 허브 개발을 맡습니다. 외부 개발사는 프로젝트 허브에만 접근합니다.</p></dd></div><div class="row"><dt>지식관리</dt><dd class="row-body"><p>Claude Code가 작업의 중심입니다. 회의 녹음을 전사해 옵시디언 위키로 쌓고, 보고서와 회의록을 쓰고, 정기 작업은 크론잡으로 돌립니다.</p></dd></div><div class="row"><dt>클라우드</dt><dd class="row-body"><p>프로젝트 허브와 디자인 시스템 3종(어드민, APP/WEB, 문서)을 둡니다. 허브는 Claude 데스크탑으로 개발합니다.</p></dd></div><div class="row"><dt>외부 서비스</dt><dd class="row-body"><p>Plaud(회의 녹음), Notion(운영 페이지), Figma(화면설계), GitHub·Vercel·Supabase(허브 코드, 배포, 로그인과 DB)</p></dd></div></dl><h3>접근의 경계</h3><ul><li>밖에서 가입할 수 없고, 관리자가 계정을 직접 등록한 사람만 허브에 들어옵니다.</li><li>외부 개발사는 허브에만 접근하고, 팀 지식이 있는 지식관리 영역에는 접근하지 않습니다.</li></ul>` },
+      { h: '주요 기능', body: `<figure class="figure"><div class="frame"><ol class="flow"><li><b>세컨브레인</b><span>회의, 요구사항, 결정을 이어서 추적</span></li><li><b>요구사항</b><span>요구사항을 한곳에서 관리</span></li><li><b>프로세스</b><span>업무 프로세스 정의</span></li><li><b>화면설계 자동화</b><span>AI로 화면을 만들고 Figma로 배포</span></li><li><b>검증</b><span>요구사항·프로세스·화면을 AI로 교차 대조</span></li></ol></div><figcaption>허브의 주요 기능 ${F.hub.features}</figcaption></figure><p class="caption">Claude API · Supabase · Vercel · GitHub</p>` },
+      { h: '달라진 것', body: `<p>예전에는 원하는 화면을 말과 문서로 설명했습니다. 지금은 팀원이 회의 전에 AI로 화면을 먼저 만들어 갑니다. 한 장에 <strong>${F.hub.screen}</strong>이면 됩니다. 화면을 띄워 놓고 "이렇게 만들어 주세요" 하면 설명이 끝납니다.</p><p>팀원이 하는 일은 두 가지뿐입니다. 필요한 걸 요청하고, 허브에서 결과를 받아 봅니다. 회의록 정리, 자료 연결, 계정 관리 같은 뒷일은 관리자가 맡습니다.</p>` + results([[F.hub.features, '허브 주요 기능'], [F.hub.designSystems, '디자인 시스템']]) },
+      { h: '배운 점', body: '<p>사용법부터 가르치지 않았습니다. 원하는 화면을 말하면 AI가 바로 만들어 주는 환경을 먼저 만들어 줬습니다. 한 번 써 보고 "이거 되네" 싶으니, 그다음부터는 알아서 씁니다. AI 도입이 더디다면 교육 일정부터 잡기보다 팀원이 오늘 바로 시간을 줄일 수 있는 일 하나를 먼저 찾는 게 빠릅니다.</p>' },
+    ],
+    prev: T.ad,
+  }),
+};
+
+export default [list, sb, kg, ad, hub];

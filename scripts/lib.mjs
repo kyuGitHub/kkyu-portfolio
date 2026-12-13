@@ -34,6 +34,7 @@ export const STAMPS = {
   '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
   '/assets/img/work/knellgrave-1.webp': "'26 KNELLGRAVE",
   '/assets/img/work/admin-generator.webp': "'26 ADMIN GENERATOR",
+  '/assets/img/work/project-hub.webp': "'26 PROJECT HUB",
 };
 const SCREENS = new Set(['/assets/img/work/secondbrain-1.webp', '/assets/img/work/admin-generator.webp']);
 export const stamp = src => STAMPS[src] ? `<span class="stamp${SCREENS.has(src) ? ' stamp--screen' : ''}" aria-hidden="true">${SCREENS.has(src) ? 'SCREEN · ' + STAMPS[src].replace(/^'\d\d /, '') : STAMPS[src]}</span>` : '';
@@ -49,6 +50,7 @@ export const CASE_IMG = {
   '/ai/second-brain.html': '/assets/img/work/secondbrain-1.webp',
   '/ai/knellgrave.html': '/assets/img/work/knellgrave-1.webp',
   '/ai/admin-generator.html': '/assets/img/work/admin-generator.webp',
+  '/ai/project-hub.html': '/assets/img/work/project-hub.webp',
 };
 export const ext = (href, label) => `<a class="text-link" href="${href}" target="_blank" rel="noopener noreferrer">${label}${icon.out}</a>`;
 
@@ -169,7 +171,7 @@ export function casePage(c) {
   const all = c.sections.map(s => s.body).join('');
   // Up to three result numbers for the intro, taken from the results block
   const stats = [...all.matchAll(/<div class="v">(.*?)<\/div><div class="k">(.*?)<\/div>/g)].slice(0, 3).map(m => [m[1], strip(m[2])]);
-  const heroStats = stats.slice(0, 1);
+  const heroStats = c.heroStat === false ? [] : stats.slice(0, 1);
   // Every image in the case becomes a frame on the horizontal strip
   const seen = new Set([c.cover]);
   const imgs = [...all.matchAll(/<img [^>]*>/g)].map(m => m[0]).filter(im => { const src = (/src="([^"]+)"/.exec(im) || [])[1]; if (seen.has(src)) return false; seen.add(src); return true; }).map(im => im.replace(/ loading="(eager|lazy)"/, ' decoding="async"'));

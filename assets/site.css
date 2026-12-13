@@ -1821,3 +1821,7 @@ img[src*="thumb/loan-comparison"], img[src*="thumb/toss-webview"] { filter: none
 img[src*="cover-data"] { filter: none !important; }
 img[src*="cover-integration"] { filter: none !important; }
 img[src*="cover-regulation"] { filter: none !important; }
+/* AI Lab: 4 projects as 2x2 */
+@media (min-width: 720px) { .feat-grid--quad { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; } }
+img[src*="project-hub"] { filter: none !important; }
+.hs-cover:has(img[src*="project-hub"])::before { display: none; }

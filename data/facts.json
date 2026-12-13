@@ -63,5 +63,10 @@
     "team": "5명",
     "spend": "월 3~5억",
     "media": "Google, Meta, Moloco, 검색광고"
+  },
+  "hub": {
+    "screen": "1~3분",
+    "features": "5개",
+    "designSystems": "3종"
   }
 }
