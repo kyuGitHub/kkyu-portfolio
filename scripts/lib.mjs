@@ -27,9 +27,9 @@ export const STAMPS = {
   '/assets/img/thumb/loan-comparison.webp': "'18 LOAN COMPARISON",
   '/assets/img/thumb/toss-webview.webp': "'26 WEB-VIEW-IN TOSS",
   '/assets/img/thumb/inhouse-marketing.webp': "'18 IN-HOUSE MARKETING",
-  '/assets/img/thumb/mobile-banking.webp': "'19 MOBILE BANKING 0→1",
+  '/assets/img/thumb/mobile-banking.webp': "'19 MOBILE BANKING 0>1",
   '/assets/img/work/cover-data.webp': "'21 432 EVENTS",
-  '/assets/img/work/cover-integration.webp': "'26 4→1 SYSTEM",
+  '/assets/img/work/cover-integration.webp': "'26 4>1 SYSTEM",
   '/assets/img/work/cover-regulation.webp': "'25 REGULATION",
   '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
   '/assets/img/work/knellgrave-1.webp': "'26 KNELLGRAVE",
@@ -182,6 +182,7 @@ export function casePage(c) {
   const sec = s => `<section class="case-section reveal${s.h === '배운 점' ? ' case-section--lesson' : ''}">
     <h2>${s.h}</h2>
     <div class="case-body">${dedupe(noShots(s.body))}</div>
+    ${(() => { const m = /<strong>([^<]{1,24})<\/strong>/.exec(s.body); return m && s.h !== '배운 점' ? `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span></aside>` : ''; })()}
   </section>`;
   const shown = c.sections.filter(s => !FOLD.includes(s.h));
   const more = [];

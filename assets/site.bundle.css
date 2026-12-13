@@ -1784,3 +1784,37 @@ main > :last-child:not(.close) { margin-bottom: 0; }
 /* stamps: AI screenshots get a neutral chip, not the film date */
 .stamp--screen { color: var(--ice); text-shadow: none; background: rgba(6,10,14,.7); border: 1px solid var(--ice-line); }
 @media (min-width: 1024px) { .js .hs.is-h .hs-intro { width: calc(100vw - 104px); } }
+
+/* ===================== R10 · review round 10 ===================== */
+/* case body: label | text (720) | aside figure */
+@media (min-width: 1024px) {
+  .case-section { grid-template-columns: 200px minmax(0, 720px) minmax(0, 1fr) !important; column-gap: clamp(32px, 4vw, 64px); }
+  .case-body > p, .case-body > ul, .case-body > ol { max-width: none; }
+  .case-aside { position: sticky; top: calc(var(--web-header-h, 64px) + 40px); align-self: start; padding-left: 20px; border-left: 1px solid var(--ice-line); }
+  .ca-v { display: block; font: 800 clamp(24px, 2.2vw, 36px)/1.15 var(--wds-font); letter-spacing: -0.03em; color: var(--ice); }
+}
+@media (max-width: 1023px) { .case-aside { display: none; } }
+/* gallery never touches the DEPTH rail */
+@media (min-width: 1024px) { .js .hs.is-h .hs-sticky { clip-path: inset(0 56px 0 0); } }
+/* second brain hero starts on the graph canvas */
+.hs-cover img[src*="secondbrain"] { object-position: 72% 50%; }
+/* home cards: metric overlay, title in the caption */
+.feat-num--metric { font: 800 clamp(20px, 2vw, 30px)/1.2 var(--wds-font); letter-spacing: -0.02em; color: #fff; }
+.about-teaser .at-line { font-size: clamp(28px, 2.8vw, 40px); font-weight: 800; letter-spacing: -0.035em; }
+.about-teaser { padding-bottom: 0; margin-bottom: 0; }
+.ai-sec { padding-top: clamp(64px, 7vw, 104px); }
+/* about: Korean headline, depth keeps darkening */
+.about-eyebrow { margin: 0 0 18px; color: var(--ice-2); }
+.about-h1 { margin: 0; font: 800 clamp(44px, 6.4vw, 104px)/1.05 var(--wds-font); letter-spacing: -0.05em; color: var(--ice); }
+.about-hero + .section.ice, main .section.ice { background: transparent !important; }
+main .section { padding-block: clamp(72px, 7vw, 104px); }
+/* work list: intentional film-edge tiles for earlier rows; tighter bottom */
+.wl-th--year { background: linear-gradient(#000 0 0) top / 100% 6px no-repeat, linear-gradient(#000 0 0) bottom / 100% 6px no-repeat, repeating-linear-gradient(90deg, transparent 0 6px, rgba(0,0,0,.9) 6px 10px) top / 100% 6px no-repeat, #1b1410 !important; border: 0 !important; color: #ff9b3d !important; }
+.wl-list { margin-bottom: 0; }
+/* footer clock stays on one line */
+.close-meta [data-clock-full] { white-space: nowrap; }
+@media (max-width: 479px) { .close-meta { font-size: 11px; } }
+.philo-grid .btn-box { margin-bottom: 0; }
+.section.ice, .section--ice { background: transparent !important; }
+#press-about { padding-top: 24px !important; }
+.case-aside::before { content: "KEY"; display: block; margin-bottom: 8px; font: 600 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .14em; color: #9fb3bd; }

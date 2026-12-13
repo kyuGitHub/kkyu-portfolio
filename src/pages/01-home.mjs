@@ -60,7 +60,7 @@ export default {
       ${featured.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
         <figure class="feat-media${c.cover ? ' is-cover' : ''}${c.shot ? ' is-shot' : ''}">
           <img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000">${stamp(c.image)}
-          ${c.big ? `<span class="feat-num num${c.bigWord ? " feat-num--word" : ""}">${c.big}${c.unit ? `<small>${c.unit}</small>` : ''}</span>` : ''}
+          ${c.unit ? `<span class="feat-num feat-num--metric">${c.unit}</span>` : ''}
         </figure>
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type} <span aria-hidden="true">↗</span></span></span>
       </a>`).join('\n      ')}
@@ -74,7 +74,7 @@ export default {
     <div class="philo-top mono"><span class="mono-label">PHILOSOPHY</span><span>0 → 1</span></div>
     <h2 class="manifesto" id="philo-title" data-fill>${manifesto.split(' ').map(w => `<span class="mw">${w}</span>`).join(' ')}</h2>
     <div class="philo-grid about-teaser">
-      <p class="at-line">${F.career.years} 차 디지털금융 PM, 김현규</p>
+      <h2 class="at-line">${F.career.years} 차 디지털금융 PM, 김현규</h2>
       <dl class="philo-facts">
         <div><dt class="num">20→35%</dt><dd>제품 전체 Retention</dd></div>
         <div><dt class="num">10</dt><dd>대출비교 제휴사</dd></div>

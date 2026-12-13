@@ -32,10 +32,8 @@ export default {
       <figure class="film about-thumb"><img src="/assets/img/profile-portrait.webp" alt="김현규 프로필 사진" width="720" height="1010"></figure>
       <p class="kv-name">김현규</p>
     </div>
-    <h1 class="fp-names" id="about-title">
-      <span class="fp-name" data-fit="wide"><span class="w"><b>F</b>irst</span> <span class="w"><b>P</b>enguin</span></span>
-      <span class="fp-name fp-name--2" data-fit="wide"><span class="w"><b>F</b>intech</span> <span class="w"><b>P</b>athfinder</span></span>
-    </h1>
+    <p class="mono-label about-eyebrow">FIRST PENGUIN · FINTECH PATHFINDER</p>
+    <h1 class="about-h1" id="about-title">먼저 뛰어들고,<br>길을 냅니다.</h1>
     <p class="kv-lead">${F.career.years} 차 디지털금융 PM. 지금은 페퍼저축은행 디지털뱅킹 매니저(팀장)로 일합니다.</p>
   </div>
 </section>

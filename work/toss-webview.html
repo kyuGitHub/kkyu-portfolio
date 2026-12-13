@@ -73,18 +73,22 @@
   <section class="case-section reveal">
     <h2>문제</h2>
     <div class="case-body"><p>제휴 채널에서 들어온 고객도 대출을 받으려면 결국 여러 단계를 거쳐야 합니다. 본인인증, 전자서명, 심사, 계좌·신분증·얼굴 인증, 금융소비자보호법에 따른 설명과 확인, 전자약정까지 모두 규제가 정한 절차입니다.</p><p>이 절차를 토스 앱 안의 웹뷰에서 끊김 없이 이어지게 하면서, 규제 요건은 하나도 빠뜨리지 않아야 했습니다.</p></div>
+    
   </section>
   <section class="case-section reveal">
     <h2>판단과 접근</h2>
     <div class="case-body"><figure class="figure"><div class="frame"><ol class="flow"><li><b>확인</b><span>적합성 확인, 휴대폰 본인인증, 약관 동의</span></li><li><b>심사</b><span>전자서명, 본심사, 대출 조건 선택</span></li><li><b>정보</b><span>주소, 직업, 회사, 이메일 입력</span></li><li><b>인증</b><span>계좌 1원 인증, 신분증·얼굴 인증</span></li><li><b>약정</b><span>설명의무, 보이스피싱 확인, 전자약정</span></li></ol></div><figcaption>신청부터 약정까지 토스 앱 안에서 이어지는 흐름</figcaption></figure><ul><li><strong>규제를 흐름 안에 넣기:</strong> 적합성 확인, 금융소비자보호법에 따른 중요사항 설명, 보이스피싱 확인을 별도 절차가 아니라 신청 흐름의 한 단계로 설계했습니다.</li><li><strong>준법·정보보호 검토:</strong> 화면과 수집 항목마다 준법과 정보보호 검토를 거쳐 요구사항을 확정했습니다.</li><li><strong>막히는 지점마다 다음 행동 안내:</strong> 인증 알림이 오지 않을 때, 인증에 여러 번 실패할 때처럼 고객이 멈출 수 있는 지점마다 다시 시도하거나 다른 방법을 고를 수 있게 했습니다.</li><li><strong>일정 관리:</strong> WBS와 마일스톤을 세워 토스, 개발사, 사내 부서의 일정을 맞췄습니다.</li><li><strong>AI로 테스트케이스 작성:</strong> 분기가 많은 흐름이라 테스트케이스를 Claude로 작성했고, Playwright 기반 테스트 자동화도 검토했습니다.</li></ul></div>
+    <aside class="case-aside" aria-hidden="true"><span class="ca-v">규제를 흐름 안에 넣기:</span></aside>
   </section>
   <section class="case-section reveal">
     <h2>결과</h2>
     <div class="case-body"><div class="results results--3"><div class="result"><div class="v">인증서 3종</div><div class="k">토스 · 네이버 · PASS 중 선택</div></div><div class="result"><div class="v">테스트 단계</div><div class="k">통합시스템 총괄 PM 선임으로 인계</div></div></div><p>2026년 6월 통합시스템 구축 프로젝트의 총괄 PM으로 선임되면서, 테스트 단계에서 후임에게 인계했습니다.</p></div>
+    
   </section>
   <section class="case-section reveal case-section--lesson">
     <h2>배운 점</h2>
     <div class="case-body"><p>규제 절차가 많은 흐름일수록 고객이 멈추는 지점이 늘어납니다. 각 단계에서 실패했을 때 어디로 돌아가는지를 먼저 정해 두니, 요구사항과 테스트케이스가 같은 기준으로 정리됐습니다.</p></div>
+    
   </section>
   
   <a class="next-project" href="/work/inhouse-marketing.html">
