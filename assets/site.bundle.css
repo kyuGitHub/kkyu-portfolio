@@ -2166,7 +2166,7 @@ img[src*="/hub-"] { filter: none; }
 /* ===================== R3 · the dive, felt ===================== */
 :root { --sea-1: #0a2633; --sea-2: #02121c; }
 body { background: var(--sea-0) !important; }
-.sea-deep, .sea-light { position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: opacity; }
+.sea-deep, .sea-light { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: opacity; }
 .sea-deep { opacity: 0; background: linear-gradient(180deg, #0a2633 0%, #04202c 45%, #02121c 100%); }
 .sea-light { background: radial-gradient(120% 60% at 50% -10%, rgba(159,211,221,.16), transparent 60%), radial-gradient(40% 30% at 20% 0%, rgba(223,244,247,.08), transparent 70%); }
 body::before { display: none; }
@@ -2338,9 +2338,9 @@ img[src*="cover-integration"] { filter: saturate(.75) brightness(.9) !important;
 .js .kv-pin .kv-water { display: block; }
 /* The word changes where the water passes: A above the line, B below. No per-letter blur. */
 .js .kv-pin .kv-a .l, .js .kv-pin .kv-b .l { opacity: 1 !important; filter: none !important; transform: none !important; }
-.js .kv-pin .kv-full { --w: clamp(0, calc((var(--p, 0) - .28) * 2.4), 1); }
-.js .kv-pin .kv-a { display: inline-block; clip-path: inset(0 0 calc(var(--w) * 100%) 0); }
-.js .kv-pin .kv-b { clip-path: inset(calc((1 - var(--w)) * 100%) 0 0 0); }
+.js .kv-pin .kv-full, .js .kv-pin .kv-short { --cut: 100vh; }
+.js .kv-pin .kv-a { display: inline-block; clip-path: inset(0 0 max(0px, calc(100% - var(--cut))) 0); }
+.js .kv-pin .kv-b { clip-path: inset(var(--cut) 0 0 0); color: #dff4f7; }
 /* Once settled, the two halves read as one word */
 .js .kv-pin .kv-half .kv-word { transition: none; transform: none !important; }
 .kv-bg { will-change: auto !important; filter: none !important; opacity: .7 !important; }
@@ -2388,3 +2388,27 @@ main > section:nth-last-of-type(-n+2) { background-color: rgba(13,29,37,.55); }
 /* '결과' carries the same title weight as other case sections */
 .case-section:has(.results) > h2 { font: 700 clamp(22px, 2vw, 28.8px)/1.3 var(--wds-font) !important; letter-spacing: -.01em !important; color: #fff !important; text-transform: none !important; }
 @media (max-width: 719px) { .kv-proof .kv-y { font-size: 12px !important; } }
+
+/* ===== R7c: Awwwards R5 ===== */
+/* Mobile wordmark swaps too: FIRST PENGUIN above the water, PATHFINDER below */
+.kv-short { position: relative; }
+.kv-short .kv-b { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; }
+html:not(.js) .kv-short .kv-b { display: none; }
+@media (max-width: 1023px) {
+  .depth { display: block !important; position: fixed; top: auto; bottom: 14px; right: 12px; transform: none; }
+  .depth > span:first-child, .depth-line { display: none !important; }
+  .depth-v { writing-mode: horizontal-tb !important; font: 700 11px/1 var(--mono); color: var(--ice-2); background: rgba(6,16,22,.72); padding: 6px 8px; border-radius: 2px; }
+}
+/* Results: a lone last result takes the full row */
+.case-body .results .result:nth-child(even):last-child { grid-column: 1 / -1; }
+/* Results rise out of the water line */
+.js .case-body .results .result { clip-path: inset(100% 0 0 0); transition: clip-path .9s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--ri, 0) * .12s); }
+.js .case-body .results.is-in .result { clip-path: inset(-20% -10% -10% -10%); }
+.case-body .results .result { position: relative; }
+.case-body .results .result::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(223,244,247,.5); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.16,1,.3,1) calc(var(--ri, 0) * .12s + .1s); }
+.js .case-body .results.is-in .result::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .js .case-body .results .result { clip-path: none; transition: none; } .case-body .results .result::before { transform: none; } }
+@media print { .js .case-body .results .result { clip-path: none !important; } }
+/* 'vs' numbers wrap on phones instead of being cut */
+.case-body .results .v .vs { font: 700 .3em/1 var(--mono); color: #ff9b3d; letter-spacing: .04em; vertical-align: .5em; margin: 0 .2em; }
+@media (max-width: 719px) { .case-body .results .result:first-child .v:has(.vs) { white-space: normal !important; font-size: clamp(48px, 15vw, 64px) !important; } .case-body .results .result:first-child .v .vs { display: block; margin: 6px 0; vertical-align: 0; } }

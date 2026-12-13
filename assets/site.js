@@ -161,24 +161,21 @@
   depth.innerHTML = '<span>DEPTH</span><span class="depth-line"></span><span class="depth-v">0m</span>';
   var depthV = depth.querySelector('.depth-v');
   // The dive: two fixed water layers crossfade (compositor only) and the gauge steps section by section
-  var seaDeep = add('sea-deep'), seaLight = add('sea-light');
-  seaDeep.setAttribute('aria-hidden', 'true'); seaLight.setAttribute('aria-hidden', 'true');
   var stops = [].slice.call(document.querySelectorAll('main section, main > header, main .case-section'));
-  var MAXD = 200;
-  if (stops.length && 'IntersectionObserver' in window) {
-    stops.forEach(function (el, i) { el.dataset.depth = Math.round(Math.pow(i / Math.max(6, stops.length - 1), 1.3) * MAXD); });
-    var lastD = -1;
-    var dio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var d = +e.target.dataset.depth;
-        if (d === lastD) return; lastD = d;
-        depthV.textContent = d + 'm';
-        depth.classList.remove('is-step'); void depth.offsetWidth; depth.classList.add('is-step');
-      });
-    }, { rootMargin: '-45% 0px -54% 0px' });
-    stops.forEach(function (el) { dio.observe(el); });
-  }
+  var MAXD = 200, PIND = 12, stopY = [], stopD = [], lastStep = -1;
+  stops.forEach(function (el, i) { stopD.push(Math.max(PIND, Math.round(Math.pow(i / Math.max(6, stops.length - 1), 1.3) * MAXD))); });
+  var measureStops = function () { stopY = stops.map(function (el) { return el.getBoundingClientRect().top + window.scrollY; }); };
+  // One depth for one scroll position: the pin counts 0 to 12m, then depth eases between section tops
+  var depthAt = function (y, kp) {
+    if (kp !== null && kp < 1) return { d: kp * PIND, i: -1 };
+    var c = y + window.innerHeight * 0.45, i = -1;
+    for (var k = 0; k < stopY.length; k++) if (stopY[k] <= c) i = k;
+    if (i < 0) return { d: PIND, i: -1 };
+    var d0 = stopD[i], d1 = i + 1 < stopD.length ? stopD[i + 1] : d0, y0 = stopY[i], y1 = i + 1 < stopY.length ? stopY[i + 1] : y0 + 1;
+    var t = Math.min(1, Math.max(0, (c - y0) / Math.max(1, y1 - y0)));
+    return { d: Math.max(PIND, d0 + (d1 - d0) * t), i: i };
+  };
+  var pageMaxD = stopD.length ? Math.max(PIND, stopD[stopD.length - 1]) : PIND;
 
   // Headlines: split into words that rise out of blur
   if (!RM && 'IntersectionObserver' in window) {
@@ -211,6 +208,15 @@
     setTimeout(function () { heads.forEach(function (h) { h.classList.add('is-in'); }); }, 6000);
   }
 
+  // Results: numbers rise in once the band enters
+  var rbs = document.querySelectorAll('.case-body .results');
+  rbs.forEach(function (rb) { [].forEach.call(rb.children, function (c, i) { c.style.setProperty('--ri', i); }); });
+  if (!RM && 'IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } }); }, { threshold: 0.15 });
+    rbs.forEach(function (rb) { rio.observe(rb); });
+    setTimeout(function () { rbs.forEach(function (rb) { rb.classList.add('is-in'); }); }, 8000);
+  } else rbs.forEach(function (rb) { rb.classList.add('is-in'); });
+
   // Images: curtain reveal
   if (!RM && 'IntersectionObserver' in window) {
     var imgs = document.querySelectorAll('.card-media, .frame--img, .shots img');
@@ -230,7 +236,10 @@
   var pin = document.querySelector('[data-kv-pin]');
   var pinSpan = 1;
   var measurePin = function () { if (pin) pinSpan = pin.offsetHeight - window.innerHeight + (parseFloat(getComputedStyle(root).getPropertyValue('--web-header-h')) || 64); };
-  measurePin(); window.addEventListener('resize', measurePin); window.addEventListener('load', measurePin);
+  var swaps = [].slice.call(document.querySelectorAll('.kv-full, .kv-short')), hero = pin && pin.querySelector('.kv-hero');
+  var waterK = function () { return window.innerWidth <= 1023 ? 0.5 : 0.56; };
+  var measureAll = function () { measurePin(); measureStops(); };
+  measureAll(); window.addEventListener('resize', measureAll); window.addEventListener('load', measureAll);
   var photo = document.querySelector('.fp-photo img');
   var lastY = window.scrollY, vel = 0, ticking = false;
   var loop = function () {
@@ -238,16 +247,23 @@
     var p = Math.min(1, y / max);
     vel += ((y - lastY) - vel) * 0.18; lastY = y;
     var v = Math.max(-1, Math.min(1, vel / 60));
-    if (seaDeep) seaDeep.style.opacity = p.toFixed(3);
-    if (seaLight) seaLight.style.opacity = Math.max(0, 1 - p * 2.2).toFixed(3);
     prog.style.setProperty('--p', p.toFixed(4));
-    depth.style.setProperty('--p', p.toFixed(4));
+    var kp = null;
     if (pin && !RM) {
+      // Read everything first, then write
       var r = pin.getBoundingClientRect(), span = pinSpan;
-      var kp = Math.min(1, Math.max(0, -r.top / Math.max(1, span * 0.85)));
+      kp = Math.min(1, Math.max(0, -r.top / Math.max(1, span * 0.85)));
+      var hr = hero ? hero.getBoundingClientRect() : r, waterY = hr.top + hr.height * (1 - kp * waterK());
+      var cuts = swaps.map(function (el) { var b = el.getBoundingClientRect(); return b.height ? Math.min(b.height, Math.max(0, waterY - b.top)) : -1; });
       pin.style.setProperty('--p', kp.toFixed(4));
-      // The dive counts on the gauge while the hero is pinned
-      if (depthV && kp < 1 && (typeof lastD === 'undefined' || lastD <= 0)) depthV.textContent = Math.round(kp * 12) + 'm';
+      // The word changes exactly where the water passes
+      swaps.forEach(function (el, i) { if (cuts[i] >= 0) el.style.setProperty('--cut', cuts[i].toFixed(1) + 'px'); });
+    }
+    if (depthV) {
+      var dd = depthAt(y, kp);
+      depthV.textContent = Math.round(dd.d) + 'm';
+      depth.style.setProperty('--p', Math.min(1, dd.d / pageMaxD).toFixed(4));
+      if (dd.i !== lastStep) { lastStep = dd.i; if (dd.i >= 0) { depth.classList.remove('is-step'); void depth.offsetWidth; depth.classList.add('is-step'); } }
     }
     if (photo && !RM) {
       var pr = photo.parentNode.getBoundingClientRect();

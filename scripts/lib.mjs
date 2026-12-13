@@ -272,5 +272,5 @@ export const pressSection = (id = 'press', minimal = false) => minimal ? `<secti
   </div>
 </section>`;
 
-export const results = items => `<div class="results results--${Math.min(items.length, 4)}">${items.map(([v, k, tag]) => `<div class="result"><div class="v">${String(v).replace(/ → /g, ' <span class="arr">→</span> ')}</div><div class="k">${k}</div>${tag ? `<div class="tag"><span class="badge">${tag}</span></div>` : ''}</div>`).join('')}</div>`;
+export const results = items => `<div class="results results--${Math.min(items.length, 4)}">${items.map(([v, k, tag]) => `<div class="result"><div class="v">${String(v).replace(/ → /g, ' <span class="arr">→</span> ').replace(/ vs /g, ' <small class="vs">vs</small> ')}</div><div class="k">${k}</div>${tag ? `<div class="tag"><span class="badge">${tag}</span></div>` : ''}</div>`).join('')}</div>`;
 
