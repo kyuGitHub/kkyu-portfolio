@@ -30,7 +30,7 @@ const list = {
 <section class="wl-hero container">
   <h1 class="mega">Work<sup class="num">(${cards.length} + 3)</sup></h1>
   <div class="wl-bar">
-    <div class="wl-filters" role="group" aria-label="필터">
+    <span id="wl-status" class="sr-only" role="status"></span><div class="wl-filters" role="group" aria-label="필터">
       ${[['all', '전체'], ['growth', '성장'], ['build', '구축'], ['data', '데이터'], ['reg', '규제']].map(([k, l], i) => `<button type="button" data-filter="${k}" aria-pressed="${i ? 'false' : 'true'}">${l}</button>`).join('')}
     </div>
     <div class="wl-views mono" role="group" aria-label="보기 방식">

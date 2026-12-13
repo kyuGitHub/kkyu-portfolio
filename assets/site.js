@@ -327,7 +327,9 @@
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-filter');
         fbtn.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        wl.querySelectorAll('[data-cat]').forEach(function (el) { el.classList.toggle('is-off', k !== 'all' && el.getAttribute('data-cat') !== k); });
+        var n = 0;
+        wl.querySelectorAll('[data-cat]').forEach(function (el) { var off = k !== 'all' && el.getAttribute('data-cat') !== k; el.classList.toggle('is-off', off); el.inert = off; if (off) el.setAttribute('aria-hidden', 'true'); else { el.removeAttribute('aria-hidden'); if (el.classList.contains('wl-row')) n++; } });
+        var st = document.getElementById('wl-status'); if (st) st.textContent = b.textContent.trim() + ' ' + n + '건';
       });
     });
     vbtn.forEach(function (b) {
