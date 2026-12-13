@@ -2491,3 +2491,9 @@ body { background: linear-gradient(180deg, #191c1e 0, #151c20 28%, #0d1f28 62%, 
 @media (max-width: 719px) { .kv-bg { object-position: 58% 30% !important; } .kv-proof span { text-wrap: balance; word-break: keep-all; } }
 /* Banking print: ice paper, generous margin */
 .cg-item:has(img[src*="banking-app"]) { background: rgba(223,244,247,.92) !important; padding: clamp(24px, 3.4vw, 48px) clamp(24px, 3.4vw, 48px) clamp(48px, 5vw, 64px) !important; }
+
+/* ===== R9c: Awwwards R7 ===== */
+.footer-echo { font-size: clamp(28px, 6.2vw, 112px) !important; font-stretch: 100% !important; }
+.footer-echo span { max-width: 100%; }
+@media (max-width: 1023px) { .depth.at-close { opacity: 0; transition: opacity .3s; } }
+.depth { transition: opacity .3s; }

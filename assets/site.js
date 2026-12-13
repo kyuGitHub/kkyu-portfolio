@@ -183,7 +183,7 @@
   // One depth for one scroll position: the pin counts 0 to 12m, then depth eases between section tops
   var depthAt = function (y, kp) {
     if (kp !== null && kp < 1) return { d: kp * PIND, i: -1 };
-    var c = y + window.innerHeight * 0.45, i = -1;
+    var c = y + window.innerHeight * 0.45 * Math.min(1, y / window.innerHeight), i = -1;
     for (var k = 0; k < stopY.length; k++) if (stopY[k] <= c) i = k;
     if (i < 0) return { d: PIND, i: -1 };
     var d0 = stopD[i], d1 = i + 1 < stopD.length ? stopD[i + 1] : d0, y0 = stopY[i], y1 = i + 1 < stopY.length ? stopY[i + 1] : y0 + 1;
@@ -191,6 +191,9 @@
     return { d: Math.max(PIND, d0 + (d1 - d0) * t), i: i };
   };
   var pageMaxD = MAXD;
+  // The footer already reads 200m: the phone chip steps aside there
+  var closeEl = document.querySelector('.close');
+  if (closeEl && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { depth.classList.toggle('at-close', es[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe(closeEl);
 
   // Headlines: split into words that rise out of blur
   if (!RM && 'IntersectionObserver' in window) {
