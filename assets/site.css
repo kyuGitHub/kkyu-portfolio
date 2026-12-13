@@ -1212,3 +1212,4 @@ html.lenis, html.lenis body { height: auto; }
 .ice .tl-item--payoff { background: var(--ice); }
 .ice .timeline { box-shadow: inset 1px 1px 0 var(--ice-line); }
 .hs-frame img { filter: brightness(.94); }
+@media (max-width: 719px) { .hs-stats dt { font-size: clamp(20px, 6vw, 26px); white-space: normal; } .hs-stats div { max-width: 100%; } }
