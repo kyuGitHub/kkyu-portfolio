@@ -2305,3 +2305,30 @@ img[src*="cover-integration"] { filter: saturate(.75) brightness(.9) !important;
   .case-body .results { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .case-body .results .result:not(:first-child) .v { font-size: clamp(44px, 4.4vw, 72px) !important; }
 }
+
+/* ===== R5b: UI/UX polish ===== */
+.wl-row--head { min-height: 0 !important; padding-block: 14px 10px !important; align-items: end; }
+.wl-row--head .wl-th { height: 0 !important; min-height: 0 !important; aspect-ratio: auto !important; }
+.wl-row--head span:nth-last-child(-n+2) { text-align: right; justify-self: end; }
+.wl-views button, [data-view] { min-height: 44px !important; height: auto !important; }
+.wl-filters button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 currentColor; }
+.principles .row dt { font-family: var(--wds-font) !important; letter-spacing: 0 !important; font-weight: 700; }
+.case-body .results .result .k { font-size: 15px !important; color: rgba(223,244,247,.78) !important; }
+/* Mobile hero: one clear primary action, separated from the penguin's head */
+@media (max-width: 719px) {
+  .kv-ctas .kv-cta:not(.kv-cta--ghost) { background: #dff4f7 !important; color: #0b1a20 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* AI Lab: shorter on phones */
+  .lab-steps li > span:not(.mono) { display: none; }
+  .lab-ax-desc, .lab-verify, .lab-zoom { display: none !important; }
+  .about-deep, .about .section, main .section { padding-block: clamp(56px, 16vw, 72px); }
+}
+@media (max-width: 719px) {
+  .lab-axes { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--web-margin-mobile, 16px)); padding-inline: var(--web-margin-mobile, 16px); scrollbar-width: none; }
+  .lab-axes > li { flex: 0 0 78%; scroll-snap-align: start; }
+  .lab-steps { display: none !important; }
+  .agent-map { display: flex !important; flex-wrap: nowrap; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--web-margin-mobile, 16px)); padding-inline: var(--web-margin-mobile, 16px); }
+  .agent-map .agent-col { display: flex !important; flex-direction: row; gap: 8px; flex: none; align-items: end; }
+  .agent-map .agent-layer-label { display: none; }
+  .agent-archive { margin-top: 10px; }
+  .lab-makes .lm-media { display: none !important; }
+}

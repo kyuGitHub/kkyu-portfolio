@@ -10,14 +10,14 @@ const T = {
 };
 
 const cards = [
-  { ...T.sb, year: "'25 –", key: `회의록 ${F.secondBrain.minutes}`, image: '/assets/img/work/secondbrain-1.webp', imageAlt: '세컨브레인 지식 그래프 화면 (샘플 데이터)', eyebrow: '2025.02 – 현재 · 운영 중', title: '세컨브레인', desc: `Plaud 녹음 → Claude 변환 → 옵시디언 위키로 이어지는 팀 지식 시스템. 30억 통합 프로젝트 팀에 사내 최초로 적용해 요구사항 ${F.secondBrain.requirements}, 의사결정 ${F.secondBrain.decisions}을 쌓았습니다.`, badges: ['사내 최초 팀 적용', '운영 중'] },
+  { ...T.sb, year: "'25 – 현재", key: `회의록 ${F.secondBrain.minutes}`, image: '/assets/img/work/secondbrain-1.webp', imageAlt: '세컨브레인 지식 그래프 화면 (샘플 데이터)', eyebrow: '2025.02 – 현재 · 운영 중', title: '세컨브레인', desc: `Plaud 녹음 → Claude 변환 → 옵시디언 위키로 이어지는 팀 지식 시스템. 30억 통합 프로젝트 팀에 사내 최초로 적용해 요구사항 ${F.secondBrain.requirements}, 의사결정 ${F.secondBrain.decisions}을 쌓았습니다.`, badges: ['사내 최초 팀 적용', '운영 중'] },
   { ...T.kg, year: "'26", key: 'PM × AI 에이전트 게임', image: '/assets/img/work/knellgrave-1.webp', imageAlt: '넬그레이브 게임 화면', eyebrow: `개인 프로젝트 · 프로토타입 ${F.knellgrave.version}`, title: '넬그레이브', desc: '세로형 다크판타지 서바이버 슈팅 게임. 기획·플레이 피드백·아트 디렉팅은 사람이, 코드·테스트·픽셀 아트 생성은 AI가 맡아 1인 개발했습니다.', badges: ['게임', '프로토타입'] },
   { ...T.ad, year: "'26", key: 'PPT 대신 동작하는 화면', image: '/assets/img/work/admin-generator.webp', imageAlt: '어드민 화면 제너레이터의 화면 목록',  eyebrow: '개인 프로젝트 · 2026.10 · 약 4주', title: '어드민 화면 제너레이터', desc: '요구사항을 넣으면 디자인 시스템 규격대로 어드민 화면과 화면정의서를 만드는 도구. PPT 화면설계서를 대체하는 것이 목표입니다.', badges: ['업무 도구', '사내 파일럿 제안'] },
-  { ...T.hub, year: "'26 –", key: `회의 전 화면 한 장 ${F.hub.screen}`, image: '/assets/img/work/project-hub.webp', imageAlt: '프로젝트 허브 운영 구조도: 사용자, 지식관리, 클라우드, 외부 서비스 4개 영역', eyebrow: '2026.11 – 현재 · 개발 중', title: '프로젝트 허브', desc: '세컨브레인, 프로세스설계, 화면설계 세 축을 한 앱으로 합치고, 세 축의 산출물을 AI로 서로 대조합니다.', badges: ['팀 단위 AI', '개발 중'] },
+  { ...T.hub, year: "'26 – 현재", key: `회의 전 화면 한 장 ${F.hub.screen}`, image: '/assets/img/work/project-hub.webp', imageAlt: '프로젝트 허브 운영 구조도: 사용자, 지식관리, 클라우드, 외부 서비스 4개 영역', eyebrow: '2026.11 – 현재 · 개발 중', title: '프로젝트 허브', desc: '세컨브레인, 프로세스설계, 화면설계 세 축을 한 앱으로 합치고, 세 축의 산출물을 AI로 서로 대조합니다.', badges: ['팀 단위 AI', '개발 중'] },
 ];
 
 const makes = [
-  { href: LINKS.diary, ext: true, year: "'26 –", title: '에이전트 일기', desc: '빌더 에이전트 누렁이가 만들고 매일 갱신하는 사이트. 에이전트들이 하루 동안 한 일을 일기로 남깁니다', tag: '웹 · 매일 갱신', image: '/assets/img/work/agent-diary.webp' },
+  { href: LINKS.diary, ext: true, year: "'26 – 현재", title: '에이전트 일기', desc: '빌더 에이전트 누렁이가 만들고 매일 갱신하는 사이트. 에이전트들이 하루 동안 한 일을 일기로 남깁니다', tag: '웹 · 매일 갱신', image: '/assets/img/work/agent-diary.webp' },
   { href: '/ai/second-brain.html', year: "'26", title: '지식 그래프 뷰어', desc: '세컨브레인 노트 사이의 관계를 2D·3D 그래프와 요구사항 표로 보여 주는 웹 뷰어. Claude Code와 함께 이틀 만에 만들었습니다', tag: '웹 · 보기 6가지', image: '/assets/img/work/secondbrain-2.webp' },
   { href: T.kg.href, year: "'26", title: '넬그레이브', desc: '기획·플레이 피드백·아트 디렉팅은 사람이, 코드·테스트·픽셀 아트는 AI가 맡아 1인 개발한 세로형 다크판타지 서바이버 슈팅 게임', tag: `게임 · ${F.knellgrave.version}`, image: '/assets/img/work/knellgrave-1.webp' },
 ];

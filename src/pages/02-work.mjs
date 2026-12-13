@@ -12,13 +12,13 @@ const T = {
 };
 
 const cards = [
-  { ...T.loan, org: '페퍼저축은행', type: '성장', cat: 'growth', year: "'18 –", key: `월 ${F.loan.start} → 최대 ${F.loan.peak}`, image: '/assets/img/thumb/loan-comparison.webp', imageAlt: '토스 내게 맞는 대출찾기에서 페퍼저축은행 대출로 이어지는 화면',  eyebrow: '2018.08 – 현재 · 초기 주도 → 제휴·운영 총괄', desc: '대출비교 서비스를 초기부터 주도해 월 신용대출을 10억에서 150억으로 키웠고, 토스·카카오페이·카카오뱅크·네이버 등 제휴 10개사의 계약부터 정산까지 총괄합니다.', badges: ['그로스', '제휴', '내부통제'] },
+  { ...T.loan, org: '페퍼저축은행', type: '성장', cat: 'growth', year: "'18 – 현재", key: `월 ${F.loan.start} → 최대 ${F.loan.peak}`, image: '/assets/img/thumb/loan-comparison.webp', imageAlt: '토스 내게 맞는 대출찾기에서 페퍼저축은행 대출로 이어지는 화면',  eyebrow: '2018.08 – 현재 · 초기 주도 → 제휴·운영 총괄', desc: '대출비교 서비스를 초기부터 주도해 월 신용대출을 10억에서 150억으로 키웠고, 토스·카카오페이·카카오뱅크·네이버 등 제휴 10개사의 계약부터 정산까지 총괄합니다.', badges: ['그로스', '제휴', '내부통제'] },
   { ...T.toss, org: '페퍼저축은행 × 토스', type: '성장 · 제휴', cat: 'growth', year: "'26", key: '앱을 떠나지 않는 대출 신청', image: '/assets/img/thumb/toss-webview.webp', imageAlt: '토스 앱 안에서 진행하는 페퍼저축은행 대출 신청 화면: 정보 확인, 조건 확인, 신청 완료', eyebrow: '2026.03 – 2026.06 · 프로젝트 PM', desc: '토스 앱 안에서 페퍼저축은행 대출 신청을 처음부터 끝까지 마치는 웹뷰를 기획했습니다. 준법·정보보호 검토부터 요구사항, WBS까지 맡아 개발을 완료했습니다.', badges: ['제휴', '대출 신청 UX', '규제 반영'] },
   { ...T.mkt, org: '페퍼저축은행', type: '성장 · 마케팅', cat: 'growth', year: "'18 – '19", image: '/assets/img/thumb/inhouse-marketing.webp', imageAlt: '네온 골목에 선 젊은 마케팅 팀', key: '대행사 없이, 본부 승격', big: '3~5억<small>/월</small>', cap: `대행사 없이 ${F.marketing.team}이 직접 집행`, eyebrow: '2018.08 – 2019.10 · 광고 운영팀 신설 · 리더', desc: '마케팅 조직이 없던 회사에 광고 운영팀을 0에서 만들고, 채널 효율을 데이터로 증명해 본부 조직으로 승격시켰습니다.', badges: ['조직 구축', '퍼포먼스 마케팅', '인하우스'] },
   { ...T.bank, org: '페퍼저축은행', type: '구축 · 0→1', cat: 'build', year: "'19 – '21", key: `1년 차 MAU ${F.banking.mau}`, image: '/assets/img/thumb/mobile-banking-dark.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 메인 화면',  eyebrow: `${F.banking.period} · 서비스기획 PM · 발주자`, desc: `비대면 채널이 없던 저축은행에 회원가입, 비대면 실명확인, 계좌, 이체, 오픈뱅킹, 대출까지 전 범위를 설계했습니다. 예산 ${F.banking.budget}, 조직 <span class="nowrap">${F.banking.team}</span>.`, badges: ['0→1', '발주', '조직 구축'] },
-  { ...T.integ, org: '페퍼저축은행', type: '구축 · 시스템', cat: 'build', year: "'26 –", key: '시스템 4 → 1', big: F.integration.budget, cap: `${F.integration.people} · ${F.integration.months} · 진행 중`, eyebrow: '2026.06 – 진행 중 · 제안자 · 발주 총괄 PM', desc: `부서별로 따로 도입된 시스템 4개의 중복 운영을 문제로 정의하고 통합을 직접 제안했습니다. 요구사항 ${F.integration.requirements}을 정리해 공개입찰로 업체를 선정했습니다.`, badges: ['PMO', 'RFP·입찰', 'AI 적용'] },
+  { ...T.integ, org: '페퍼저축은행', type: '구축 · 시스템', cat: 'build', year: "'26 – 현재", key: '시스템 4 → 1', big: F.integration.budget, cap: `${F.integration.people} · ${F.integration.months} · 진행 중`, eyebrow: '2026.06 – 진행 중 · 제안자 · 발주 총괄 PM', desc: `부서별로 따로 도입된 시스템 4개의 중복 운영을 문제로 정의하고 통합을 직접 제안했습니다. 요구사항 ${F.integration.requirements}을 정리해 공개입찰로 업체를 선정했습니다.`, badges: ['PMO', 'RFP·입찰', 'AI 적용'] },
   { ...T.data, org: '페퍼저축은행', type: '데이터', cat: 'data', year: "'21 – '24", key: `활성 사용률 ${F.data.active}`, big: '30→60<small>%</small>', cap: '직접 설계한 메인화면 개인화 후 활성 사용률',  eyebrow: '2021.03 – 2024.12 · CXM팀 신설 · 데이터 플랫폼 리더', desc: `AppsFlyer·Amplitude·Tableau로 이어지는 데이터 파이프라인을 컨설팅 없이 직접 검토·도입·설치·운영했습니다. 망분리 위반으로 보던 클라우드 분석을 사내 첫 사례로 통과시켰고, 메인화면 개인화로 활성 사용률 ${F.data.active}.`, badges: ['데이터', 'CX', '보안성 심의'] },
-  { ...T.reg, org: '페퍼저축은행', type: '규제', cat: 'reg', year: "'25 –", key: '준법과 운영 사이의 제3안', big: '제3안', cap: '준법과 운영의 교착을 합의로 푼 주민번호 수집 최소화', eyebrow: '2025.01 – 현재 · 디지털기획 담당', desc: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템처럼 규제 대응을 화면과 운영 프로세스에 녹였습니다.', badges: ['규제', '준법 협의', '운영 시스템'] },
+  { ...T.reg, org: '페퍼저축은행', type: '규제', cat: 'reg', year: "'25 – 현재", key: '준법과 운영 사이의 제3안', big: '제3안', cap: '준법과 운영의 교착을 합의로 푼 주민번호 수집 최소화', eyebrow: '2025.01 – 현재 · 디지털기획 담당', desc: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템처럼 규제 대응을 화면과 운영 프로세스에 녹였습니다.', badges: ['규제', '준법 협의', '운영 시스템'] },
 ];
 
 const list = {
@@ -40,7 +40,7 @@ const list = {
 </section>
 <section class="container wl" data-wl data-view-mode="list" aria-label="케이스 목록">
   <div class="wl-list" role="list">
-    <div class="wl-row wl-row--head mono" aria-hidden="true"><span class="wl-th wl-th--blank"></span><span>Client</span><span>Project</span><span>Type</span><span>Year</span></div>
+    <div class="wl-row wl-row--head mono" aria-hidden="true"><span class="wl-th wl-th--blank"></span><span>고객사</span><span>프로젝트</span><span>유형</span><span>기간</span></div>
     ${cards.map(c => `<a class="wl-row" role="listitem" href="${c.href}" data-cat="${c.cat}" data-img="${CASE_IMG[c.href] || ''}"><span class="wl-th"><img src="${CASE_IMG[c.href]}" alt="" loading="lazy" width="160" height="100"></span><span class="wl-c">${c.org}</span><b class="wl-p">${c.title}</b><span class="wl-t">${c.type}</span><span class="wl-y num">${c.year}</span></a>`).join('\n    ')}
     <div class="wl-row wl-row--sep mono" role="presentation"><span>이전 경력 · 2007 – 2018</span></div>
     ${[['NH농협캐피탈', '온라인 대출 채널 0→1', '채널', "'13 – '18"], ['알프스드림', '신용대출 중개·광고대행 창업', '창업', "'10 – '13"], ['SBI저축은행', '홈페이지 4개 → 1개 통합', '웹', "'07 – '10"]].map(([o, t, ty, y]) => `<div class="wl-row wl-row--muted" role="listitem" data-cat="earlier"><span class="wl-th wl-th--year mono" aria-hidden="true">${y.slice(0, 3)}</span><span class="wl-c">${o}</span><b class="wl-p">${t}</b><span class="wl-t">${ty}</span><span class="wl-y num">${y}</span></div>`).join('\n    ')}
@@ -159,7 +159,7 @@ const data = {
   title: '데이터 파이프라인 구축과 고객경험 개선 · 김현규',
   description: `AppsFlyer·Amplitude·Tableau 데이터 파이프라인 구축, 사내 첫 클라우드 분석 환경 도입, 행동 데이터 ${F.data.events}개 이벤트 설계. 메인화면 개인화 후 활성 사용률 ${F.data.active}.`,
   body: casePage({
-    cover: '/assets/img/work/cover-data.webp',
+    keepResults: true, cover: '/assets/img/work/cover-data.webp',
     back, eyebrow: '페퍼저축은행 · 2021.03 – 2024.12',
     title: '금융사 안에 데이터 파이프라인을<br>직접 깔기',
     lead: '모바일뱅킹 출시 후, 의사결정에 필요한 데이터를 현업이 직접 볼 수 없다는 것이 가장 큰 병목이었습니다. CXM팀을 만들고 사내 첫 클라우드 분석 환경을 도입해 현업이 대시보드를 직접 만드는 단계까지 정착시켰습니다.',
