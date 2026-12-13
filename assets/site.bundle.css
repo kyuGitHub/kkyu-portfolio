@@ -1928,3 +1928,4 @@ img[src*="knellgrave-1"] { object-position: 50% 30% !important; }
 /* 3D render thumbnails: no film grade */
 img[src*="thumb/loan-comparison"], img[src*="thumb/toss-webview"] { filter: none !important; }
 img[src*="cover-data"] { filter: none !important; }
+img[src*="cover-integration"] { filter: none !important; }
