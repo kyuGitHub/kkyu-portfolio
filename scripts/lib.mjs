@@ -24,18 +24,19 @@ export const icon = {
 
 // Film date stamps live in HTML (not baked into images) so they never get cropped
 export const STAMPS = {
-  '/assets/img/thumb/loan-comparison.webp': "'18 08 LOAN COMPARISON",
-  '/assets/img/thumb/toss-webview.webp': "'26 03 WEB-VIEW-IN TOSS",
-  '/assets/img/thumb/inhouse-marketing.webp': "'18 08 IN-HOUSE MARKETING",
+  '/assets/img/thumb/loan-comparison.webp': "'18 LOAN COMPARISON",
+  '/assets/img/thumb/toss-webview.webp': "'26 WEB-VIEW-IN TOSS",
+  '/assets/img/thumb/inhouse-marketing.webp': "'18 IN-HOUSE MARKETING",
   '/assets/img/thumb/mobile-banking.webp': "'19 MOBILE BANKING 0→1",
-  '/assets/img/work/cover-data.webp': "'21 03 432 EVENTS",
+  '/assets/img/work/cover-data.webp': "'21 432 EVENTS",
   '/assets/img/work/cover-integration.webp': "'26 4→1 SYSTEM",
   '/assets/img/work/cover-regulation.webp': "'25 REGULATION",
   '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
   '/assets/img/work/knellgrave-1.webp': "'26 KNELLGRAVE",
   '/assets/img/work/admin-generator.webp': "'26 ADMIN GENERATOR",
 };
-export const stamp = src => STAMPS[src] ? `<span class="stamp" aria-hidden="true">${STAMPS[src]}</span>` : '';
+const SCREENS = new Set(['/assets/img/work/secondbrain-1.webp', '/assets/img/work/admin-generator.webp']);
+export const stamp = src => STAMPS[src] ? `<span class="stamp${SCREENS.has(src) ? ' stamp--screen' : ''}" aria-hidden="true">${SCREENS.has(src) ? 'SCREEN · ' + STAMPS[src].replace(/^'\d\d /, '') : STAMPS[src]}</span>` : '';
 // One picture per case, used by "next project" cards
 export const CASE_IMG = {
   '/work/loan-comparison.html': '/assets/img/thumb/loan-comparison.webp',

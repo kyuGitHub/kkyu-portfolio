@@ -1640,3 +1640,38 @@ main > :last-child:not(.close) { margin-bottom: 0; }
 .section + .section { padding-top: clamp(72px, 8vw, 120px); }
 .feat-all-t { white-space: nowrap; }
 .feat-all-t svg { width: 14px; height: 14px; flex: none; }
+
+/* ===================== R9 · review round 9 ===================== */
+/* hero dissolves into the charcoal instead of a hard edge */
+.kv-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 38%; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--sea-0) 70%, transparent) 60%, var(--sea-0)); }
+.kv-hero > :not(.kv-bg) { position: relative; z-index: 1; }
+.feat { margin-top: -40px; position: relative; z-index: 2; }
+/* about teaser: one identity line, a ledger, CTA on the baseline */
+.about-teaser { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 40px; margin-top: clamp(96px, 10vw, 160px); padding-block: 40px; border-top: 1px solid var(--ice-line); }
+.about-teaser .at-line { grid-column: 1 / -1; margin: 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; color: var(--ice); letter-spacing: -0.02em; }
+.about-teaser .philo-facts { grid-template-columns: repeat(3, minmax(0, auto)); gap: 0; }
+.about-teaser .philo-facts div { padding: 0 clamp(20px, 3vw, 48px); border-left: 1px solid var(--ice-line); }
+.about-teaser .philo-facts div:first-child { padding-left: 0; border-left: 0; }
+@media (max-width: 719px) { .about-teaser { grid-template-columns: 1fr; } .about-teaser .philo-facts { grid-template-columns: 1fr; gap: 18px; } .about-teaser .philo-facts div { border: 0; padding: 0; } }
+/* footer echo: quieter on home, gone on phones */
+.close--full .footer-echo { opacity: .45; }
+@media (max-width: 719px) { .footer-echo { display: none !important; } }
+/* case hero: side column top-aligned with the image */
+@media (min-width: 1024px) { .js .hs.is-h .hs-intro-side { align-self: start; align-content: start; padding-top: 2px; } }
+/* case body: readable measure, numbered steps in ice */
+@media (min-width: 1024px) { .case-body > p, .case-body > ul, .case-body > ol { max-width: 40em; } }
+.case-body > p, .case-body li { color: #c9d6dc; }
+.case-body h3 { color: var(--ice); font-size: 19px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--ice-line); }
+.case-body h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* rhythm: lesson runs straight into next project */
+.case-section--lesson { padding-bottom: clamp(48px, 5vw, 72px) !important; }
+.case-rest + * , .next-project, .np { margin-top: 0 !important; }
+.next-project { padding-top: clamp(48px, 5vw, 72px) !important; }
+/* mobile: left-aligned featured header */
+@media (max-width: 719px) { .feat-head { flex-direction: column; align-items: flex-start; } .feat-head .statement { text-align: left; } }
+/* labels */
+.wl-row--head { opacity: 1 !important; color: #a9bcc6; }
+.principles dt, .rows .row dt, .hs-credits dt, .text-more { color: #b3c4cc; }
+/* stamps: AI screenshots get a neutral chip, not the film date */
+.stamp--screen { color: var(--ice); text-shadow: none; background: rgba(6,10,14,.7); border: 1px solid var(--ice-line); }
+@media (min-width: 1024px) { .js .hs.is-h .hs-intro { width: calc(100vw - 104px); } }
