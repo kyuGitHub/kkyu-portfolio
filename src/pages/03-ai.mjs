@@ -1,4 +1,4 @@
-import { F, icon, caseCard, casePage, results, LINKS, ext } from '../../scripts/lib.mjs';
+import { F, icon, caseCard, casePage, results, LINKS, ext , stamp } from '../../scripts/lib.mjs';
 
 const back = { href: '/ai.html', label: 'AI Lab' };
 const T = {
@@ -53,11 +53,11 @@ const list = {
 <section class="section section--tight" aria-labelledby="projects-title">
   <div class="container">
     <div class="sh-split">
-      <div><span class="eyebrow">PROJECTS</span><h2 class="title1" id="projects-title">AI로 만든 것</h2></div>
+      <div><h2 class="eyebrow" id="projects-title">PROJECTS · AI로 만든 것</h2></div>
     </div>
-    <div class="feat-grid">
-      ${cards.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
-        <figure class="feat-media${/knellgrave/.test(c.image) ? "" : " is-shot"}"><img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000"></figure>
+    <div class="feat-grid feat-grid--3">
+      ${cards.map((c, i) => `<a class="feat-item" href="${c.href}">
+        <figure class="feat-media${/knellgrave/.test(c.image) ? "" : " is-shot"}"><img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000">${stamp(c.image)}</figure>
         <span class="feat-cap"><span class="feat-client">${c.year}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.key}</span></span>
       </a>`).join('\n      ')}
     </div>

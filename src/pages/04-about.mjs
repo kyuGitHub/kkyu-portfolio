@@ -36,7 +36,7 @@ export default {
       <span class="fp-name" data-fit="wide"><span class="w"><b>F</b>irst</span> <span class="w"><b>P</b>enguin</span></span>
       <span class="fp-name fp-name--2" data-fit="wide"><span class="w"><b>F</b>intech</span> <span class="w"><b>P</b>athfinder</span></span>
     </h1>
-    <p class="kv-lead">먼저 뛰어들고, 길을 냅니다.</p>
+    <p class="kv-lead">${F.career.years} 차 디지털금융 PM. 지금은 페퍼저축은행 디지털뱅킹 매니저(팀장)로 일합니다.</p>
   </div>
 </section>
 

@@ -31,7 +31,6 @@
 <header class="site-header">
   <div class="container">
     <a class="wordmark" href="/" aria-label="KKYU 홈">KKYU</a>
-    <span class="header-tag">First Penguin, Fintech Pathfinder</span>
     <nav class="site-nav" aria-label="주 메뉴">
       <a href="/work.html" aria-current="page">Work</a>
       <a href="/ai.html">AI Lab</a>
@@ -45,21 +44,22 @@
   <div class="hs-sticky">
     <div class="hs-track">
       <section class="hs-panel hs-intro">
-        <a class="hs-back mono" href="/work.html">← Back to Work</a>
-        <span class="hs-client">페퍼저축은행 · 2021.03 – 2024.12</span>
-        <h1 class="hs-title">금융사 안에 데이터 파이프라인을<br>직접 깔기</h1>
-        <figure class="hs-cover film"><img src="/assets/img/work/cover-data.webp" alt="" width="1600" height="1000"></figure>
-        <span class="hs-label mono">FP delivered</span>
-        <dl class="hs-stats"><div><dt>20% → 35%</dt><dd>제품 전체 Retention</dd></div><div><dt>30% → 60%</dt><dd>메인화면 개인화 후 활성 사용률</dd></div><div><dt>20% → 30%</dt><dd>가입 과정 개선 후 계좌개설 완료율</dd></div></dl>
-      </section>
-      <section class="hs-panel hs-statement">
-        <p class="statement">모바일뱅킹 출시 후, 의사결정에 필요한 데이터를 현업이 직접 볼 수 없다는 것이 가장 큰 병목이었습니다.</p>
-        <dl class="hs-credits">
-          <div><dt class="mono">역할</dt><dd>CXM팀 신설 · 데이터 플랫폼 리더</dd></div>
-          <div><dt class="mono">기간</dt><dd>2021.03 – 2024.12</dd></div>
-          <div><dt class="mono">도구</dt><dd>AppsFlyer · Amplitude · Tableau</dd></div>
-          <div><dt class="mono">결과</dt><dd>Retention 20% → 35%</dd></div>
-        </dl>
+        <div class="hs-intro-main">
+          <a class="hs-back mono" href="/work.html">← Back to Work</a>
+          <span class="hs-client">페퍼저축은행 · 2021.03 – 2024.12</span>
+          <h1 class="hs-title">금융사 안에 데이터 파이프라인을<br>직접 깔기</h1>
+          <figure class="hs-cover film"><img src="/assets/img/work/cover-data.webp" alt="" width="1600" height="1000"><span class="stamp" aria-hidden="true">'21 03 432 EVENTS</span>
+            <dl class="hs-stats"><div><dt>20% → 35%</dt><dd>제품 전체 Retention</dd></div><div><dt>30% → 60%</dt><dd>메인화면 개인화 후 활성 사용률</dd></div><div><dt>20% → 30%</dt><dd>가입 과정 개선 후 계좌개설 완료율</dd></div></dl>
+          </figure>
+        </div>
+        <div class="hs-intro-side">
+          <span class="mono-label">CREDITS</span>
+          <dl class="hs-credits">
+            <div><dt class="mono">역할</dt><dd>CXM팀 신설 · 데이터 플랫폼 리더</dd></div>
+            <div><dt class="mono">기간</dt><dd>2021.03 – 2024.12</dd></div>
+            <div><dt class="mono">도구</dt><dd>AppsFlyer · Amplitude · Tableau</dd></div>
+          </dl>
+        </div>
       </section>
       
     </div>
@@ -67,79 +67,65 @@
 </div>
 <div class="container case-rest">
   <section class="case-section reveal">
-    <h2>결과</h2>
-    <div class="case-body"><div class="results results--3"><div class="result"><div class="v">20% → 35%</div><div class="k">제품 전체 Retention</div></div><div class="result"><div class="v">30% → 60%</div><div class="k">메인화면 개인화 후 활성 사용률</div></div><div class="result"><div class="v">20% → 30%</div><div class="k">가입 과정 개선 후 계좌개설 완료율</div></div></div><p>데이터 추출 요청이 개발팀에 쌓이던 구조가, 현업이 대시보드를 직접 만들어 판단하는 구조로 바뀌었습니다.</p><p>도입 과정에서 정리한 검토 항목·절차·책임 구분은 정보보호팀이 제정한 <strong>사내 클라우드 규정의 기준 사례</strong>가 됐습니다. 데이터로 앱 화면을 개선한 과정은 AB180 고객 사례로 소개됐습니다.</p></div>
-  </section>
-  <details class="case-more">
-    <summary><span>과정 펼치기</span><i aria-hidden="true"></i></summary>
-    <section class="case-section"><h2>요약</h2><div class="case-body"><p>모바일뱅킹 출시 후, 의사결정에 필요한 데이터를 현업이 직접 볼 수 없다는 것이 가장 큰 병목이었습니다. CXM팀을 만들고 사내 첫 클라우드 분석 환경을 도입해 현업이 대시보드를 직접 만드는 단계까지 정착시켰습니다.</p></div></section>
-    <section class="case-section reveal">
     <h2>문제</h2>
     <div class="case-body"><p>마케팅, 상품기획, 개발이 각자의 엑셀과 서버 로그로 따로 보고했고, 데이터 추출 요청은 개발팀에 쌓였습니다. 개발팀장, 상품기획 담당과 함께 문제를 "의사결정에 필요한 데이터를 현업이 직접 볼 수 없다"로 정의했습니다.</p><p>클라우드 분석 솔루션은 IT보안·준법·리스크 부서에서 망분리(내부망과 인터넷망을 분리하도록 한 금융 규정) 위반으로 보던 사안이었습니다.</p></div>
   </section>
-    <section class="case-section reveal">
+  <section class="case-section reveal">
     <h2>판단과 접근</h2>
     <div class="case-body"><h3>설계 단계에서 규제 리스크를 없애기</h3><ul><li>이벤트를 추가할 때마다 개발이 필요한 온프레미스 BI 대신 클라우드 SaaS를 택했습니다.</li><li>규제 리스크를 심의에서 다투지 않고, <strong>개인정보를 수집하지 않는 이벤트 체계</strong>로 설계해 처음부터 없앴습니다.</li><li>전자금융감독규정과 클라우드 가이드를 조항 단위로 대조해 위원회 심의 체크리스트를 항목별로 충족했고, 보안성 심의를 통과했습니다.</li></ul><figure class="figure"><div class="frame"><ol class="flow"><li><b>AppsFlyer</b><span>광고 어트리뷰션</span></li><li><b>Amplitude</b><span>앱 행동 분석</span></li><li><b>Tableau</b><span>전사 BI · 대시보드</span></li></ol></div><figcaption>리스크가 낮은 도구부터 단계적으로 도입했습니다</figcaption></figure><h3>공통 행동 데이터 체계</h3><ul><li>이벤트 <strong>432개</strong>, 속성 <strong>241개</strong>를 직접 정의하고 비식별 기준을 문서로 만들었습니다.</li><li>마케팅·상품·CS·개발 부서를 교육해 현업이 대시보드를 직접 만드는 단계까지 정착시켰고, 사내 스터디 '아이스'(12명)를 운영했습니다.</li></ul></div>
   </section>
-    <section class="case-section reveal">
+  <section class="case-section reveal">
     <h2>도입 범위</h2>
     <div class="case-body"><p>보통 컨설팅사와 벤더, 여러 팀이 나눠 맡는 일을 기획자가 직접 했습니다. 도구를 발굴하고 검토해 도입하고, 설치하고 운영하는 전 단계를 맡았습니다.</p><figure class="figure"><div class="frame"><ol class="flow"><li><b>수집</b><span>AppsFlyer 광고 어트리뷰션, Amplitude 앱 이벤트 432개</span></li><li><b>정의</b><span>이벤트·속성 체계와 비식별 기준 문서화</span></li><li><b>분석</b><span>Amplitude 행동 분석, 퍼널·리텐션</span></li><li><b>공유</b><span>Tableau 부문 대시보드 4종, 수신 시뮬레이터, MIS</span></li><li><b>결정</b><span>현업이 직접 대시보드를 만들고 판단</span></li></ol></div><figcaption>광고 유입부터 현업의 의사결정까지 이어지는 데이터 흐름</figcaption></figure><ul><li><strong>AppsFlyer:</strong> 캠페인과 채널별 성과를 하나의 기준으로 묶었습니다. 이후 제휴사 '이어하기' 프로세스에도 전체 적용했습니다.</li><li><strong>Amplitude:</strong> 직접 설계한 이벤트 체계를 4년 넘게 운영하고 있습니다.</li><li><strong>Tableau (2025):</strong> 부서 인터뷰부터 품의, 서버 설치, 교육, 대표이사 보고까지 도입을 주도했고, 부문 대시보드 4종과 수신 시뮬레이터, MIS를 현업이 쓰는 상태로 만들었습니다(2026).</li><li>다음 단계로 클라우드(MS Azure) 도입 검토를 주관하고 사내 세미나를 열었습니다.</li></ul></div>
   </section>
-    <section class="case-section reveal">
+  <section class="case-section reveal">
+    <h2>결과</h2>
+    <div class="case-body"><div class="results results--3"><div class="result"><div class="v">20% → 35%</div><div class="k">제품 전체 Retention</div></div><div class="result"><div class="v">30% → 60%</div><div class="k">메인화면 개인화 후 활성 사용률</div></div><div class="result"><div class="v">20% → 30%</div><div class="k">가입 과정 개선 후 계좌개설 완료율</div></div></div><p>데이터 추출 요청이 개발팀에 쌓이던 구조가, 현업이 대시보드를 직접 만들어 판단하는 구조로 바뀌었습니다.</p><p>도입 과정에서 정리한 검토 항목·절차·책임 구분은 정보보호팀이 제정한 <strong>사내 클라우드 규정의 기준 사례</strong>가 됐습니다. 데이터로 앱 화면을 개선한 과정은 AB180 고객 사례로 소개됐습니다.</p></div>
+  </section>
+  <section class="case-section reveal">
     <h2>배운 점</h2>
     <div class="case-body"><p>규제를 설계 단계의 제약 조건으로 다룰 때 통과가 쉬웠습니다. "무엇을 수집하지 않는가"를 먼저 정하니 보안·준법 부서와 같은 편에서 이야기할 수 있었습니다.</p></div>
   </section>
-  </details>
-  <nav class="next-case" aria-label="다른 케이스">
-    <a class="prev" href="/work/system-integration.html"><span class="k">이전</span><span class="t">통합시스템 구축 총괄 PM</span></a>
-    <a class="next" href="/work/regulation.html"><span class="k">다음</span><span class="t">규제를 설계로 풀기</span></a>
-  </nav>
+  
+  <a class="next-project" href="/work/regulation.html">
+    <span class="mono-label">NEXT PROJECT</span>
+    <span class="np-title">규제를 설계로 풀기 <span aria-hidden="true">→</span></span>
+    <span class="np-media film"><img src="/assets/img/work/cover-regulation.webp" alt="" loading="lazy" width="1600" height="1000"><span class="stamp" aria-hidden="true">'25 REGULATION</span></span>
+  </a>
+  <a class="prev-project mono" href="/work/system-integration.html">← 이전 · 통합시스템 구축 총괄 PM</a>
 </div>
 </main>
-<section class="cta" id="contact" aria-labelledby="cta-title">
+<footer class="close close--min" id="contact" aria-labelledby="cta-title">
   <div class="cta-beams" aria-hidden="true"></div>
-  <span class="mono-label">CONTACT</span>
-  <h2 class="cta-title" id="cta-title" data-text="다음 바다로, 함께 뛰어들어요">다음 바다로,<br>함께 뛰어들어요</h2>
-  <div class="cta-actions">
-    <a class="btn-box" href="mailto:hukami6472@gmail.com">메일 보내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    <div class="email-copy">
-      <code>hukami6472@gmail.com</code>
-      <button class="btn-box btn-box--ghost" type="button" data-copy="hukami6472@gmail.com" aria-describedby="copy-status">복사</button>
-      <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-    </div>
-  </div>
-</section>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-about">
-        <p class="footer-statement">먼저 뛰어들고,<br>길을 냅니다.</p>
-        <span class="mono-label">CONTACT</span>
-        <a href="mailto:hukami6472@gmail.com">hukami6472@gmail.com</a>
-        <span>Seoul, Korea</span>
+  <div class="container close-in">
+    <div class="close-main">
+      <span class="mono-label">CONTACT</span>
+      <h2 class="cta-title" id="cta-title">다음 바다로, <br>함께 뛰어들어요</h2>
+      <div class="cta-actions">
+        <a class="btn-box btn-box--solid" href="mailto:hukami6472@gmail.com">메일 보내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="email-copy">
+          <code>hukami6472@gmail.com</code>
+          <button class="btn-box btn-box--ghost" type="button" data-copy="hukami6472@gmail.com" aria-describedby="copy-status">복사</button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
       </div>
-      <nav class="footer-nav" aria-label="푸터 메뉴">
-        <span class="mono-label">NAVIGATION</span>
+    </div>
+    <div class="close-base">
+      <nav class="close-nav" aria-label="푸터 메뉴">
         <a href="/">Home</a>
         <a href="/work.html">Work</a>
         <a href="/ai.html">AI Lab</a>
         <a href="/about.html">About</a>
-        <a href="#contact">Contact</a>
       </nav>
-      <div class="footer-connect">
-        <span class="mono-label">CONNECT</span>
+      <div class="close-nav">
         <a href="https://www.linkedin.com/in/kkyu64" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a href="https://github.com/kyuGitHub" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a href="https://diary-puce-nine.vercel.app/" target="_blank" rel="noopener noreferrer">에이전트 일기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
-    </div>
-    <div class="footer-base mono">
-      <span>© 2026 김현규 · KKYU</span>
-      <span>FP · FIRST PENGUIN</span>
-      <span data-clock-full>SEOUL</span>
+      <span class="mono close-meta">© 2026 김현규 · KKYU · <span data-clock-full>SEOUL</span></span>
     </div>
   </div>
-  <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span></div>
+  <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span></div>
 </footer>
 </body>
 </html>

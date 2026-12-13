@@ -438,7 +438,7 @@
 /* hover lens glare + ripple (big type) */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
-  var hosts = document.querySelectorAll('.kv, .kv-title, .cta-title, .footer-echo, .philo-word, .mega');
+  var hosts = document.querySelectorAll('.kv, .kv-title, .cta-title, .footer-echo, .manifesto, .mega');
   hosts.forEach(function (h) {
     h.classList.add('fx-host');
     var clip = document.createElement('span'); clip.className = 'fx-clip'; clip.setAttribute('aria-hidden', 'true');
@@ -482,4 +482,19 @@
     lenis.scrollTo(el, { offset: -h, duration: 1.4 });
     history.replaceState(null, '', '#' + id);
   });
+})();
+
+/* R1 · manifesto: words fill in reading order as the block crosses the viewport */
+(function () {
+  var m = document.querySelector('[data-fill]'); if (!m) return;
+  var ws = [].slice.call(m.querySelectorAll('.mw'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ws.forEach(function (w) { w.style.setProperty('--f', 1); }); return; }
+  var tick = function () {
+    var r = m.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    var pos = p * (ws.length + 3);
+    ws.forEach(function (w, i) { w.style.setProperty('--f', Math.min(1, Math.max(0, (pos - i) / 3)).toFixed(3)); });
+  };
+  window.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true });
+  window.addEventListener('resize', tick); tick();
 })();

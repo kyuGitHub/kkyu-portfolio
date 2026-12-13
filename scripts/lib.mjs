@@ -22,6 +22,33 @@ export const icon = {
   out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>',
 };
 
+// Film date stamps live in HTML (not baked into images) so they never get cropped
+export const STAMPS = {
+  '/assets/img/thumb/loan-comparison.webp': "'18 08 LOAN COMPARISON",
+  '/assets/img/thumb/toss-webview.webp': "'26 03 WEB-VIEW-IN TOSS",
+  '/assets/img/thumb/inhouse-marketing.webp': "'18 08 IN-HOUSE MARKETING",
+  '/assets/img/thumb/mobile-banking.webp': "'19 MOBILE BANKING 0→1",
+  '/assets/img/work/cover-data.webp': "'21 03 432 EVENTS",
+  '/assets/img/work/cover-integration.webp': "'26 4→1 SYSTEM",
+  '/assets/img/work/cover-regulation.webp': "'25 REGULATION",
+  '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
+  '/assets/img/work/knellgrave-1.webp': "'26 KNELLGRAVE",
+  '/assets/img/work/admin-generator.webp': "'26 ADMIN GENERATOR",
+};
+export const stamp = src => STAMPS[src] ? `<span class="stamp" aria-hidden="true">${STAMPS[src]}</span>` : '';
+// One picture per case, used by "next project" cards
+export const CASE_IMG = {
+  '/work/loan-comparison.html': '/assets/img/thumb/loan-comparison.webp',
+  '/work/toss-webview.html': '/assets/img/thumb/toss-webview.webp',
+  '/work/inhouse-marketing.html': '/assets/img/thumb/inhouse-marketing.webp',
+  '/work/mobile-banking.html': '/assets/img/thumb/mobile-banking.webp',
+  '/work/system-integration.html': '/assets/img/work/cover-integration.webp',
+  '/work/data-cx.html': '/assets/img/work/cover-data.webp',
+  '/work/regulation.html': '/assets/img/work/cover-regulation.webp',
+  '/ai/second-brain.html': '/assets/img/work/secondbrain-1.webp',
+  '/ai/knellgrave.html': '/assets/img/work/knellgrave-1.webp',
+  '/ai/admin-generator.html': '/assets/img/work/admin-generator.webp',
+};
 export const ext = (href, label) => `<a class="text-link" href="${href}" target="_blank" rel="noopener noreferrer">${label}${icon.out}</a>`;
 
 const NAV = [
@@ -35,7 +62,6 @@ function header(active, dark) {
 <header class="site-header${dark ? ' is-dark' : ''}">
   <div class="container">
     <a class="wordmark" href="/" aria-label="KKYU 홈">KKYU</a>
-    <span class="header-tag">First Penguin, Fintech Pathfinder</span>
     <nav class="site-nav" aria-label="주 메뉴">
       ${NAV.map(n => `<a href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('\n      ')}
     </nav>
@@ -44,49 +70,36 @@ function header(active, dark) {
 </header>`;
 }
 
-function footer() {
-  return `<section class="cta" id="contact" aria-labelledby="cta-title">
+function footer(size) {
+  return `<footer class="close close--${size}" id="contact" aria-labelledby="cta-title">
   <div class="cta-beams" aria-hidden="true"></div>
-  <span class="mono-label">CONTACT</span>
-  <h2 class="cta-title" id="cta-title" data-text="다음 바다로, 함께 뛰어들어요">다음 바다로,<br>함께 뛰어들어요</h2>
-  <div class="cta-actions">
-    <a class="btn-box" href="mailto:${EMAIL}">메일 보내기 ${icon.out}</a>
-    <div class="email-copy">
-      <code>${EMAIL}</code>
-      <button class="btn-box btn-box--ghost" type="button" data-copy="${EMAIL}" aria-describedby="copy-status">복사</button>
-      <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
-    </div>
-  </div>
-</section>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-about">
-        <p class="footer-statement">먼저 뛰어들고,<br>길을 냅니다.</p>
-        <span class="mono-label">CONTACT</span>
-        <a href="mailto:${EMAIL}">${EMAIL}</a>
-        <span>Seoul, Korea</span>
+  <div class="container close-in">
+    <div class="close-main">
+      <span class="mono-label">CONTACT</span>
+      <h2 class="cta-title" id="cta-title">다음 바다로, <br>함께 뛰어들어요</h2>
+      <div class="cta-actions">
+        <a class="btn-box btn-box--solid" href="mailto:${EMAIL}">메일 보내기 ${icon.out}</a>
+        <div class="email-copy">
+          <code>${EMAIL}</code>
+          <button class="btn-box btn-box--ghost" type="button" data-copy="${EMAIL}" aria-describedby="copy-status">복사</button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
       </div>
-      <nav class="footer-nav" aria-label="푸터 메뉴">
-        <span class="mono-label">NAVIGATION</span>
+    </div>
+    <div class="close-base">
+      <nav class="close-nav" aria-label="푸터 메뉴">
         <a href="/">Home</a>
         ${NAV.map(n => `<a href="${n.href}">${n.label}</a>`).join('\n        ')}
-        <a href="#contact">Contact</a>
       </nav>
-      <div class="footer-connect">
-        <span class="mono-label">CONNECT</span>
+      <div class="close-nav">
         <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${icon.out}</a>
         <a href="${LINKS.github}" target="_blank" rel="noopener noreferrer">GitHub ${icon.out}</a>
         <a href="${LINKS.diary}" target="_blank" rel="noopener noreferrer">에이전트 일기 ${icon.out}</a>
       </div>
-    </div>
-    <div class="footer-base mono">
-      <span>© 2026 김현규 · KKYU</span>
-      <span>FP · FIRST PENGUIN</span>
-      <span data-clock-full>SEOUL</span>
+      <span class="mono close-meta">© 2026 김현규 · KKYU · <span data-clock-full>SEOUL</span></span>
     </div>
   </div>
-  <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span><span data-fit>FIRST PENGUIN</span></div>
+  <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span></div>
 </footer>`;
 }
 
@@ -125,7 +138,7 @@ ${header(p.nav, p.darkHeader)}
 <main id="main" tabindex="-1">
 ${p.body.trim()}
 </main>
-${footer()}
+${footer(p.path === 'index.html' ? 'full' : /^(work|ai)\//.test(p.path) ? 'min' : 'compact')}
 </body>
 </html>
 `;
@@ -135,7 +148,7 @@ ${footer()}
 export function caseCard(c, i = 9) {
   const load = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   const media = c.image
-    ? `<div class="card-media"><img${c.cover ? ' class="is-cover"' : ''} src="${c.image}" alt="${c.imageAlt}" ${load} width="1600" height="1000"></div>`
+    ? `<div class="card-media"><img${c.cover ? ' class="is-cover"' : ''} src="${c.image}" alt="${c.imageAlt}" ${load} width="1600" height="1000">${stamp(c.image)}</div>`
     : `<div class="card-media card-media--type${c.dark ? ' card-media--dark' : ''}"><span class="big num">${c.big}</span><span class="cap">${c.cap}</span></div>`;
   const meta = c.fp ? `<span class="fp-badge" title="First Penguin">FP</span><span class="fp-text">${c.fp}</span>` : '';
   return `<a class="card reveal" href="${c.href}">
@@ -149,7 +162,7 @@ export function caseCard(c, i = 9) {
 </a>`;
 }
 
-const SHOW = ['결과', '화면', '목표 지표'];
+const FOLD = ['화면'];
 const strip = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 export function casePage(c) {
   const key = (c.summary.find(([k]) => k === '결과') || c.summary[c.summary.length - 1])[1];
@@ -157,30 +170,36 @@ export function casePage(c) {
   // Up to three result numbers for the intro, taken from the results block
   const stats = [...all.matchAll(/<div class="v">(.*?)<\/div><div class="k">(.*?)<\/div>/g)].slice(0, 3).map(m => [m[1], strip(m[2])]);
   // Every image in the case becomes a frame on the horizontal strip
-  const imgs = [...all.matchAll(/<img [^>]*>/g)].map(m => m[0].replace(/ loading="(eager|lazy)"/, ' decoding="async"'));
-  const first = strip(c.lead).split(/(?<=[.다])\s/)[0];
+  const seen = new Set([c.cover]);
+  const imgs = [...all.matchAll(/<img [^>]*>/g)].map(m => m[0]).filter(im => { const src = (/src="([^"]+)"/.exec(im) || [])[1]; if (seen.has(src)) return false; seen.add(src); return true; }).map(im => im.replace(/ loading="(eager|lazy)"/, ' decoding="async"'));
+  const prob = c.sections.find(s => s.h === '문제');
+  const first = strip(prob ? prob.body : c.lead).split(/(?<=[.다])\s/).slice(0, 2).join(' ');
+  // Screens already run in the strip above; keep only diagrams and charts in the body
+  const noShots = b => b.replace(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img[\s\S]*?<\/figure>/g, '').replace(/<div class="shots">[\s\S]*?<\/div>/g, '');
   const sec = s => `<section class="case-section reveal">
     <h2>${s.h}</h2>
-    <div class="case-body">${s.body}</div>
+    <div class="case-body">${noShots(s.body)}</div>
   </section>`;
-  const shown = c.sections.filter(s => SHOW.includes(s.h) && s.h !== '화면');
-  const more = c.sections.filter(s => !SHOW.includes(s.h));
+  const shown = c.sections.filter(s => !FOLD.includes(s.h));
+  const more = [];
   return `<div class="hs" data-hs>
   <div class="hs-sticky">
     <div class="hs-track">
       <section class="hs-panel hs-intro">
-        <a class="hs-back mono" href="${c.back.href}">← Back to ${c.back.label}</a>
-        <span class="hs-client">${c.eyebrow}</span>
-        <h1 class="hs-title">${c.title}</h1>
-        ${c.cover ? `<figure class="hs-cover film"><img src="${c.cover}" alt="" width="1600" height="1000"></figure>` : `<p class="case-key">${key}</p>`}
-        ${stats.length ? `<span class="hs-label mono">FP delivered</span>
-        <dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}
-      </section>
-      <section class="hs-panel hs-statement">
-        <p class="statement">${first}</p>
-        <dl class="hs-credits">
-          ${c.summary.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n          ')}
-        </dl>
+        <div class="hs-intro-main">
+          <a class="hs-back mono" href="${c.back.href}">← Back to ${c.back.label}</a>
+          <span class="hs-client">${c.eyebrow}</span>
+          <h1 class="hs-title">${c.title}</h1>
+          ${c.cover ? `<figure class="hs-cover film"><img src="${c.cover}" alt="" width="1600" height="1000">${stamp(c.cover)}
+            ${stats.length ? `<dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}
+          </figure>` : `<p class="case-key">${key}</p>${stats.length ? `<dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}`}
+        </div>
+        <div class="hs-intro-side">
+          <span class="mono-label">CREDITS</span>
+          <dl class="hs-credits">
+            ${c.summary.filter(([k]) => k !== '결과').map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n            ')}
+          </dl>
+        </div>
       </section>
       ${imgs.map((im, i) => `<figure class="hs-panel hs-frame${/height="(\d+)"/.exec(im) && +/height="(\d+)"/.exec(im)[1] > +(/width="(\d+)"/.exec(im) || [0, 9999])[1] ? ' hs-frame--tall' : ''}">${im}</figure>`).join('\n      ')}
     </div>
@@ -189,14 +208,16 @@ export function casePage(c) {
 <div class="container case-rest">
   ${shown.map(sec).join('\n  ')}
   ${more.length ? `<details class="case-more">
-    <summary><span>과정 펼치기</span><i aria-hidden="true"></i></summary>
+    <summary><span>요약 · 배운 점</span><i aria-hidden="true"></i></summary>
     <section class="case-section"><h2>요약</h2><div class="case-body"><p>${c.lead}</p></div></section>
     ${more.map(sec).join('\n    ')}
   </details>` : ''}
-  <nav class="next-case" aria-label="다른 케이스">
-    ${c.prev ? `<a class="prev" href="${c.prev.href}"><span class="k">이전</span><span class="t">${c.prev.title}</span></a>` : ''}
-    ${c.next ? `<a class="next" href="${c.next.href}"><span class="k">다음</span><span class="t">${c.next.title}</span></a>` : ''}
-  </nav>
+  ${c.next ? `<a class="next-project" href="${c.next.href}">
+    <span class="mono-label">NEXT PROJECT</span>
+    <span class="np-title">${c.next.title} <span aria-hidden="true">→</span></span>
+    ${CASE_IMG[c.next.href] ? `<span class="np-media film"><img src="${CASE_IMG[c.next.href]}" alt="" loading="lazy" width="1600" height="1000">${stamp(CASE_IMG[c.next.href])}</span>` : ''}
+  </a>` : ''}
+  ${c.prev ? `<a class="prev-project mono" href="${c.prev.href}">← 이전 · ${c.prev.title}</a>` : ''}
 </div>`;
 }
 
