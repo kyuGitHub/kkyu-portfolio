@@ -2,7 +2,7 @@ import { F, icon, LINKS } from '../../scripts/lib.mjs';
 
 // FP = First Penguin: marks things done first (사내·업계 최초, 0→1)
 const featured = [
-  { href: '/work/loan-comparison.html', org: '페퍼저축은행', type: 'Growth', big: F.loan.peak, image: '/assets/img/thumb/loan-comparison.webp', imageAlt: '토스에서 페퍼저축은행 대출로 이어지는 화면', title: '대출비교 신사업', desc: `월 ${F.loan.start}에서 ${F.loan.peak}으로`, fp: '0→1' },
+  { href: '/work/loan-comparison.html', org: '페퍼저축은행', type: 'Growth', big: '대출비교서비스', bigWord: true, image: '/assets/img/thumb/loan-comparison.webp', imageAlt: '토스에서 페퍼저축은행 대출로 이어지는 화면', title: '대출비교 신사업', desc: `월 ${F.loan.start}에서 ${F.loan.peak}으로`, fp: '0→1' },
   { href: '/work/mobile-banking.html', org: '페퍼저축은행', type: '0→1', big: F.banking.mau, image: '/assets/img/work/banking-app.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 화면', title: '차세대 모바일뱅킹', desc: '비대면 채널 0→1', fp: '0→1' },
   { href: '/work/data-cx.html', org: '페퍼저축은행', type: 'Data', big: '432', image: '/assets/img/work/cover-data.webp', imageAlt: '행동 데이터 이벤트를 점으로 표현한 커버', cover: true, title: '데이터 파이프라인', desc: '사내 첫 클라우드 분석', fp: '사내 최초' },
   { href: '/work/system-integration.html', org: '페퍼저축은행', type: 'System', big: '4→1', image: '/assets/img/work/cover-integration.webp', imageAlt: '시스템 4개가 하나로 합쳐지는 커버', cover: true, title: '통합시스템 PM', desc: `${F.integration.budget} · ${F.integration.people} · 진행 중` },
@@ -61,7 +61,7 @@ export default {
       ${featured.map((c, i) => `<a class="feat-item feat-item--${i % 4}" href="${c.href}">
         <figure class="feat-media${c.cover ? ' is-cover' : ''}">
           <img src="${c.image}" alt="${c.imageAlt}" loading="lazy" width="1600" height="1000">
-          ${c.big ? `<span class="feat-num num">${c.big}</span>` : ''}
+          ${c.big ? `<span class="feat-num num${c.bigWord ? " feat-num--word" : ""}">${c.big}</span>` : ''}
         </figure>
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type}</span></span>
       </a>`).join('\n      ')}

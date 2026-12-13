@@ -1127,3 +1127,4 @@ a.wl-row.is-hover { color: #111; }
 .hs-stats { flex-wrap: wrap; row-gap: 20px; }
 .hs-title { max-width: min(16em, 100%); }
 .hs-intro > * { max-width: 100%; }
+.feat-num--word { font-size: clamp(30px, 4.2vw, 68px); font-stretch: 100%; letter-spacing: -0.03em; }
