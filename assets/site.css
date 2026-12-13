@@ -2051,3 +2051,5 @@ img[src*="/hub-"] { filter: none; }
 .lab-bento img { border-radius: 12px; }
 .lab-bento-a img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
 .lab-bento figcaption { left: 20px; bottom: 20px; }
+/* home: one climax (hero). philosophy steps down a size */
+.manifesto { font-size: clamp(30px, 3.9vw, 62px); max-width: 20em; }
