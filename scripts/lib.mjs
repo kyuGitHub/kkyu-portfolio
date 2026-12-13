@@ -103,7 +103,7 @@ function footer(size) {
       <span class="mono close-meta">© 2026 김현규 · KKYU · <span data-clock-full>SEOUL</span></span>
     </div>
   </div>
-  <div class="footer-echo" aria-hidden="true"><span data-fit>FIRST PENGUIN</span></div>
+  <div class="footer-echo" aria-hidden="true"><span data-fit>FINTECH PATHFINDER</span></div>
 </footer>`;
 }
 

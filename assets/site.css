@@ -2318,3 +2318,10 @@ body { background: linear-gradient(180deg, #191c1e 0, #151c20 28%, #0d1f28 62%, 
 /* Mobile hero: the penguin's gaze sits below the actions */
 @media (max-width: 719px) { .kv-bg { object-position: 58% 44% !important; } }
 .wl-row .wl-c { white-space: normal; }
+
+/* ===== R8b: Awwwards R6 ===== */
+@media (max-width: 1023px) { .depth > .depth-v { display: block !important; } }
+@media (min-width: 720px) {
+  .case-body .results:has(> .result:nth-child(2):last-child) { grid-template-columns: 1fr 1fr !important; }
+  .case-body .results:has(> .result:nth-child(2):last-child) .result .v { font-size: clamp(72px, 9vw, 150px) !important; }
+}

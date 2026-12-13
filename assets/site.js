@@ -161,14 +161,21 @@
   depth.innerHTML = '<span>DEPTH</span><span class="depth-line"></span><span class="depth-v">0m</span>';
   var depthV = depth.querySelector('.depth-v');
   // The dive: two fixed water layers crossfade (compositor only) and the gauge steps section by section
-  var stops = [].slice.call(document.querySelectorAll('main section, main > header, main .case-section'));
+  var stops = [].slice.call(document.querySelectorAll('main section, main > header, main .case-section, main .wl-row:not(.wl-row--head)'));
   var MAXD = 200, PIND = 12, stopY = [], stopD = [], lastStep = -1;
-  stops.forEach(function (el, i) { stopD.push(Math.max(PIND, Math.round(Math.pow(i / Math.max(6, stops.length - 1), 1.3) * MAXD))); });
+  stops.forEach(function (el, i) { stopD.push(Math.round(PIND + (MAXD - PIND) * Math.pow(i / Math.max(6, stops.length - 1), 1.3))); });
   var baseD = stopD.slice();
   // Every page reaches the floor at 200m: the page bottom is the last stop
   var measureStops = function () {
     stopY = stops.map(function (el) { return el.getBoundingClientRect().top + window.scrollY; });
     stopD = baseD.slice();
+    // Home: the pin ends at 12m and the sections carry on from there, no jump
+    if (pin) {
+      var pe = pin.getBoundingClientRect().top + window.scrollY + pinSpan * 0.85 + window.innerHeight * 0.45;
+      var ny = [pe], nd = [PIND];
+      stopY.forEach(function (yy, k) { if (yy > pe + 1) { ny.push(yy); nd.push(stopD[k]); } });
+      stopY = ny; stopD = nd;
+    }
     var endY = document.documentElement.scrollHeight - window.innerHeight * 0.55;
     if (!stopY.length || endY > stopY[stopY.length - 1]) { stopY.push(endY); stopD.push(MAXD); }
     else stopD[stopD.length - 1] = MAXD;
