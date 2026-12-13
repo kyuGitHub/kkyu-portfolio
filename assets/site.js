@@ -194,7 +194,7 @@
 
   // Images: curtain reveal
   if (!RM && 'IntersectionObserver' in window) {
-    var imgs = document.querySelectorAll('.card-media, .fp-photo, .frame--img, .shots img');
+    var imgs = document.querySelectorAll('.card-media, .frame--img, .shots img');
     var iio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); iio.unobserve(e.target); } });
     }, { threshold: 0.12 });
@@ -204,7 +204,7 @@
       iio.observe(el);
     });
     window.addEventListener('beforeprint', function () { document.querySelectorAll('.img-reveal').forEach(function (el) { el.classList.add('is-in'); }); });
-    setTimeout(function () { document.querySelectorAll('.img-reveal').forEach(function (el) { el.classList.add('is-in'); }); }, 6000);
+    setTimeout(function () { document.querySelectorAll('.img-reveal').forEach(function (el) { el.classList.add('is-in'); }); }, 1500);
   }
 
   // Numbers count up when they arrive
@@ -432,4 +432,31 @@
     hs.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', setup); });
     window.addEventListener('scroll', move, { passive: true });
   }
+})();
+
+/* hover lens glare + ripple (big type) */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  var hosts = document.querySelectorAll('.kv, .kv-title, .cta-title, .footer-echo, .philo-word, .mega');
+  hosts.forEach(function (h) {
+    h.classList.add('fx-host');
+    var clip = document.createElement('span'); clip.className = 'fx-clip'; clip.setAttribute('aria-hidden', 'true');
+    var g = document.createElement('span'); g.className = 'fx-glare'; clip.appendChild(g); h.appendChild(clip);
+    var last = 0;
+    function ripple(x, y) {
+      var size = Math.max(h.clientWidth, h.clientHeight) / 12;
+      for (var i = 0; i < 3; i++) {
+        var r = document.createElement('span'); r.className = 'fx-ripple';
+        r.style.left = (x - (parseFloat(clip.style.left) || 0)) + 'px'; r.style.top = (y + 160) + 'px'; r.style.setProperty('--rs', size); r.style.setProperty('--rd', (i * 0.16) + 's');
+        clip.appendChild(r); r.addEventListener('animationend', function () { this.remove(); });
+      }
+    }
+    function pos(e) { var b = h.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, b]; }
+    h.addEventListener('pointerenter', function (e) { var p = pos(e), b = p[2], vw = document.documentElement.clientWidth; clip.style.left = (-b.left) + 'px'; clip.style.right = (b.right - vw) + 'px'; ripple(p[0], p[1]); });
+    h.addEventListener('pointermove', function (e) {
+      var p = pos(e), b = p[2];
+      var cl = -(parseFloat(clip.style.left) || 0); h.style.setProperty('--mx', ((p[0] + cl) / clip.clientWidth * 100).toFixed(1) + '%'); h.style.setProperty('--my', ((p[1] + 160) / (b.height + 320) * 100).toFixed(1) + '%');
+      var now = performance.now(); if (now - last > 380) { last = now; ripple(p[0], p[1]); }
+    });
+  });
 })();
