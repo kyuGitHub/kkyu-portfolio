@@ -3,7 +3,9 @@
   "career": {
     "years": "16년",
     "since": "2007.07",
-    "companies": 4
+    "companies": 4,
+    "startupStaff": "15명",
+    "studyMembers": "12명"
   },
   "role": "페퍼저축은행 디지털뱅킹 매니저(팀장)",
   "loan": {
@@ -30,14 +32,15 @@
     "properties": "241",
     "retention": "20% → 35%",
     "active": "30% → 60%",
-    "account": "20% → 30%"
+    "account": "20% → 30%",
+    "dashboards": "4종"
   },
   "integration": {
     "budget": "30억",
     "people": "45명",
     "vendor": "개발사 30명 · 페퍼 15명",
     "months": "8개월",
-    "requirements": "약 700건",
+    "requirements": "1,018건",
     "mmEstimate": "200MM",
     "mmQuote": "190MM",
     "systems": "4개 → 1개"
@@ -45,7 +48,7 @@
   "secondBrain": {
     "minutes": "1시간 → 10분",
     "weekly": "90분 → 15분",
-    "requirements": "약 700건",
+    "requirements": "1,018건",
     "decisions": "약 370건",
     "settlement": "2일 → 3시간"
   },
@@ -63,5 +66,30 @@
     "team": "5명",
     "spend": "월 3~5억",
     "media": "Google, Meta, Moloco, 검색광고"
+  },
+  "hub": {
+    "screen": "1~3분",
+    "axes": "3개 축",
+    "designSystems": "3종",
+    "featureUnits": "307개",
+    "processDocs": "23건",
+    "adoptGoal": "70% 이상",
+    "reportGoal": "30분 이내",
+    "pmGoal": "2시간 이내"
+  },
+  "regulation": {
+    "csStaff": "4명 → 2명"
+  },
+  "toss": {
+    "steps": "5단계",
+    "certs": "3종",
+    "certList": "토스 · 네이버 · PASS"
+  },
+  "admin": {
+    "goal": "30분 이내",
+    "now": "30분~3시간",
+    "concepts": "10개 이상",
+    "asks": "0건",
+    "ruleOff": "50% 미만"
   }
 }

@@ -14,7 +14,9 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.mjs')).sort()) {
   for (const p of [].concat(mod.default)) {
     const out = join(root, p.path);
     mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, layout(p));
+    // Korean text inside mono labels gets the Korean face without wide tracking
+    const koMono = html => html.replace(/<(\w+)([^>]*?)class="([^"]*\b(?:mono|mono-label|lab-ax-num|lab-ch-num|eyebrow|wl-row--head|wl-row--sep)\b[^"]*)"([^>]*)>(?=[^<]*[가-힣])/g, (m, t, a, c, b) => `<${t}${a}class="${c} ko-mono"${b}>`);
+    writeFileSync(out, koMono(layout(p)));
     n++;
     if (!p.noindex) urls.push(SITE + (p.path === 'index.html' ? '/' : '/' + p.path));
     console.log('built', p.path);

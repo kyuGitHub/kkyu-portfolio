@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<title>김현규 · Fintech PM × AI Agent Operator</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" />
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/shared.css" />
+<style>
+/* ============================================================
+   INDEX — 메인
+   ============================================================ */
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: auto;
+  padding: 116px 56px 64px;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  opacity: 0.55;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, white 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, white 70%, transparent);
+}
+.hero-row-meta {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 40px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--fg-muted); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.hero-row-meta > div { display: flex; align-items: center; gap: 12px; }
+.hero-row-meta strong { color: var(--fg); font-weight: 700; }
+
+.hero-main {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 240px;
+  gap: 48px; align-items: start;
+  flex: 0 1 auto;
+}
+.hero-headline {
+  font-size: clamp(64px, 10vw, 168px);
+  font-weight: 900; line-height: 0.88; letter-spacing: -0.06em;
+  margin: 0;
+  font-feature-settings: "ss03";
+}
+.hero-headline .row {
+  display: block; overflow: hidden;
+}
+.hero-headline .row > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1.2s var(--ease-out);
+}
+.hero-headline.in .row > span { transform: translateY(0); }
+.hero-headline .row:nth-child(2) > span { transition-delay: 0.1s; }
+.hero-headline .row:nth-child(3) > span { transition-delay: 0.2s; }
+
+.hero-outline {
+  -webkit-text-stroke: 2.2px var(--fg);
+  color: transparent;
+}
+.hero-headline .underline {
+  position: relative;
+  color: var(--point);
+}
+.hero-headline .underline::after {
+  content: ""; position: absolute; left: -1%; right: -1%; bottom: 0.05em;
+  height: 0.07em; background: var(--point); border-radius: 99px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1s var(--ease-out) 1.2s;
+}
+.hero-headline.in .underline::after { transform: scaleX(1); }
+.hero-headline .star-inline {
+  display: inline-block; width: 0.7em; height: 0.7em;
+  background: var(--fg);
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  vertical-align: middle;
+  margin: 0 0.1em;
+  animation: spin 12s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hero-pillstack {
+  display: flex; flex-direction: column-reverse; gap: 4px;
+  align-self: end;
+}
+.hero-pillstack > i {
+  height: 22px;
+  border-radius: 999px;
+  transform-origin: right; transform: scaleX(0);
+  transition: transform 0.85s var(--ease-out);
+}
+.hero-pillstack.in > i { transform: scaleX(1); }
+.hero-pillstack > i:nth-child(1) { background: #0a1640; width: 100%; transition-delay: 0.05s; }
+.hero-pillstack > i:nth-child(2) { background: #1a3480; width: 92%; transition-delay: 0.12s; }
+.hero-pillstack > i:nth-child(3) { background: #2556c8; width: 84%; transition-delay: 0.19s; }
+.hero-pillstack > i:nth-child(4) { background: var(--point); width: 76%; transition-delay: 0.26s; }
+.hero-pillstack > i:nth-child(5) { background: #5b7ad0; width: 68%; transition-delay: 0.33s; }
+.hero-pillstack > i:nth-child(6) { background: #93bffc; width: 60%; transition-delay: 0.40s; }
+.hero-pillstack > i:nth-child(7) { background: #b7c5ee; width: 52%; transition-delay: 0.47s; }
+.hero-pillstack > i:nth-child(8) { background: #dbe3f7; width: 44%; transition-delay: 0.54s; }
+.hero-pillstack > i:nth-child(9) { background: #eef2fc; width: 36%; transition-delay: 0.61s; }
+
+/* hero bottom row — name card + sub line + scroll cue */
+.hero-bottom {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr auto auto;
+  gap: 48px; align-items: end;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--fg);
+}
+.hero-sub {
+  font-size: clamp(16px, 1.3vw, 20px); line-height: 1.55;
+  color: var(--fg-muted); max-width: 460px;
+  letter-spacing: -0.01em; margin: 0;
+}
+.hero-sub strong { color: var(--fg); font-weight: 700; }
+.hero-namecard {
+  display: flex; align-items: center; gap: 16px;
+}
+.hero-namecard-avatar {
+  width: 56px; height: 56px; border-radius: 999px;
+  background: var(--fg); color: white;
+  display: grid; place-items: center; font-weight: 800; font-size: 20px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.hero-namecard-text { display: flex; flex-direction: column; gap: 2px; }
+.hero-namecard-name { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+.hero-namecard-role {
+  font-family: var(--font-mono); font-size: 10px; color: var(--fg-subtle);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.hero-scroll-cue {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--fg-subtle);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.hero-scroll-cue .arrow-down {
+  width: 1px; height: 36px; background: var(--fg);
+  position: relative;
+  animation: scrollCue 2.4s var(--ease-out) infinite;
+}
+.hero-scroll-cue .arrow-down::after {
+  content: ""; position: absolute; bottom: 0; left: -3px;
+  width: 7px; height: 7px;
+  border-right: 1px solid var(--fg); border-bottom: 1px solid var(--fg);
+  transform: rotate(45deg) translateX(2px);
+}
+@keyframes scrollCue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ── MANIFESTO ── */
+.manifesto {
+  padding: 200px 56px 160px;
+  max-width: 1600px; margin: 0 auto;
+}
+.manifesto-text {
+  font-size: clamp(36px, 4.5vw, 80px);
+  font-weight: 800; line-height: 1.15; letter-spacing: -0.04em;
+  max-width: 1280px;
+  margin: 0 0 80px;
+}
+.manifesto-text .muted { color: var(--fg-subtle); }
+.manifesto-text .point { color: var(--point); }
+.manifesto-text .blockword {
+  background: var(--fg); color: var(--bg); padding: 0 0.25em 0.05em;
+  border-radius: 0.08em;
+}
+.manifesto-foot {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  border-top: 1px solid var(--border); padding-top: 48px;
+}
+.manifesto-foot-card {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.manifesto-foot-num {
+  font-size: clamp(64px, 7vw, 120px); font-weight: 900;
+  letter-spacing: -0.05em; line-height: 0.95;
+  color: var(--fg);
+  font-feature-settings: "ss03";
+}
+.manifesto-foot-num .u {
+  font-size: 0.4em; color: var(--point); font-weight: 800;
+  vertical-align: middle; margin-left: 0.1em;
+}
+.manifesto-foot-label {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.manifesto-foot-body {
+  font-size: 16px; color: var(--fg-muted); line-height: 1.6;
+  max-width: 380px;
+}
+
+/* ── CHAPTERS — 4 menus as full-bleed cards ── */
+.chapters {
+  border-top: 1px solid var(--fg);
+}
+.chapter {
+  border-bottom: 1px solid var(--border);
+  padding: 56px 56px;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--dur-base) var(--ease-out);
+}
+.chapter:hover { background: var(--gray-50); }
+.chapter:last-child { border-bottom: 1px solid var(--fg); }
+.chapter-inner {
+  display: grid; grid-template-columns: 80px 1fr 380px 80px;
+  gap: 32px; align-items: center;
+  max-width: 1600px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.chapter-num {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+  letter-spacing: 0.16em; color: var(--fg-subtle);
+}
+.chapter-title {
+  font-size: clamp(36px, 4.5vw, 72px); font-weight: 900;
+  letter-spacing: -0.045em; line-height: 1.0; margin: 0;
+  display: flex; align-items: baseline; gap: 24px;
+  font-feature-settings: "ss03";
+}
+.chapter-title .kor { color: var(--fg); }
+.chapter-title .eng {
+  font-size: 0.4em; font-weight: 600;
+  color: var(--fg-subtle); letter-spacing: -0.02em;
+  font-family: var(--font-mono); text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.chapter-desc {
+  font-size: 15px; color: var(--fg-muted); line-height: 1.55;
+  max-width: 360px;
+  letter-spacing: -0.005em;
+}
+.chapter-arrow {
+  width: 64px; height: 64px; border-radius: 999px;
+  background: white; border: 1px solid var(--border-strong);
+  display: grid; place-items: center;
+  color: var(--fg);
+  transition: all var(--dur-base) var(--ease-out);
+  justify-self: end;
+}
+.chapter:hover .chapter-arrow {
+  background: var(--point); color: white; border-color: var(--point);
+  transform: translateX(4px);
+}
+.chapter-arrow svg { transition: transform var(--dur-base); }
+.chapter:hover .chapter-arrow svg { transform: translateX(2px); }
+
+/* Background number watermark */
+.chapter-watermark {
+  position: absolute;
+  right: 5%; top: 50%; transform: translateY(-50%);
+  font-size: clamp(140px, 18vw, 300px); font-weight: 900;
+  color: var(--gray-100);
+  letter-spacing: -0.06em; line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0; transform: translate(40px, -50%);
+  transition: opacity var(--dur-base), transform var(--dur-base);
+}
+.chapter:hover .chapter-watermark {
+  opacity: 0.85;
+  transform: translate(0, -50%);
+}
+
+/* ── STATS — large numbers block ── */
+.stats-section {
+  background: var(--fg); color: var(--bg);
+  padding: 140px 56px;
+}
+.stats-inner { max-width: 1600px; margin: 0 auto; }
+.stats-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6); margin-bottom: 32px;
+}
+.stats-eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--point); }
+.stats-title {
+  font-size: clamp(36px, 4.5vw, 72px); font-weight: 900;
+  letter-spacing: -0.045em; line-height: 1.05;
+  margin: 0 0 96px; max-width: 1100px;
+}
+.stats-title .point { color: var(--point); }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.stat-cell {
+  padding: 48px 0 0;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  padding-right: 32px;
+}
+.stat-cell:last-child { border-right: 0; }
+.stat-num {
+  font-size: clamp(64px, 6.5vw, 124px); font-weight: 900;
+  letter-spacing: -0.055em; line-height: 0.95;
+  color: white;
+  font-feature-settings: "ss03";
+}
+.stat-num .u { font-size: 0.35em; color: var(--blue-300); font-weight: 700; }
+.stat-num .plus { color: var(--point); }
+.stat-label {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-top: 24px;
+}
+.stat-sub {
+  font-size: 14px; color: rgba(255,255,255,0.7);
+  margin-top: 8px; line-height: 1.5;
+  max-width: 220px;
+}
+
+/* ── FEATURED CASE ── */
+.featured {
+  padding: 180px 56px;
+  max-width: 1600px; margin: 0 auto;
+}
+.featured-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 100px; align-items: center;
+}
+.featured-meta {
+  display: flex; flex-direction: column; gap: 32px;
+}
+.featured-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px; border-radius: 999px;
+  background: var(--point); color: white;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  align-self: start;
+}
+.featured-tag .star {
+  width: 10px; height: 10px;
+  background: white;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+.featured-title {
+  font-size: clamp(36px, 4.5vw, 72px); font-weight: 900;
+  letter-spacing: -0.045em; line-height: 1.0; margin: 0;
+}
+.featured-title .ink-point { color: var(--point); }
+.featured-body {
+  font-size: 17px; line-height: 1.65; color: var(--fg-muted);
+  max-width: 480px;
+}
+.featured-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  padding-top: 40px; border-top: 1px solid var(--border);
+}
+.featured-stat-num {
+  font-size: clamp(32px, 3.5vw, 56px); font-weight: 900;
+  letter-spacing: -0.04em; line-height: 1;
+  color: var(--fg);
+}
+.featured-stat-num .u { font-size: 0.5em; color: var(--point); }
+.featured-stat-label {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--fg-subtle); margin-top: 8px;
+}
+
+.featured-visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(180deg, #0a1640 0%, #1a3480 50%, var(--point) 100%);
+  border-radius: var(--r-2xl);
+  overflow: hidden;
+  display: flex; align-items: end; justify-content: start;
+  padding: 48px;
+  color: white;
+}
+.featured-visual::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(700px 500px at 80% 10%, rgba(255,255,255,0.18), transparent 60%),
+    radial-gradient(500px 400px at 20% 100%, rgba(255,255,255,0.1), transparent 60%);
+  pointer-events: none;
+}
+.featured-visual-pills {
+  position: absolute;
+  right: -10%; top: 8%;
+  width: 70%;
+  display: flex; flex-direction: column; gap: 8px;
+  opacity: 0.7;
+}
+.featured-visual-pills > i {
+  height: 16px;
+  border-radius: 999px;
+}
+.featured-visual-pills > i:nth-child(1) { width: 100%; background: rgba(255,255,255,0.95); }
+.featured-visual-pills > i:nth-child(2) { width: 90%; background: rgba(255,255,255,0.7); }
+.featured-visual-pills > i:nth-child(3) { width: 80%; background: rgba(255,255,255,0.55); }
+.featured-visual-pills > i:nth-child(4) { width: 70%; background: rgba(255,255,255,0.42); }
+.featured-visual-pills > i:nth-child(5) { width: 60%; background: rgba(255,255,255,0.32); }
+.featured-visual-pills > i:nth-child(6) { width: 50%; background: rgba(255,255,255,0.22); }
+.featured-visual-pills > i:nth-child(7) { width: 40%; background: rgba(255,255,255,0.15); }
+.featured-visual-content {
+  position: relative; z-index: 1;
+}
+.featured-visual-num {
+  font-size: clamp(72px, 10vw, 160px); font-weight: 900;
+  letter-spacing: -0.06em; line-height: 0.85;
+  margin: 0; color: white;
+  font-feature-settings: "ss03";
+}
+.featured-visual-num .u { font-size: 0.3em; color: var(--blue-200); }
+.featured-visual-cap {
+  font-family: var(--font-mono); font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-top: 16px;
+}
+
+/* ── AGENT TEASER ── */
+.agent-teaser {
+  padding: 160px 56px;
+  max-width: 1600px; margin: 0 auto;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+}
+.agent-teaser-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: end;
+  margin-bottom: 80px;
+}
+.agent-teaser-title {
+  font-size: clamp(40px, 5vw, 80px); font-weight: 900;
+  letter-spacing: -0.05em; line-height: 0.95;
+  margin: 0;
+}
+.agent-teaser-title .point { color: var(--point); }
+.agent-teaser-body {
+  font-size: 17px; line-height: 1.65; color: var(--fg-muted);
+  max-width: 480px;
+}
+.agent-roster {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.agent-pill {
+  display: flex; flex-direction: column;
+  padding: 28px;
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  transition: transform var(--dur-base), box-shadow var(--dur-base), border-color var(--dur-base);
+  gap: 20px;
+}
+.agent-pill:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-3);
+  border-color: var(--fg);
+}
+.agent-pill-num {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; color: var(--fg-subtle);
+}
+.agent-pill-emoji {
+  width: 56px; height: 56px; border-radius: 999px;
+  display: grid; place-items: center;
+  font-size: 28px;
+  background: var(--agent-color, var(--point-soft));
+}
+.agent-pill-name {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.025em;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.agent-pill-name .alias {
+  font-family: var(--font-mono); font-size: 11px; color: var(--fg-subtle);
+  letter-spacing: 0.08em; font-weight: 600;
+}
+.agent-pill-role {
+  font-size: 14px; color: var(--fg-muted); line-height: 1.55;
+}
+.agent-pill-sig {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--fg-subtle); letter-spacing: 0.06em;
+  padding-top: 16px; border-top: 1px solid var(--border);
+}
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  padding: 200px 56px;
+  text-align: center;
+  max-width: 1600px; margin: 0 auto;
+}
+.cta-strip-title {
+  font-size: clamp(48px, 7vw, 128px); font-weight: 900;
+  letter-spacing: -0.055em; line-height: 0.92;
+  margin: 0 0 56px;
+  font-feature-settings: "ss03";
+}
+.cta-strip-title .ink-point { color: var(--point); }
+.cta-strip-actions {
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .hero { padding: 90px 32px 60px; }
+  .manifesto, .featured, .agent-teaser, .cta-strip, .stats-section { padding-left: 32px; padding-right: 32px; }
+  .hero-main { grid-template-columns: 1fr; gap: 64px; }
+  .hero-pillstack { display: none; }
+  .hero-bottom { grid-template-columns: 1fr; gap: 24px; }
+  .featured-grid { grid-template-columns: 1fr; gap: 56px; }
+  .agent-teaser-row { grid-template-columns: 1fr; gap: 32px; }
+  .agent-roster { grid-template-columns: repeat(2, 1fr); }
+  .manifesto-foot { grid-template-columns: 1fr; gap: 40px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-cell:nth-child(2) { border-right: 0; }
+  .chapter-inner { grid-template-columns: 60px 1fr 60px; gap: 24px; }
+  .chapter-desc { display: none; }
+}
+@media (max-width: 720px) {
+  .hero { padding: 100px 20px 40px; }
+  .manifesto, .featured, .agent-teaser, .cta-strip, .stats-section { padding-left: 20px; padding-right: 20px; }
+  .chapter { padding: 40px 20px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-cell { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 32px; }
+  .agent-roster { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-screen-label="01 메인">
+
+<!-- ═══════════════════════════════════════════════
+     NAV
+     ═══════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">
+    <span class="nav-mark point">
+      <i></i><i></i><i></i><i></i><i></i>
+    </span>
+    KKYU
+  </a>
+  <div class="nav-center">
+    <a class="nav-link active" href="index.html"><span class="nl-num">01</span>메인</a>
+    <a class="nav-link" href="about.html"><span class="nl-num">02</span>소개</a>
+    <a class="nav-link" href="portfolio.html"><span class="nl-num">03</span>포트폴리오</a>
+    <a class="nav-link" href="agent-ai.html"><span class="nl-num">04</span>Agent AI</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-status"><span class="dot"></span>AVAILABLE FOR WORK</div>
+    <a class="btn btn-primary btn-sm" href="mailto:hukami6472@gmail.com">
+      Contact
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════ -->
+<section class="hero" data-screen-label="01.01 Hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-row-meta">
+    <div>
+      <span>K01 — PORTFOLIO 2026</span>
+      <span style="color: var(--fg-subtle); margin: 0 8px;">/</span>
+      <strong>SEOUL · KR</strong>
+    </div>
+    <div>
+      <span style="color: var(--fg-subtle);">CURRENTLY</span>
+      <strong>페퍼저축은행 · 디지털뱅킹 팀장</strong>
+    </div>
+  </div>
+
+  <div class="hero-main" style="height: 600px; font-weight: 900">
+    <h1 class="hero-headline reveal" id="heroTitle">
+      <span class="row"><span>FINTECH</span></span>
+      <span class="row"><span><span class="hero-outline">PM</span> <span class="star-inline"></span> <span class="underline">AGENT</span></span></span>
+      <span class="row"><span>OPERATOR.</span></span>
+    </h1>
+
+    <div class="hero-pillstack reveal" id="heroPills">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <p class="hero-sub">
+      16년간 <strong>핀테크 현장</strong>에서 실행과 성장을 설계한 그로스 리더.<br/>
+      이제 AI Agent와 함께 <strong>일하는 방식 자체</strong>를 새로 짭니다.
+    </p>
+    <div class="hero-namecard">
+      <div class="hero-namecard-avatar">규</div>
+      <div class="hero-namecard-text">
+        <div class="hero-namecard-name">김현규 · KIM HYUNKYU</div>
+        <div class="hero-namecard-role">CAREER 16Y · 1985</div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue">
+      <span>SCROLL</span>
+      <span class="arrow-down"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     MARQUEE 1
+     ═══════════════════════════════════════════════ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>FINTECH&nbsp;<i class="star"></i>&nbsp;GROWTH MARKETING&nbsp;<i class="star"></i>&nbsp;AI AGENT OPERATOR&nbsp;<i class="star"></i>&nbsp;DATA-DRIVEN&nbsp;<i class="star"></i>&nbsp;PM&nbsp;<i class="star"></i>&nbsp;</span>
+    <span>FINTECH&nbsp;<i class="star"></i>&nbsp;GROWTH MARKETING&nbsp;<i class="star"></i>&nbsp;AI AGENT OPERATOR&nbsp;<i class="star"></i>&nbsp;DATA-DRIVEN&nbsp;<i class="star"></i>&nbsp;PM&nbsp;<i class="star"></i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MANIFESTO
+     ═══════════════════════════════════════════════ -->
+<section class="manifesto" data-screen-label="01.02 Manifesto">
+  <div class="reveal">
+    <div class="eyebrow point" style="margin-bottom: 40px;">— MANIFESTO / 일하는 방식</div>
+    <p class="manifesto-text">
+      <span class="muted">마케팅은 단순한 광고가 아니라,</span><br/>
+      고객의 <span class="point">문제를 해결하는</span><br/>
+      <span class="blockword">성장 구조</span>를 설계하는 일이다.
+    </p>
+  </div>
+
+  <div class="manifesto-foot">
+    <div class="manifesto-foot-card reveal d1">
+      <div class="manifesto-foot-label">— 16Y CAREER</div>
+      <div class="manifesto-foot-num">150<span class="u">×</span></div>
+      <div class="manifesto-foot-body">
+        Paid Media 최적화로 페퍼저축은행 신용대출 월 실적을<br/>
+        10억 → 1,500억으로 끌어올렸습니다.
+      </div>
+    </div>
+    <div class="manifesto-foot-card reveal d2">
+      <div class="manifesto-foot-label">— NOW / 2026</div>
+      <div class="manifesto-foot-num">5<span class="u">개</span></div>
+      <div class="manifesto-foot-body">
+        뽀삐 · 늑뀨 · 누렁이 · 꾸꾸 · 덕구 — 다섯 명의 AI 에이전트와<br/>
+        오픈클로(작업) ↔ 헤르메스(지식) 듀얼 스택으로 실무를 운영합니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CHAPTERS (4 menus as full-bleed cards)
+     ═══════════════════════════════════════════════ -->
+<section class="chapters" data-screen-label="01.03 Chapters">
+  <a class="chapter" href="about.html">
+    <div class="chapter-watermark">02</div>
+    <div class="chapter-inner">
+      <div class="chapter-num">— 02</div>
+      <h2 class="chapter-title">
+        <span class="kor">소개</span>
+        <span class="eng" style="font-family: Pretendard; letter-spacing: -1px">About / 16년차 그로스 리더</span>
+      </h2>
+      <p class="chapter-desc">역량·스킬·커리어를 한 번에. 문제를 정의하고 해결하는 방식.</p>
+      <div class="chapter-arrow">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </div>
+    </div>
+  </a>
+
+  <a class="chapter" href="portfolio.html">
+    <div class="chapter-watermark">03</div>
+    <div class="chapter-inner">
+      <div class="chapter-num">— 03</div>
+      <h2 class="chapter-title">
+        <span class="kor">포트폴리오</span>
+        <span class="eng" style="font-family: Pretendard; letter-spacing: -1px">Portfolio / AI × FINANCE</span>
+      </h2>
+      <p class="chapter-desc">실제 핀테크 성과 + AI Agent 기반 금융 시나리오 6선.</p>
+      <div class="chapter-arrow">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </div>
+    </div>
+  </a>
+
+  <a class="chapter" href="agent-ai.html">
+    <div class="chapter-watermark">04</div>
+    <div class="chapter-inner">
+      <div class="chapter-num">— 04</div>
+      <h2 class="chapter-title">
+        <span class="kor">Agent AI</span>
+        <span class="eng" style="font-family: Pretendard; letter-spacing: -1px">Multi-Agent Pack / 4 Members</span>
+      </h2>
+      <p class="chapter-desc">뽀삐·늑뀨·누렁이·꾸꾸 실무를 함께 하는 멀티-에이전트.</p>
+      <div class="chapter-arrow">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </div>
+    </div>
+  </a>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATS — heavy black panel
+     ═══════════════════════════════════════════════ -->
+<section class="stats-section reveal" data-screen-label="01.04 Numbers">
+  <div class="stats-inner">
+    <div class="stats-eyebrow">— NUMBERS / 숫자로 본 16년</div>
+    <h2 class="stats-title">
+      가설을 세우고, 실험하고, <span class="point">증명한다.</span><br/>
+      모든 숫자에는 사이클이 있다.
+    </h2>
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-num">1,500<span class="u">억</span></div>
+        <div class="stat-label">— MONTHLY LOAN</div>
+        <div class="stat-sub">월 신용대출 최대 실적 (10억→1,500억, 150×)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">20<span class="u">만</span></div>
+        <div class="stat-label">— MAU</div>
+        <div class="stat-sub">차세대 모바일뱅킹 출시 1년차 달성</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">60<span class="u">억</span></div>
+        <div class="stat-label">— PM BUDGET</div>
+        <div class="stat-sub">APP 전사 프로젝트 PM 총괄 (2→40명 확대)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">432<span class="plus">+</span></div>
+        <div class="stat-label">— AMPLITUDE EVENT</div>
+        <div class="stat-sub">자체 Taxonomy 설계 · 데이터 문화 정착</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURED CASE
+     ═══════════════════════════════════════════════ -->
+<section class="featured" data-screen-label="01.05 Featured">
+  <div class="featured-grid">
+    <div class="featured-meta reveal">
+      <div class="featured-tag">
+        <i class="star"></i>
+        FEATURED CASE
+      </div>
+      <h2 class="featured-title">
+        Paid Media 최적화로<br/>
+        <span class="ink-point">월 1,500억</span>을<br/>
+        설계했습니다.
+      </h2>
+      <p class="featured-body">
+        가설→실험→분석→고도화의 그로스 사이클을 광고비 월 5억 운영에 적용,
+        2018년 합류 직후 월 신용대출 10억이던 채널을 4년 만에 150배로 키웠습니다.
+        지금은 핀테크 제휴(Toss·카카오페이·카카오뱅크·네이버)와 자체 채널 양쪽을 동시 운영합니다.
+      </p>
+      <div class="featured-stats">
+        <div>
+          <div class="featured-stat-num">150<span class="u">×</span></div>
+          <div class="featured-stat-label">— GROWTH</div>
+        </div>
+        <div>
+          <div class="featured-stat-num">5<span class="u">억</span></div>
+          <div class="featured-stat-label">— MONTHLY AD SPEND</div>
+        </div>
+        <div>
+          <div class="featured-stat-num">10<span class="u">+</span></div>
+          <div class="featured-stat-label">— FINTECH PARTNERS</div>
+        </div>
+      </div>
+      <div>
+        <a class="btn btn-primary btn-lg" href="portfolio.html">
+          전체 포트폴리오 보기
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="featured-visual reveal d1">
+      <div class="featured-visual-pills">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="featured-visual-content">
+        <div class="mono" style="font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.16em; margin-bottom: 12px;">— PEPPER · CREDIT LOAN</div>
+        <div class="featured-visual-num">150<span class="u">×</span></div>
+        <div class="featured-visual-cap">10억 → 1,500억 · 월 실적</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     AGENT TEASER
+     ═══════════════════════════════════════════════ -->
+<section class="agent-teaser" data-screen-label="01.06 Agent Pack">
+  <div class="agent-teaser-row">
+    <div class="reveal">
+      <div class="eyebrow point" style="margin-bottom: 32px;">— 04 / AGENT PACK</div>
+      <h2 class="agent-teaser-title">
+        AI를 쓰는 게 아니라,<br/>
+        AI <span class="point">무리</span>와 함께 일한다.
+      </h2>
+    </div>
+    <p class="agent-teaser-body reveal d1">
+      뀨님이 큰 그림을 잡으면 뽀삐가 결을 받아내고, 늑뀨가 자료를 추적하고,
+      꾸꾸가 화면을 정리하고, 누렁이가 코드로 만들어냅니다.
+      네 발자국 무리(Pack) 구조로 1인 그로스 리더가 실무를 굴리는 방식.
+    </p>
+  </div>
+
+  <div class="agent-roster">
+    <a href="agent-ai.html#bobbi" class="agent-pill reveal d1" style="--agent-color: #fde2e9;">
+      <div class="agent-pill-num">#001 · MANAGER</div>
+      <div class="agent-pill-emoji">🐕</div>
+      <div>
+        <div class="agent-pill-name">뽀삐 <span class="alias">BOBBI</span></div>
+        <div class="agent-pill-role" style="margin-top:6px;">수석 비서 · 매니저<br/>의사결정·검수·산출물 통합</div>
+      </div>
+      <div class="agent-pill-sig">킁킁… 왈왈왈!</div>
+    </a>
+    <a href="agent-ai.html#neukggu" class="agent-pill reveal d2" style="--agent-color: #d8dce4;">
+      <div class="agent-pill-num">#002 · RESEARCHER</div>
+      <div class="agent-pill-emoji">🐺</div>
+      <div>
+        <div class="agent-pill-name">늑뀨 <span class="alias">NEUKGGU</span></div>
+        <div class="agent-pill-role" style="margin-top:6px;">리서처 · 백오피스<br/>리서치·문서·로그 추적</div>
+      </div>
+      <div class="agent-pill-sig">컹. 우우~ 아우우~</div>
+    </a>
+    <a href="agent-ai.html#nuleongi" class="agent-pill reveal d3" style="--agent-color: #fff3c7;">
+      <div class="agent-pill-num">#003 · BUILDER</div>
+      <div class="agent-pill-emoji">🐕</div>
+      <div>
+        <div class="agent-pill-name">누렁이 <span class="alias">NULEONGI</span></div>
+        <div class="agent-pill-role" style="margin-top:6px;">코드 일꾼 · 자동화<br/>개발·배포·인프라 패치</div>
+      </div>
+      <div class="agent-pill-sig">멍멍멍! 왕!</div>
+    </a>
+    <a href="agent-ai.html#kkukku" class="agent-pill reveal d4" style="--agent-color: #ece1f7;">
+      <div class="agent-pill-num">#004 · DESIGNER</div>
+      <div class="agent-pill-emoji">🐈</div>
+      <div>
+        <div class="agent-pill-name">꾸꾸 <span class="alias">KKUKKU</span></div>
+        <div class="agent-pill-role" style="margin-top:6px;">UI/UX 통합 · 기획자<br/>PRD·화면·마이크로카피</div>
+      </div>
+      <div class="agent-pill-sig">야아옹~ 냐옹?</div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     MARQUEE 2 — outlined
+     ═══════════════════════════════════════════════ -->
+<div class="marquee outlined">
+  <div class="marquee-track">
+    <span>WORK&nbsp;<i class="star"></i>&nbsp;TOGETHER&nbsp;<i class="star"></i>&nbsp;LET'S BUILD&nbsp;<i class="star"></i>&nbsp;NEW WAY&nbsp;<i class="star"></i>&nbsp;OF WORKING&nbsp;<i class="star"></i>&nbsp;</span>
+    <span>WORK&nbsp;<i class="star"></i>&nbsp;TOGETHER&nbsp;<i class="star"></i>&nbsp;LET'S BUILD&nbsp;<i class="star"></i>&nbsp;NEW WAY&nbsp;<i class="star"></i>&nbsp;OF WORKING&nbsp;<i class="star"></i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CTA STRIP
+     ═══════════════════════════════════════════════ -->
+<section class="cta-strip reveal" data-screen-label="01.07 CTA">
+  <h2 class="cta-strip-title" style="font-size: 90px">
+    함께<br/>
+    <span class="ink-point">일해볼까요?</span>
+  </h2>
+  <div class="cta-strip-actions">
+    <a class="btn btn-primary btn-xl" href="mailto:hukami6472@gmail.com">
+      이메일 보내기
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+    </a>
+    <a class="btn btn-outline btn-xl" href="https://linkedin.com/in/kkyu64" target="_blank">
+      LinkedIn 보기
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-mark point" style="flex-direction: row; gap: 4px;">
+          <i style="width:10px; height:32px;"></i><i style="width:10px; height:32px;"></i><i style="width:10px; height:32px;"></i><i style="width:10px; height:32px;"></i><i style="width:10px; height:32px;"></i>
+        </span>
+        <p class="footer-cta">Let's <span class="ink-point">build</span><br/>something solid.</p>
+        <p class="footer-tagline">
+          핀테크 16년, AI Agent 5발자국.<br/>
+          새로운 협업 제안과 커피챗 모두 환영합니다.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h6>— Pages</h6>
+        <a href="index.html">메인 →</a>
+        <a href="about.html">소개 →</a>
+        <a href="portfolio.html">포트폴리오 →</a>
+        <a href="agent-ai.html">Agent AI →</a>
+      </div>
+      <div class="footer-col">
+        <h6>— Contact</h6>
+        <a href="mailto:hukami6472@gmail.com">hukami6472@gmail.com</a>
+        <a href="https://linkedin.com/in/kkyu64" target="_blank">LinkedIn ↗</a>
+        <a href="https://diary-puce-nine.vercel.app/" target="_blank">Agent Diary ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-mark" style="font-size: 90px">KKYU</div>
+      <div class="footer-bottom-meta">
+        <div>© 2026 김현규 · KIM HYUNKYU</div>
+        <div>PORTFOLIO V4 · 2026.05</div>
+        <div>SEOUL · KR</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js"></script>
+<script>
+  // Trigger hero entrance animations on load
+  window.addEventListener('load', () => {
+    document.getElementById('heroTitle')?.classList.add('in');
+    document.getElementById('heroPills')?.classList.add('in');
+  });
+</script>
+</body>
+</html>
