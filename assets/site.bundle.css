@@ -1856,3 +1856,36 @@ main .section { padding-block: clamp(72px, 7vw, 104px); }
 .tl-item.reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
 .principles { margin-top: 0 !important; }
 .principles .sh-split { margin-bottom: 28px; }
+
+/* ===================== R12 · review round 12 ===================== */
+/* depth-aware surfaces: panels tint the current sea instead of charcoal */
+.case-body .results, .case-body .figure .frame, .case-body .frame, .principles .row, .merge-from li { background: rgba(180,215,235,.05) !important; border: 1px solid rgba(255,255,255,.08) !important; box-shadow: none !important; }
+.case-body .results .result { border-top-color: rgba(159,211,221,.35); }
+.merge-to { background: var(--ice) !important; }
+/* KEY aside as a big pull-number */
+@media (min-width: 1024px) { .ca-v { font-size: clamp(44px, 4.4vw, 76px); line-height: 1; letter-spacing: -0.045em; } }
+.case-body > p, .case-body li { color: rgba(236,244,247,.82); line-height: 1.75; }
+/* home: shorter hero pin so work rises sooner */
+.js .kv-pin { height: calc(100svh - var(--web-header-h) + 70vh); }
+/* gaps */
+.ai-sec { padding-top: clamp(48px, 5vw, 72px) !important; }
+.about-line { margin-top: clamp(56px, 6vw, 88px); }
+.wl-list + *, .work-list + * { margin-top: 0 !important; }
+main > .section:last-child, main > section:last-of-type { padding-bottom: clamp(56px, 6vw, 88px); }
+/* one crop per project image */
+img[src*="knellgrave-1"] { object-position: 50% 30% !important; }
+/* earlier rows: typographic year tile */
+.wl-row--muted .wl-th { visibility: visible; background: none !important; display: grid; place-items: center start; font: 700 18px/1 ui-monospace, Menlo, monospace; color: #ff9b3d !important; aspect-ratio: auto; }
+/* interactive text sizes and hit areas */
+.wl-filters { font-size: 14px; color: #b3c4cc; }
+.wl-filters button, .wl-filters a { min-height: 44px; padding-inline: 6px; color: inherit; }
+[data-copy] { min-height: 44px; min-width: 56px; }
+.np-prev, .next-project + a, .case-prev { font-size: 13px; padding-block: 12px; display: inline-block; }
+@media (max-width: 719px) {
+  .about-eyebrow { letter-spacing: .06em; font-size: 11px; }
+  .wl-list .wl-row:not(:has(.wl-th)) { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .wl-list .wl-row:not(:has(.wl-th)) .wl-p { grid-column: 1 / -1; grid-row: 2; }
+  .wl-list .wl-row:not(:has(.wl-th)) .wl-t { display: none; }
+}
+.prev-project { font-size: 13px !important; padding-block: 12px; display: inline-block; color: #b3c4cc; }
+#agents { padding-bottom: clamp(40px, 4vw, 64px) !important; }
