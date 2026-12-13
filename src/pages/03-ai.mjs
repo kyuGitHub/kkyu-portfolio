@@ -88,6 +88,7 @@ const list = {
       <figure class="film"><img src="/assets/img/work/project-hub.webp" alt="프로젝트 허브 운영 구조도: 사용자, 지식관리, 클라우드, 외부 서비스 4개 영역" loading="lazy" width="1600" height="1000">${stamp('/assets/img/work/project-hub.webp')}</figure>
       <span class="lab-hub-cap"><span><span class="mono-label">2026.11 – 현재 · 개발 중</span><b>프로젝트 허브 케이스 보기</b></span><span aria-hidden="true">↗</span></span>
     </a>
+    <a class="lab-zoom" href="/assets/img/work/project-hub.webp" target="_blank" rel="noopener">구조도 크게 보기 ↗</a>
     <ol class="lab-axes" role="list">
       <li class="reveal"><a href="${T.sb.href}">
         <figure class="lab-ax-media"><img src="/assets/img/work/secondbrain-1.webp" alt="세컨브레인 3D 지식 그래프 (샘플 데이터)" loading="lazy" width="1600" height="1000"></figure>

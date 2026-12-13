@@ -40,38 +40,42 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="hs" data-hs>
-  <div class="hs-sticky">
-    <div class="hs-track">
-      <section class="hs-panel hs-intro">
-        <div class="hs-intro-main">
-          <a class="hs-back mono" href="/ai.html">← Back to AI Lab</a>
-          <span class="hs-client">프로젝트 허브 ② 프로세스설계 · 2026 – 현재</span>
-          <h1 class="hs-title">요구사항을<br>업무 흐름으로 옮기기</h1>
-          <figure class="hs-cover film"><img src="/assets/img/work/process-design.webp" alt="" width="1600" height="1000"><span class="stamp" aria-hidden="true">'26 PROCESS</span>
-            
-          </figure>
-        </div>
-        <div class="hs-intro-side">
-          <p class="hs-answer">요구사항이 쌓여도 그 요구사항이 업무 흐름의 어디에 들어가는지 정리되지 않으면 화면도 개발도 흔들립니다. 프로젝트 허브의 두 번째 축은 세컨브레인에 쌓인 요구사항을 업무 프로세스 정의서로 옮기고, 그 정의서를 화면설계로 넘기는 다리입니다.</p>
-          <span class="mono-label">CREDITS</span>
-          <dl class="hs-credits">
-            <div><dt class="mono">역할</dt><dd>워크플로 설계 · 문서 스킬 운영</dd></div>
-            <div><dt class="mono">위치</dt><dd>프로젝트 허브 ② 축</dd></div>
-            <div><dt class="mono">입력</dt><dd>세컨브레인의 요구사항과 근거 회의</dd></div>
-          </dl>
-        </div>
-      </section>
-      <figure class="hs-panel hs-frame"><img src="/assets/img/work/hub-process.webp" alt="프로젝트 허브에서 보는 업무 프로세스 흐름도" decoding="async" width="1600" height="1000"></figure>
-    </div>
+<header class="ch">
+  <div class="container">
+    <a class="ch-back mono" href="/ai.html">← AI Lab</a>
+    <p class="ch-eyebrow">프로젝트 허브 ② 프로세스설계 · 2026 – 현재</p>
+    <h1 class="ch-title">요구사항을<br>업무 흐름으로 옮기기</h1>
   </div>
-</div>
+  <div class="container"><figure class="ch-cover film"><img src="/assets/img/work/process-design.webp" alt="" width="1600" height="1000" fetchpriority="high"><span class="stamp" aria-hidden="true">'26 PROCESS</span></figure></div>
+  <div class="container ch-info ch-info--nostat">
+    
+    <p class="ch-lead">요구사항이 쌓여도 그 요구사항이 업무 흐름의 어디에 들어가는지 정리되지 않으면 화면도 개발도 흔들립니다. 프로젝트 허브의 두 번째 축은 세컨브레인에 쌓인 요구사항을 업무 프로세스 정의서로 옮기고, 그 정의서를 화면설계로 넘기는 다리입니다.</p>
+    <dl class="ch-credits">
+      <div><dt class="mono">역할</dt><dd>워크플로 설계 · 문서 스킬 운영</dd></div>
+      <div><dt class="mono">위치</dt><dd>프로젝트 허브 ② 축</dd></div>
+      <div><dt class="mono">입력</dt><dd>세컨브레인의 요구사항과 근거 회의</dd></div>
+    </dl>
+  </div>
+</header>
 <div class="container case-rest">
   <section class="case-section reveal">
     <h2>문제</h2>
     <div class="case-body"><p>통합시스템 프로젝트는 부서마다 따로 쓰던 시스템 4개 → 1개로 합치는 일입니다. 같은 업무라도 부서마다 처리 순서와 예외가 다릅니다.</p><p>요구사항 목록만으로는 "이 요구사항이 업무 흐름의 어느 단계에서 필요한가"가 보이지 않습니다. 흐름을 먼저 그려 두지 않으면 승인, 반려, 오류 같은 분기가 화면을 그리는 단계에서야 드러납니다.</p></div>
     
   </section>
+</div>
+<section class="cg" aria-label="작업 화면 1장" data-cg>
+  <div class="container cg-head">
+    <span class="mono-label">SCREENS</span>
+    <span class="cg-count mono" aria-hidden="true"><b data-cg-i>01</b> / 01</span>
+    
+  </div>
+  <div class="cg-track" tabindex="0" data-cg-track data-lenis-prevent-horizontal>
+    <figure class="cg-item"><img loading="lazy" src="/assets/img/work/hub-process.webp" alt="프로젝트 허브에서 보는 업무 프로세스 흐름도" decoding="async" width="1600" height="1000"></figure>
+  </div>
+  <p class="container cg-cap">허브에서 보는 프로세스 흐름도 일부입니다.</p>
+</section>
+<div class="container case-rest">
   <section class="case-section reveal">
     <h2>방법</h2>
     <div class="case-body"><figure class="figure"><div class="frame"><ol class="flow"><li><b>① 등록</b><span>외부 문서(docx·pptx·pdf·xlsx)를 프로세스정의서의 새 버전으로 올림</span></li><li><b>② MD 변환</b><span>Claude Code가 문서를 읽어 기능 단위 MD로 나눔</span></li><li><b>③ archify</b><span>archify 스킬로 MD를 흐름도가 있는 웹페이지로 정리</span></li><li><b>④ 허브에서 보기</b><span>기능 카드의 프로세스 탭에 요구사항·화면·발견사항과 나란히 표시</span></li></ol></div><figcaption>외부 문서에서 기능별 프로세스 웹페이지까지 4단계</figcaption></figure><h3>MD 한 장에 담는 것</h3><ul><li><strong>프로세스 ID와 기능</strong>: 허브의 기능 키에 그대로 붙음</li><li><strong>요구사항 ID · 화면 ID</strong>: 이 흐름이 어떤 요구사항을 구현하고 어떤 화면으로 이어지는지</li><li><strong>단계 목록</strong>: 단계마다 입력, 출력, 분기, 상태값</li><li><strong>출처</strong>: 원본 문서의 버전과 쪽·슬라이드</li><li><strong>상태</strong>: 초안 · 검토중 · 확정</li></ul><h3>버전이 어긋나지 않게</h3><p>원본 문서 → MD → 웹페이지 단계마다 지문(해시)을 이어 둡니다. 원본이 바뀌면 그 원본으로 만든 MD와 웹페이지에 <strong>재변환 필요</strong>가 뜹니다. 확정한 정의서는 저장소 폴더 하나에 문서 하나로 넣어, 병합하면 업로드 없이 허브에 바로 반영됩니다. 지금까지 <strong>23건</strong>을 이렇게 배포했습니다.</p></div>

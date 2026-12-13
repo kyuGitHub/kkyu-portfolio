@@ -36,6 +36,7 @@ export default {
     <h1 class="about-h1" id="about-title">먼저 뛰어들고,<br>길을 냅니다.</h1>
     <p class="kv-lead">${F.career.years} 차 디지털금융 PM. 지금은 페퍼저축은행 디지털뱅킹 매니저(팀장)로 일합니다.</p>
   </div>
+  <figure class="container about-band" aria-hidden="true"><img src="/assets/img/fp/penguin-hero.webp" alt="" width="1536" height="864" loading="eager"><span class="about-band-cap mono">DEPTH 0m · 2007 → 2026</span></figure>
 </section>
 
 <section class="section ice" aria-labelledby="tl-title">
@@ -61,7 +62,7 @@ export default {
   </div>
 </section>
 
-<section class="section section--dark" aria-labelledby="fall-title">
+<section class="section section--dark about-deep" aria-labelledby="fall-title">
   <div class="container">
     <h2 class="title1" id="fall-title">빠져 본 적도 있습니다</h2>
     <ol class="falls" role="list">

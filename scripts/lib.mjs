@@ -187,34 +187,45 @@ export function casePage(c) {
     <div class="case-body">${dedupe(noShots(s.body))}</div>
     ${(() => { const b = noShots(s.body); const re = /<strong>([^<]{1,24})<\/strong>/g; let m; while ((m = re.exec(b)) && !/\d/.test(m[1])); if (!m || s.h === '배운 점') return ''; const before = b.slice(0, m.index); const h = [...before.matchAll(/<h3>(.*?)<\/h3>/g)].pop(); const cap = h ? strip(h[1]).replace(/^\d+\.\s*/, '') : s.h; return `<aside class="case-aside" aria-hidden="true"><span class="ca-v">${m[1]}</span><span class="ca-k">${cap}</span></aside>`; })()}
   </section>`;
-  const shown = c.sections.filter(s => !FOLD.includes(s.h));
+  const shown = c.sections.filter(s => !FOLD.includes(s.h) && s.h !== '화면');
   const more = [];
-  return `<div class="hs" data-hs>
-  <div class="hs-sticky">
-    <div class="hs-track">
-      <section class="hs-panel hs-intro">
-        <div class="hs-intro-main">
-          <a class="hs-back mono" href="${c.back.href}">← Back to ${c.back.label}</a>
-          <span class="hs-client">${c.eyebrow}</span>
-          <h1 class="hs-title">${c.title}</h1>
-          ${c.cover ? `<figure class="hs-cover film"><img src="${c.cover}" alt="" width="1600" height="1000">${stamp(c.cover)}
-            ${heroStats.length ? `<dl class="hs-stats hs-stats--one">${heroStats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}
-          </figure>` : `<p class="case-key">${key}</p>${stats.length ? `<dl class="hs-stats">${stats.map(([v, k]) => `<div><dt>${v}</dt><dd>${k}</dd></div>`).join('')}</dl>` : ''}`}
-        </div>
-        <div class="hs-intro-side">
-          ${c.lead ? `<p class="hs-answer">${strip(c.lead).split(/(?<=다\.)\s/).slice(0, 2).join(' ')}</p>` : ''}
-          <span class="mono-label">CREDITS</span>
-          <dl class="hs-credits">
-            ${c.summary.filter(([k, v]) => k !== '결과' && !(k === '규모' && stats.some(([n]) => strip(v).includes(strip(n))))).map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n            ')}
-          </dl>
-        </div>
-      </section>
-      ${imgs.map((im, i) => `<figure class="hs-panel hs-frame${/height="(\d+)"/.exec(im) && +/height="(\d+)"/.exec(im)[1] > +(/width="(\d+)"/.exec(im) || [0, 9999])[1] ? ' hs-frame--tall' : ''}">${im}</figure>`).join('\n      ')}
-    </div>
+  const frames = imgs.map(im => `<figure class="cg-item">${im.replace('<img ', '<img loading="lazy" ')}</figure>`);
+  const capSec = c.sections.find(s => s.h === '화면');
+  const cgCap = capSec ? ((/<p class="caption">([\s\S]*?)<\/p>/.exec(capSec.body) || [])[1] || '') : '';
+  const gallery = frames.length ? `<section class="cg" aria-label="작업 화면 ${frames.length}장" data-cg>
+  <div class="container cg-head">
+    <span class="mono-label">SCREENS</span>
+    <span class="cg-count mono" aria-hidden="true"><b data-cg-i>01</b> / ${String(frames.length).padStart(2, '0')}</span>
+    ${frames.length > 1 ? `<span class="cg-nav"><button type="button" class="cg-btn" data-cg-prev aria-label="이전 화면">←</button><button type="button" class="cg-btn" data-cg-next aria-label="다음 화면">→</button></span>` : ''}
   </div>
+  <div class="cg-track" tabindex="0" data-cg-track data-lenis-prevent-horizontal>
+    ${frames.join('\n    ')}
+  </div>
+  ${cgCap ? `<p class="container cg-cap">${cgCap}</p>` : ''}
+</section>` : '';
+  const credits = c.summary.filter(([k, v]) => k !== '결과' && !(k === '규모' && stats.some(([n]) => strip(v).includes(strip(n)))));
+  const restOpen = `<div class="container case-rest">`;
+  return `<header class="ch">
+  <div class="container">
+    <a class="ch-back mono" href="${c.back.href}">← ${c.back.label === 'Work' ? '작업 목록' : c.back.label === 'AI Lab' ? 'AI Lab' : c.back.label}</a>
+    <p class="ch-eyebrow">${c.eyebrow}</p>
+    <h1 class="ch-title">${c.title}</h1>
+  </div>
+  ${c.cover ? `<div class="container"><figure class="ch-cover film"><img src="${c.cover}" alt="" width="1600" height="1000" fetchpriority="high">${stamp(c.cover)}</figure></div>` : ''}
+  <div class="container ch-info${heroStats.length ? '' : ' ch-info--nostat'}">
+    ${heroStats.length ? `<dl class="ch-stat"><dt>${heroStats[0][0]}</dt><dd>${heroStats[0][1]}</dd></dl>` : (!c.cover ? `<p class="case-key ch-key">${key}</p>` : '')}
+    ${c.lead ? `<p class="ch-lead">${strip(c.lead).split(/(?<=다\.)\s/).slice(0, 2).join(' ')}</p>` : ''}
+    <dl class="ch-credits">
+      ${credits.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('\n      ')}
+    </dl>
+  </div>
+</header>
+${restOpen}
+  ${shown.slice(0, 1).map(sec).join('')}
 </div>
-<div class="container case-rest">
-  ${shown.map(sec).join('\n  ')}
+${gallery}
+${restOpen}
+  ${shown.slice(1).map(sec).join('\n  ')}
   ${more.length ? `<details class="case-more">
     <summary><span>요약 · 배운 점</span><i aria-hidden="true"></i></summary>
     <section class="case-section"><h2>요약</h2><div class="case-body"><p>${c.lead}</p></div></section>

@@ -49,7 +49,7 @@ const list = {
     ${cards.map((c, i) => caseCard({ ...c, i }).replace('<a class="card reveal"', `<a class="card reveal" data-cat="${c.cat}"`)).join('\n    ')}
   </div>
 </section>
-<div class="wl-preview" aria-hidden="true"><img alt=""></div>
+
 `,
 };
 
