@@ -27,9 +27,9 @@ export const STAMPS = {
   '/assets/img/thumb/loan-comparison.webp': "'18 LOAN COMPARISON",
   '/assets/img/thumb/toss-webview.webp': "'26 WEB-VIEW-IN TOSS",
   '/assets/img/thumb/inhouse-marketing.webp': "'18 IN-HOUSE MARKETING",
-  '/assets/img/thumb/mobile-banking-dark.webp': "'19 MOBILE BANKING 0>1",
-  '/assets/img/work/cover-data.webp': "'21 432 EVENTS",
-  '/assets/img/work/cover-integration.webp': "'26 4>1 SYSTEM",
+  '/assets/img/thumb/mobile-banking-dark.webp': "'19 MOBILE BANKING 0→1",
+  '/assets/img/work/cover-data.webp': "'21 RETENTION 20→35%",
+  '/assets/img/work/cover-integration.webp': "'26 4→1 SYSTEM",
   '/assets/img/work/cover-regulation.webp': "'25 REGULATION",
   '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
   '/assets/img/work/knellgrave-1.webp': "'26 KNELLGRAVE",
@@ -37,7 +37,7 @@ export const STAMPS = {
   '/assets/img/work/project-hub.webp': "'26 PROJECT HUB",
   '/assets/img/work/process-design.webp': "'26 PROCESS",
 };
-const SCREENS = new Set(['/assets/img/work/secondbrain-1.webp', '/assets/img/work/admin-generator.webp']);
+const SCREENS = new Set([]);
 export const stamp = src => STAMPS[src] ? `<span class="stamp${SCREENS.has(src) ? ' stamp--screen' : ''}" aria-hidden="true">${SCREENS.has(src) ? 'SCREEN · ' + STAMPS[src].replace(/^'\d\d /, '') : STAMPS[src]}</span>` : '';
 // One picture per case, used by "next project" cards
 export const CASE_IMG = {
@@ -194,7 +194,7 @@ export function casePage(c) {
   const cgCap = capSec ? ((/<p class="caption">([\s\S]*?)<\/p>/.exec(capSec.body) || [])[1] || '') : '';
   const gallery = frames.length ? `<section class="cg" aria-label="작업 화면 ${frames.length}장" data-cg>
   <div class="container cg-head">
-    <span class="mono-label">SCREENS</span>
+    <span class="mono-label">작업 화면</span>
     <span class="cg-count mono" aria-hidden="true"><b data-cg-i>01</b> / ${String(frames.length).padStart(2, '0')}</span>
     ${frames.length > 1 ? `<span class="cg-nav"><button type="button" class="cg-btn" data-cg-prev aria-label="이전 화면">←</button><button type="button" class="cg-btn" data-cg-next aria-label="다음 화면">→</button></span>` : ''}
   </div>
@@ -232,7 +232,7 @@ ${restOpen}
     ${more.map(sec).join('\n    ')}
   </details>` : ''}
   ${c.next ? `<a class="next-project" href="${c.next.href}">
-    <span class="mono-label">NEXT PROJECT</span>
+    <span class="mono-label">다음 작업</span>
     <span class="np-title">${c.next.title} <span aria-hidden="true">→</span></span>
     ${CASE_IMG[c.next.href] ? `<span class="np-media film"><img src="${CASE_IMG[c.next.href]}" alt="" loading="lazy" width="1600" height="1000">${stamp(CASE_IMG[c.next.href])}</span>` : ''}
   </a>` : ''}

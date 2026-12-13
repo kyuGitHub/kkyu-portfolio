@@ -160,6 +160,25 @@
   var depth = add('depth'); depth.setAttribute('aria-hidden', 'true');
   depth.innerHTML = '<span>DEPTH</span><span class="depth-line"></span><span class="depth-v">0m</span>';
   var depthV = depth.querySelector('.depth-v');
+  // The dive: two fixed water layers crossfade (compositor only) and the gauge steps section by section
+  var seaDeep = add('sea-deep'), seaLight = add('sea-light');
+  seaDeep.setAttribute('aria-hidden', 'true'); seaLight.setAttribute('aria-hidden', 'true');
+  var stops = [].slice.call(document.querySelectorAll('main section, main > header, main .case-section'));
+  var MAXD = 200;
+  if (stops.length && 'IntersectionObserver' in window) {
+    stops.forEach(function (el, i) { el.dataset.depth = Math.round(Math.pow(i / Math.max(1, stops.length - 1), 1.3) * MAXD); });
+    var lastD = -1;
+    var dio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var d = +e.target.dataset.depth;
+        if (d === lastD) return; lastD = d;
+        depthV.textContent = d + 'm';
+        depth.classList.remove('is-step'); void depth.offsetWidth; depth.classList.add('is-step');
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    stops.forEach(function (el) { dio.observe(el); });
+  }
 
   // Headlines: split into words that rise out of blur
   if (!RM && 'IntersectionObserver' in window) {
@@ -207,31 +226,6 @@
     setTimeout(function () { document.querySelectorAll('.img-reveal').forEach(function (el) { el.classList.add('is-in'); }); }, 1500);
   }
 
-  // Numbers count up when they arrive
-  if (!RM && 'IntersectionObserver' in window) {
-    var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        cio.unobserve(e.target);
-        var walker = document.createTreeWalker(e.target, NodeFilter.SHOW_TEXT), tn, list = [];
-        while ((tn = walker.nextNode())) if (/\d/.test(tn.textContent)) list.push({ n: tn, s: tn.textContent });
-        var t0 = performance.now();
-        var step = function (t) {
-          var k = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - k, 4);
-          list.forEach(function (x) {
-            x.n.textContent = x.s.replace(/\d[\d,]*/g, function (m) {
-              var v = parseInt(m.replace(/,/g, ''), 10), c = Math.round(v * ease);
-              return m.indexOf(',') > -1 ? c.toLocaleString('en-US') : String(c);
-            });
-          });
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.stat-value, .case-key, .results .v').forEach(function (el) { cio.observe(el); });
-  }
-
   // Scroll loop: velocity, progress, depth, pinned key visual, parallax
   var pin = document.querySelector('[data-kv-pin]');
   var photo = document.querySelector('.fp-photo img');
@@ -241,12 +235,10 @@
     var p = Math.min(1, y / max);
     vel += ((y - lastY) - vel) * 0.18; lastY = y;
     var v = Math.max(-1, Math.min(1, vel / 60));
-    root.style.setProperty('--vel', Math.abs(v).toFixed(3));
-    root.style.setProperty('--vel-s', v.toFixed(3));
-    root.style.setProperty('--d', p.toFixed(3));
+    if (seaDeep) seaDeep.style.opacity = p.toFixed(3);
+    if (seaLight) seaLight.style.opacity = Math.max(0, 1 - p * 2.2).toFixed(3);
     prog.style.setProperty('--p', p.toFixed(4));
     depth.style.setProperty('--p', p.toFixed(4));
-    depthV.textContent = Math.round(p * 120) + 'm';
     if (pin && !RM) {
       var r = pin.getBoundingClientRect(), span = pin.offsetHeight - window.innerHeight + (parseFloat(getComputedStyle(root).getPropertyValue('--web-header-h')) || 64);
       var kp = Math.min(1, Math.max(0, -r.top / Math.max(1, span * 0.85)));
@@ -256,7 +248,7 @@
       var pr = photo.parentNode.getBoundingClientRect();
       if (pr.bottom > 0 && pr.top < window.innerHeight) photo.style.transform = 'translateY(' + ((pr.top + pr.height / 2 - window.innerHeight / 2) * -0.12).toFixed(1) + 'px) scale(1.12)';
     }
-    if (Math.abs(vel) > 0.05) requestAnimationFrame(loop); else { ticking = false; root.style.setProperty('--vel', 0); root.style.setProperty('--vel-s', 0); }
+    if (Math.abs(vel) > 0.05) requestAnimationFrame(loop); else { ticking = false; }
   };
   var kick = function () { if (!ticking) { ticking = true; requestAnimationFrame(loop); } };
   window.addEventListener('scroll', kick, { passive: true });
@@ -463,5 +455,21 @@
     t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
     t.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
     window.addEventListener('resize', sync); sync();
+  });
+})();
+
+/* R3 · gallery frames: light screenshots get a paper mat */
+(function () {
+  document.querySelectorAll('.cg-item img').forEach(function (img) {
+    var test = function () {
+      try {
+        var c = document.createElement('canvas'); c.width = 8; c.height = 8;
+        var x = c.getContext('2d'); x.drawImage(img, 0, 0, 8, 8);
+        var d = x.getImageData(0, 0, 8, 8).data, s = 0;
+        for (var i = 0; i < d.length; i += 4) s += (d[i] + d[i + 1] + d[i + 2]) / 3;
+        if (s / (d.length / 4) > 165) img.parentNode.classList.add('is-paper');
+      } catch (e) {}
+    };
+    if (img.complete && img.naturalWidth) test(); else img.addEventListener('load', test);
   });
 })();

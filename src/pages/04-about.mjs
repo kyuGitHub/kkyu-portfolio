@@ -4,12 +4,12 @@ import { F, pressSection } from '../../scripts/lib.mjs';
 const timeline = [
   ['03', '디자인 부문 수상', '전국기능경기대회'],
   ['07', '첫 프로젝트, 홈페이지 4&nbsp;→&nbsp;1', 'SBI저축은행', 'seed'],
-  ['10', '창업, 직원 15명', '알프스드림'],
+  ['10', `창업, 직원 ${F.career.startupStaff}`, '알프스드림'],
   ['13', '온라인 대출 채널 0&nbsp;→&nbsp;1', 'NH농협캐피탈', 'fp'],
   ['18', '광고 운영팀 0&nbsp;→&nbsp;1', '페퍼저축은행', 'fp'],
   ['19', '모바일뱅킹 0&nbsp;→&nbsp;1', `예산 ${F.banking.budget}`, 'fp'],
   ['21', '사내 첫 클라우드 분석', 'CXM팀 신설', 'fp'],
-  ['25', "사내 스터디 '아이스'", '12명'],
+  ['25', "사내 스터디 '아이스'", F.career.studyMembers],
   ['26', '사내 첫 팀 단위 AI', '세컨브레인', 'fp'],
   ['26', '시스템 4&nbsp;→&nbsp;1', `예산 ${F.integration.budget}`, 'payoff'],
 ];

@@ -3,7 +3,9 @@
   "career": {
     "years": "16년",
     "since": "2007.07",
-    "companies": 4
+    "companies": 4,
+    "startupStaff": "15명",
+    "studyMembers": "12명"
   },
   "role": "페퍼저축은행 디지털뱅킹 매니저(팀장)",
   "loan": {
@@ -30,7 +32,8 @@
     "properties": "241",
     "retention": "20% → 35%",
     "active": "30% → 60%",
-    "account": "20% → 30%"
+    "account": "20% → 30%",
+    "dashboards": "4종"
   },
   "integration": {
     "budget": "30억",
@@ -73,5 +76,8 @@
     "adoptGoal": "70% 이상",
     "reportGoal": "30분 이내",
     "pmGoal": "2시간 이내"
+  },
+  "regulation": {
+    "csStaff": "4명 → 2명"
   }
 }
