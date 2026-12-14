@@ -77,7 +77,7 @@ export default {
     <div class="philo-top mono"><span class="mono-label">PHILOSOPHY</span><span>0 → 1</span></div>
     <h2 class="manifesto" id="philo-title" data-fill>${manifesto.split(' ').map(w => `<span class="mw">${w}</span>`).join(' ')}</h2>
     <a class="about-line" href="/about.html">
-      <span class="al-t">디자이너&nbsp;→ 창업&nbsp;→ 채널 구축&nbsp;→ 팀 단위 AI</span>
+      <span class="al-t">디자이너 <span class="nw">→ 창업</span> <span class="nw">→ 채널 구축</span> <span class="nw">→ 팀 단위 AI</span></span>
       <span class="al-go">김현규 소개 ${icon.out}</span>
     </a>
   </div>

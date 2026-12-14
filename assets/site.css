@@ -2564,3 +2564,4 @@ section[aria-labelledby="tl-title"] .sh-row, section[aria-labelledby="ways-title
 .about-line .al-t { font: 500 clamp(18px, 1.6vw, 22px)/1.4 var(--wds-font) !important; letter-spacing: -.01em !important; color: rgba(223,244,247,.7) !important; }
 .about-band img { aspect-ratio: 21 / 4.2 !important; }
 @media (max-width: 719px) { .about-band img { aspect-ratio: 16 / 7 !important; } }
+.about-line .nw { white-space: nowrap; }
