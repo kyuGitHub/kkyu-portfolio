@@ -16,7 +16,7 @@ const aiTeaser = [
   { href: '/ai/knellgrave.html', title: '넬그레이브', desc: 'PM × AI 에이전트 게임', image: '/assets/img/work/knellgrave-1.webp' },
 ];
 // Manifesto: every word fills grey -> ice as it scrolls past
-const manifesto = '아무도 하지 않은 일은 숫자로 증명합니다. 길이 증명되기 전에 먼저 해 보고, 뒤따를 길을 냅니다.';
+const manifesto = '아무도 하지 않은 일은 숫자로 증명합니다.';
 
 export default {
   path: 'index.html',
@@ -44,7 +44,7 @@ export default {
   </div>
   <div class="container kv-foot">
     <ul class="kv-proof" role="list" aria-label="대표 성과">
-      <li><a href="/work/loan-comparison.html"><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대<br>제휴 ${F.loan.partners} 총괄</span></a></li>
+      <li><a href="/work/loan-comparison.html"><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대</span></a></li>
       <li><a href="/work/mobile-banking.html"><i class="kv-y mono">'19 – '21</i><b class="num">${F.banking.mau}</b><span>모바일뱅킹<br>1년 차 MAU</span></a></li>
       <li><a href="/work/system-integration.html"><i class="kv-y mono">'26</i><b class="num">${F.integration.budget}</b><span>통합시스템 예산<br>${F.integration.people} 총괄</span></a></li>
     </ul>
@@ -68,7 +68,7 @@ export default {
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type} <span aria-hidden="true">↗</span></span></span>
       </a>`).join('\n      ')}
     </div>
-    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">모바일뱅킹 0→1까지 Work 전체 보기 →</a></div>
+    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html"><span class="fm-d">모바일뱅킹 0→1까지 Work 전체 보기 →</span><span class="fm-m">나머지 4건 보기 →</span></a></div>
   </div>
 </section>
 
@@ -77,8 +77,7 @@ export default {
     <div class="philo-top mono"><span class="mono-label">PHILOSOPHY</span><span>0 → 1</span></div>
     <h2 class="manifesto" id="philo-title" data-fill>${manifesto.split(' ').map(w => `<span class="mw">${w}</span>`).join(' ')}</h2>
     <a class="about-line" href="/about.html">
-      <span class="al-t">${F.career.years} 차 디지털금융 PM, 김현규</span>
-      <span class="al-s">메인 개인화 후 활성 사용률 ${F.data.active} · 대출비교 제휴 ${F.loan.partners} · 사내 첫 클라우드 분석과 팀 단위 AI</span>
+      <span class="al-t">디자이너 <span class="nw">→ 창업</span> <span class="nw">→ 채널 구축</span> <span class="nw">→ 팀 단위 AI</span></span>
       <span class="al-go">김현규 소개 ${icon.out}</span>
     </a>
   </div>
