@@ -2528,3 +2528,14 @@ header.ch > .container:has(.ch-cover) { order: 2; margin-top: clamp(28px, 4vw, 6
   .story-co::before { content: "· "; color: rgba(238,247,249,.4); }
 }
 .about-line .al-t { white-space: normal; text-wrap: balance; }
+
+/* ===== C4 ===== */
+.ways-tools { font-family: var(--wds-font) !important; letter-spacing: 0 !important; font-weight: 500 !important; font-size: 13px !important; }
+@media (max-width: 1023px) {
+  .ice + .section[aria-labelledby="ways-title"] { padding-top: clamp(48px, 10vw, 72px) !important; }
+  .ice[aria-labelledby="tl-title"] { padding-bottom: clamp(48px, 10vw, 72px) !important; }
+}
+@media (max-width: 719px) {
+  .ways-tools { display: none; }
+  .feat-grid > .feat-item:nth-child(n+4) { display: none !important; }
+}

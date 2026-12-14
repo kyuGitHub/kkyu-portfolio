@@ -5,11 +5,11 @@ const chapters = [
   { y: "'03 – '10", co: 'SBI저축은행 · 웹 PM', t: '만들던 사람', d: '만화와 게임에서 디자인으로 왔습니다. 영업직으로 입사해 본사 마케팅으로 옮겼습니다.',
     items: [['03', '디자인 부문 수상', '전국기능경기대회'], ['07', '홈페이지 4&nbsp;→&nbsp;1', '첫 프로젝트', 'seed']] },
   { y: "'10 – '13", co: '알프스드림 · 대표', t: '직접 해 본 사람', d: '퇴직금으로 대출모집·광고대행 회사를 차려, 사람을 뽑고 월급을 줬습니다.',
-    items: [['10', `창업, 직원 ${F.career.startupStaff}`, '대출모집 · 광고대행']] },
-  { y: "'13 – '21", co: 'NH농협캐피탈 파트장 → 페퍼 광고팀 리더', t: '채널을 세운 사람', d: '콜센터와 온라인 대출 채널을 세웠고, 페퍼저축은행에서 광고팀과 모바일뱅킹을 처음부터 만들었습니다.',
-    items: [['13', '온라인 대출 0&nbsp;→&nbsp;1', `신용대출 ${F.nh.loan}`, 'fp'], ['18', `대출비교 월 최대 ${F.loan.peak}`, `광고팀 신설 · 제휴 ${F.loan.partners}`, 'fp'], ['19', '모바일뱅킹 0&nbsp;→&nbsp;1', `1년 차 MAU ${F.banking.mau}`, 'fp'], ['21', '사내 첫 클라우드 분석', `활성 사용률 ${F.data.active}`, 'fp']] },
-  { y: "'25 –", co: '현재 · 디지털뱅킹 매니저(팀장)', t: '팀의 일을 바꾸는 사람', d: '스터디와 AI로 팀이 일하는 방식을 바꾸고, 흩어진 시스템을 하나로 합치고 있습니다.',
-    items: [['25', "사내 스터디 '아이스'", F.career.studyMembers], ['26', '사내 첫 팀 단위 AI', '세컨브레인', 'fp'], ['26', '시스템 4&nbsp;→&nbsp;1', `예산 ${F.integration.budget}`, 'payoff']] },
+    items: [['10', `창업, 직원 ${F.career.startupStaff}`, '3년 운영']] },
+  { y: "'13 – '21", co: 'NH농협캐피탈 파트장 → 페퍼저축은행 광고팀 리더', t: '채널을 세운 사람', d: '콜센터와 온라인 대출 채널을 세웠고, 페퍼저축은행에서 광고팀·대출비교·모바일뱅킹을 처음부터 만들었습니다.',
+    items: [['13', '온라인 대출 0&nbsp;→&nbsp;1', `신용대출 ${F.nh.loan}`, 'fp'], ['18', '광고팀 0&nbsp;→&nbsp;1', `${F.marketing.spend} 직접 집행`, 'fp'], ['18', `대출비교 월 최대 ${F.loan.peak}`, `제휴 ${F.loan.partners}`], ['19', '모바일뱅킹 0&nbsp;→&nbsp;1', `1년 차 MAU ${F.banking.mau}`, 'fp']] },
+  { y: "'21 – NOW", co: '디지털뱅킹 매니저(팀장)', t: '팀의 일을 바꾸는 사람', d: '클라우드 분석과 스터디, AI로 팀이 일하는 방식을 바꾸고, 흩어진 시스템을 하나로 합치고 있습니다.',
+    items: [['21', '사내 첫 클라우드 분석', `활성 사용률 ${F.data.active}`, 'fp'], ['25', "사내 스터디 '아이스'", F.career.studyMembers], ['26', '사내 첫 팀 단위 AI', '세컨브레인', 'fp'], ['26', '시스템 4&nbsp;→&nbsp;1', `예산 ${F.integration.budget}`, 'payoff']] },
 ];
 
 const tile = ([y, t, s, k]) => {
@@ -44,7 +44,7 @@ export default {
     </div>
     <p class="mono-label about-eyebrow">FIRST PENGUIN · FINTECH PATHFINDER</p>
     <h1 class="about-h1" id="about-title">먼저 뛰어들고,<br>길을 냅니다.</h1>
-    <p class="kv-lead">디자이너로 시작해 창업을 거쳐, 비대면 금융 채널을 처음부터 세워 온 ${F.career.years} 차 PM. 지금은 페퍼저축은행 디지털뱅킹 매니저(팀장)입니다.</p>
+    <p class="kv-lead">디자이너로 시작해 창업을 거쳐, 비대면 금융 채널을 처음부터 세워 온 ${F.career.years} 차 PM. 지금은 페퍼저축은행에서 팀을 이끕니다.</p>
   </div>
   <figure class="container about-band" aria-hidden="true"><img src="/assets/img/fp/penguin-hero.webp" alt="" width="1536" height="864" loading="eager"><span class="about-band-cap mono">DEPTH 0m · FIRST DIVE</span></figure>
 </section>
