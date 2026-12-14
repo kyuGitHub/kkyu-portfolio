@@ -16,7 +16,7 @@ const aiTeaser = [
   { href: '/ai/knellgrave.html', title: '넬그레이브', desc: 'PM × AI 에이전트 게임', image: '/assets/img/work/knellgrave-1.webp' },
 ];
 // Manifesto: every word fills grey -> ice as it scrolls past
-const manifesto = '아무도 하지 않은 일은 숫자로 증명합니다. 길이 증명되기 전에 먼저 해 보고, 뒤따를 길을 냅니다.';
+const manifesto = '아무도 하지 않은 일은 숫자로 증명합니다.';
 
 export default {
   path: 'index.html',
@@ -77,8 +77,7 @@ export default {
     <div class="philo-top mono"><span class="mono-label">PHILOSOPHY</span><span>0 → 1</span></div>
     <h2 class="manifesto" id="philo-title" data-fill>${manifesto.split(' ').map(w => `<span class="mw">${w}</span>`).join(' ')}</h2>
     <a class="about-line" href="/about.html">
-      <span class="al-t">${F.career.years} 차 디지털금융 PM, 김현규</span>
-      <span class="al-s">메인 개인화 후 활성 사용률 ${F.data.active} · 대출비교 제휴 ${F.loan.partners} · 사내 첫 클라우드 분석과 팀 단위 AI</span>
+      <span class="al-t">디자이너 → 창업 → 채널 0&nbsp;→&nbsp;1 → 팀 단위 AI</span>
       <span class="al-go">김현규 소개 ${icon.out}</span>
     </a>
   </div>
