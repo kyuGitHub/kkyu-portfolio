@@ -13,7 +13,7 @@ const chapters = [
 ];
 
 const tile = ([y, t, s, k, href]) => {
-  const inner = `<span class="tl-year num">'${y}</span><b class="tl-title">${t}</b><span class="tl-sub">${s}${href ? ' <span class="tl-go" aria-hidden="true">→</span>' : ''}</span>${k === 'fp' ? '<span class="fp-badge" title="First Penguin">FP</span>' : ''}`;
+  const inner = `<span class="tl-year num">'${y}</span><b class="tl-title">${t}</b><span class="tl-sub">${s}</span>${k === 'fp' ? `<span class="fp-badge" title="First Penguin"${href ? ' aria-hidden="true"' : ''}>FP</span>` : ''}${href ? '<span class="tl-go" aria-hidden="true">→</span>' : ''}`;
   const cls = `tl-item${k === 'payoff' ? ' tl-item--payoff' : ''}${k === 'seed' ? ' tl-item--seed' : ''}${href ? ' tl-item--link' : ''}`;
   return `<li class="${cls}">${href ? `<a href="${href}">${inner}</a>` : inner}</li>`;
 };
