@@ -6,17 +6,16 @@ const chapters = [
     items: [['03', '디자인 부문 수상', '전국기능경기대회'], ['07', '홈페이지 4&nbsp;→&nbsp;1', '첫 프로젝트', 'seed']] },
   { y: "'10 – '13", co: '알프스드림 · 대표', t: '직접 해 본 사람', d: '퇴직금으로 대출모집·광고대행 회사를 차려, 사람을 뽑고 월급을 줬습니다.',
     items: [['10', `창업, 직원 ${F.career.startupStaff}`, '3년 운영']] },
-  { y: "'13 – '21", co: 'NH농협캐피탈 파트장 → 페퍼저축은행 광고팀 리더', t: '채널을 세운 사람', d: '콜센터와 온라인 대출 채널을 세웠고, 페퍼저축은행에서 광고팀·대출비교·모바일뱅킹을 처음부터 만들었습니다.',
-    items: [['13', '온라인 대출 0&nbsp;→&nbsp;1', `신용대출 ${F.nh.loan}`, 'fp'], ['18', '광고팀 0&nbsp;→&nbsp;1', `${F.marketing.spend} 직접 집행`, 'fp'], ['18', `대출비교 월 최대 ${F.loan.peak}`, `제휴 ${F.loan.partners}`], ['19', '모바일뱅킹 0&nbsp;→&nbsp;1', `1년 차 MAU ${F.banking.mau}`, 'fp']] },
-  { y: "'21 – NOW", co: '디지털뱅킹 매니저(팀장)', t: '팀의 일을 바꾸는 사람', d: '클라우드 분석과 스터디, AI로 팀이 일하는 방식을 바꾸고, 흩어진 시스템을 하나로 합치고 있습니다.',
-    items: [['21', '사내 첫 클라우드 분석', `활성 사용률 ${F.data.active}`, 'fp'], ['25', "사내 스터디 '아이스'", F.career.studyMembers], ['26', '사내 첫 팀 단위 AI', '세컨브레인', 'fp'], ['26', '시스템 4&nbsp;→&nbsp;1', `예산 ${F.integration.budget}`, 'payoff']] },
+  { y: "'13 – '20", co: 'NH농협캐피탈 파트장 → 페퍼저축은행 광고팀 리더', t: '채널을 세운 사람', d: '콜센터와 온라인 대출 채널을 세웠고, 페퍼저축은행에서 비대면 채널을 처음부터 만들었습니다.',
+    items: [['13', '온라인 대출 0&nbsp;→&nbsp;1', `신용대출 ${F.nh.loan}`, 'fp'], ['18', '광고팀 0&nbsp;→&nbsp;1', `${F.marketing.spend} 직접 집행`, 'fp', '/work/inhouse-marketing.html'], ['18', `대출비교 월 최대 ${F.loan.peak}`, `제휴 ${F.loan.partners}`, '', '/work/loan-comparison.html'], ['19', '모바일뱅킹 0&nbsp;→&nbsp;1', `1년 차 MAU ${F.banking.mau}`, 'fp', '/work/mobile-banking.html']] },
+  { y: "'21 – 현재", co: 'CXM팀 리더 → 디지털뱅킹 매니저(팀장)', t: '팀의 일을 바꾸는 사람', d: '데이터와 AI로 팀의 일하는 방식을 바꾸고, 흩어진 시스템을 하나로 합치고 있습니다.',
+    items: [['21', '사내 첫 클라우드 분석', `활성 사용률 ${F.data.active}`, 'fp', '/work/data-cx.html'], ['25', "사내 스터디 '아이스'", F.career.studyMembers], ['26', '사내 첫 팀 단위 AI', '세컨브레인', 'fp', '/ai/second-brain.html'], ['26', '시스템 4&nbsp;→&nbsp;1', `예산 ${F.integration.budget}`, 'payoff', '/work/system-integration.html']] },
 ];
 
-const tile = ([y, t, s, k]) => {
-  const inner = `<span class="tl-year num">'${y}</span><b class="tl-title">${t}</b><span class="tl-sub">${s}</span>${k === 'fp' ? '<span class="fp-badge" title="First Penguin">FP</span>' : ''}`;
-  return k === 'payoff'
-    ? `<li class="tl-item tl-item--payoff"><a href="/work/system-integration.html">${inner}</a></li>`
-    : `<li class="tl-item${k === 'seed' ? ' tl-item--seed' : ''}">${inner}</li>`;
+const tile = ([y, t, s, k, href]) => {
+  const inner = `<span class="tl-year num">'${y}</span><b class="tl-title">${t}</b><span class="tl-sub">${s}${href ? ' <span class="tl-go" aria-hidden="true">↗</span>' : ''}</span>${k === 'fp' ? '<span class="fp-badge" title="First Penguin">FP</span>' : ''}`;
+  const cls = `tl-item${k === 'payoff' ? ' tl-item--payoff' : ''}${k === 'seed' ? ' tl-item--seed' : ''}${href ? ' tl-item--link' : ''}`;
+  return `<li class="${cls}">${href ? `<a href="${href}">${inner}</a>` : inner}</li>`;
 };
 
 const story = chapters.map((c, i) => `<li class="story-ch reveal">

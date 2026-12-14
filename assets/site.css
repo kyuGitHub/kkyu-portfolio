@@ -2539,3 +2539,17 @@ header.ch > .container:has(.ch-cover) { order: 2; margin-top: clamp(28px, 4vw, 6
   .ways-tools { display: none; }
   .feat-grid > .feat-item:nth-child(n+4) { display: none !important; }
 }
+
+/* ===== C5 ===== */
+.story-n { font-family: var(--wds-font) !important; font-weight: 700; letter-spacing: .02em; }
+.tl-go { color: var(--ice-2, #9fd3dd); }
+.tl-item--link > a { height: 100%; }
+.tl-item--link:hover, .tl-item--link:focus-within { background: rgba(159,211,221,.08) !important; }
+.tl-item--link a:hover .tl-title, .tl-item--link a:focus-visible .tl-title { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1023px) { .story-tiles .tl-item--payoff .tl-title { text-decoration: none !important; } }
+.fm-m { display: none; }
+@media (max-width: 719px) {
+  .fm-d { display: none; } .fm-m { display: inline; }
+  .feat-all { display: none !important; }
+  .section[aria-labelledby="ways-title"] { padding-bottom: clamp(48px, 10vw, 72px) !important; }
+}

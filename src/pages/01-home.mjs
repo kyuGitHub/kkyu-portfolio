@@ -44,7 +44,7 @@ export default {
   </div>
   <div class="container kv-foot">
     <ul class="kv-proof" role="list" aria-label="대표 성과">
-      <li><a href="/work/loan-comparison.html"><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대<br>제휴 ${F.loan.partners} 총괄</span></a></li>
+      <li><a href="/work/loan-comparison.html"><i class="kv-y mono">'18 –</i><b class="num">${F.loan.peak}</b><span>대출비교 월 최대</span></a></li>
       <li><a href="/work/mobile-banking.html"><i class="kv-y mono">'19 – '21</i><b class="num">${F.banking.mau}</b><span>모바일뱅킹<br>1년 차 MAU</span></a></li>
       <li><a href="/work/system-integration.html"><i class="kv-y mono">'26</i><b class="num">${F.integration.budget}</b><span>통합시스템 예산<br>${F.integration.people} 총괄</span></a></li>
     </ul>
@@ -68,7 +68,7 @@ export default {
         <span class="feat-cap"><span class="feat-client">${c.org}</span><b class="feat-title">${c.title}</b><span class="feat-type">${c.type} <span aria-hidden="true">↗</span></span></span>
       </a>`).join('\n      ')}
     </div>
-    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html">모바일뱅킹 0→1까지 Work 전체 보기 →</a></div>
+    <div class="feat-more feat-more--slim"><a class="text-more" href="/work.html"><span class="fm-d">모바일뱅킹 0→1까지 Work 전체 보기 →</span><span class="fm-m">나머지 4건 보기 →</span></a></div>
   </div>
 </section>
 
