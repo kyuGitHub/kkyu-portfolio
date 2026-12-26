@@ -39,6 +39,7 @@ const list = {
   </div>
 </section>
 <section class="container wl" data-wl data-view-mode="list" aria-label="케이스 목록">
+  <h2 class="sr-only">작업 목록</h2>
   <div class="wl-list" role="list">
     <div class="wl-row wl-row--head mono" aria-hidden="true"><span class="wl-th wl-th--blank"></span><span>역할</span><span>프로젝트</span><span>유형</span><span>기간</span></div>
     ${cards.map(c => `<a class="wl-row" role="listitem" href="${c.href}" data-cat="${c.cat}" data-img="${CASE_IMG[c.href] || ''}"><span class="wl-th"><img src="${CASE_IMG[c.href]}" alt="" loading="lazy" width="160" height="100"></span><span class="wl-c">${c.org}</span><b class="wl-p">${c.title}</b><span class="wl-t">${c.type}</span><span class="wl-y num">${c.year}</span></a>`).join('\n    ')}
