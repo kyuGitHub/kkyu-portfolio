@@ -2691,3 +2691,5 @@ section[aria-labelledby="tl-title"] .sh-row, section[aria-labelledby="ways-title
   .feat-more--slim .text-more { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; border: 1px solid rgba(223,244,247,.3); border-radius: 999px; }
   .feat-more--slim { justify-content: stretch !important; }
 }
+/* light cover: keep the stamp readable */
+img[src*="admin-studio"] ~ .stamp { background: rgba(8,14,19,.88) !important; }

@@ -33,7 +33,7 @@ export const STAMPS = {
   '/assets/img/work/cover-regulation.webp': "'25 REGULATION",
   '/assets/img/work/secondbrain-1.webp': "'25 SECOND BRAIN",
   '/assets/img/work/knellgrave-1.webp': "'26 KNELLGRAVE",
-  '/assets/img/work/admin-generator.webp': "'26 ADMIN GENERATOR",
+  '/assets/img/work/admin-studio.webp': "'26 ADMIN GENERATOR",
   '/assets/img/work/project-hub.webp': "'26 PROJECT HUB",
   '/assets/img/work/process-design.webp': "'26 PROCESS",
 };
@@ -50,7 +50,7 @@ export const CASE_IMG = {
   '/work/regulation.html': '/assets/img/work/cover-regulation.webp',
   '/ai/second-brain.html': '/assets/img/work/secondbrain-1.webp',
   '/ai/knellgrave.html': '/assets/img/work/knellgrave-1.webp',
-  '/ai/admin-generator.html': '/assets/img/work/admin-generator.webp',
+  '/ai/admin-generator.html': '/assets/img/work/admin-studio.webp',
   '/ai/project-hub.html': '/assets/img/work/project-hub.webp',
   '/ai/process-design.html': '/assets/img/work/process-design.webp',
 };
