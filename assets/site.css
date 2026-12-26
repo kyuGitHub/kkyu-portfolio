@@ -593,7 +593,7 @@ main:focus { outline: none; }
 .section--dark::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--kv-grain); opacity: .09; pointer-events: none; }
 .section--dark + .section { padding-top: var(--web-section-y-md); }
 .section--dark .title1 { color: var(--kv-fg); }
-.falls { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 36px; }
+.falls { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 36px; }
 .falls li { display: grid; gap: 10px; align-content: start; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); }
 .falls .tl-year { color: var(--kv-muted); }
 .falls b { font: 700 clamp(20px, 2vw, 26px)/1.3 var(--wds-font); }

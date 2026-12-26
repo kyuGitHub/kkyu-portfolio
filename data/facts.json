@@ -1,5 +1,5 @@
 {
-  "_source": "이력서·포트폴리오 PPT (2026.09) 기준. 사이트의 모든 숫자는 이 파일에서만 바꿉니다.",
+  "_source": "이력서·포트폴리오 PPT (2026.12.06) 기준. 사이트의 모든 숫자는 이 파일에서만 바꿉니다.",
   "career": {
     "years": "16년",
     "since": "2007.07",
@@ -37,10 +37,11 @@
   },
   "integration": {
     "budget": "30억",
-    "people": "45명",
-    "vendor": "개발사 30명 · 페퍼 15명",
+    "people": "외부 수행사 25명",
+    "vendor": "팀원 5명과 외부 수행사 25명",
     "months": "8개월",
-    "requirements": "1,018건",
+    "rfpRequirements": "약 700건",
+    "requirements": "1,035건",
     "mmEstimate": "200MM",
     "mmQuote": "190MM",
     "systems": "4개 → 1개"
@@ -48,7 +49,7 @@
   "secondBrain": {
     "minutes": "1시간 → 10분",
     "weekly": "90분 → 15분",
-    "requirements": "1,018건",
+    "requirements": "1,035건",
     "decisions": "약 370건",
     "settlement": "2일 → 3시간"
   },
@@ -73,6 +74,14 @@
     "designSystems": "3종",
     "featureUnits": "307개",
     "processDocs": "23건",
+    "effort": "15~20 → 10.7MM",
+    "period": "3~4개월 → 약 60일",
+    "screens": "186개",
+    "screensDetail": "APP 168 · 어드민 18",
+    "improvements": "112건",
+    "reviewed": "810건",
+    "opinions": "642건",
+    "missing": "55건",
     "adoptGoal": "70% 이상",
     "reportGoal": "30분 이내",
     "pmGoal": "2시간 이내"

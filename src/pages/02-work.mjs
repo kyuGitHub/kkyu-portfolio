@@ -16,7 +16,7 @@ const cards = [
   { ...T.toss, org: '프로젝트 PM', type: '성장 · 제휴', cat: 'growth', year: "'26", key: '앱을 떠나지 않는 대출 신청', image: '/assets/img/thumb/toss-webview.webp', imageAlt: '토스 앱 안에서 진행하는 페퍼저축은행 대출 신청 화면: 정보 확인, 조건 확인, 신청 완료', eyebrow: '2026.03 – 2026.06 · 프로젝트 PM', desc: '토스 앱 안에서 페퍼저축은행 대출 신청을 처음부터 끝까지 마치는 웹뷰를 기획했습니다. 준법·정보보호 검토부터 요구사항, WBS까지 맡아 개발을 완료했습니다.', badges: ['제휴', '대출 신청 UX', '규제 반영'] },
   { ...T.mkt, org: '광고 운영팀 신설 · 리더', type: '성장 · 마케팅', cat: 'growth', year: "'18 – '19", image: '/assets/img/thumb/inhouse-marketing.webp', imageAlt: '네온 골목에 선 젊은 마케팅 팀', key: '대행사 없이, 본부 승격', big: '3~5억<small>/월</small>', cap: `대행사 없이 ${F.marketing.team}이 직접 집행`, eyebrow: '2018.08 – 2019.10 · 광고 운영팀 신설 · 리더', desc: '마케팅 조직이 없던 회사에 광고 운영팀을 0에서 만들고, 채널 효율을 데이터로 증명해 본부 조직으로 승격시켰습니다.', badges: ['조직 구축', '퍼포먼스 마케팅', '인하우스'] },
   { ...T.bank, org: '서비스기획 PM · 발주자', type: '구축 · 0→1', cat: 'build', year: "'19 – '21", key: `1년 차 MAU ${F.banking.mau}`, image: '/assets/img/thumb/mobile-banking-dark.webp', imageAlt: '페퍼저축은행 모바일뱅킹 앱 메인 화면',  eyebrow: `${F.banking.period} · 서비스기획 PM · 발주자`, desc: `비대면 채널이 없던 저축은행에 회원가입, 비대면 실명확인, 계좌, 이체, 오픈뱅킹, 대출까지 전 범위를 설계했습니다. 예산 ${F.banking.budget}, 조직 <span class="nowrap">${F.banking.team}</span>.`, badges: ['0→1', '발주', '조직 구축'] },
-  { ...T.integ, org: '제안자 · 발주 총괄 PM', type: '구축 · 시스템', cat: 'build', year: "'26 – 현재", key: '시스템 4 → 1', big: F.integration.budget, cap: `${F.integration.people} · ${F.integration.months} · 진행 중`, eyebrow: '2026.06 – 진행 중 · 제안자 · 발주 총괄 PM', desc: `부서별로 따로 도입된 시스템 4개의 중복 운영을 문제로 정의하고 통합을 직접 제안했습니다. 요구사항 ${F.integration.requirements}을 정리해 공개입찰로 업체를 선정했습니다.`, badges: ['PMO', 'RFP·입찰', 'AI 적용'] },
+  { ...T.integ, org: '제안자 · 발주 총괄 PM', type: '구축 · 시스템', cat: 'build', year: "'26 – 현재", key: '시스템 4 → 1', big: F.integration.budget, cap: `${F.integration.people} · ${F.integration.months} · 진행 중`, eyebrow: '2026.06 – 진행 중 · 제안자 · 발주 총괄 PM', desc: `부서별로 따로 도입된 시스템 4개의 중복 운영을 문제로 정의하고 통합을 직접 제안했습니다. 요구사항 ${F.integration.rfpRequirements}을 정리해 공개입찰로 업체를 선정했습니다.`, badges: ['PMO', 'RFP·입찰', 'AI 적용'] },
   { ...T.data, org: 'CXM팀 신설 · 리더', type: '데이터', cat: 'data', year: "'21 – '24", key: `활성 사용률 ${F.data.active}`, big: '30→60<small>%</small>', cap: '직접 설계한 메인화면 개인화 후 활성 사용률',  eyebrow: '2021.03 – 2024.12 · CXM팀 신설 · 데이터 플랫폼 리더', desc: `AppsFlyer·Amplitude·Tableau로 이어지는 데이터 파이프라인을 컨설팅 없이 직접 검토·도입·설치·운영했습니다. 망분리 위반으로 보던 클라우드 분석을 사내 첫 사례로 통과시켰고, 메인화면 개인화로 활성 사용률 ${F.data.active}.`, badges: ['데이터', 'CX', '보안성 심의'] },
   { ...T.reg, org: '디지털기획 담당', type: '규제', cat: 'reg', year: "'25 – 현재", key: '준법과 운영 사이의 제3안', big: '제3안', cap: '준법과 운영의 교착을 합의로 푼 주민번호 수집 최소화', eyebrow: '2025.01 – 현재 · 디지털기획 담당', desc: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템처럼 규제 대응을 화면과 운영 프로세스에 녹였습니다.', badges: ['규제', '준법 협의', '운영 시스템'] },
 ];
@@ -148,8 +148,8 @@ const integ = {
     summary: [['역할', '제안자 · 발주 총괄 PM'], ['기간', '2026.06 – 진행 중'], ['규모', `${F.integration.people} · ${F.integration.months}`], ['예산', F.integration.budget]],
     sections: [
       { h: '문제', body: '<p>디지털뱅킹, 소비자금융, 오토금융, 주택금융 시스템이 부서별로 따로 도입되면서 고객·상품·정산 업무가 중복으로 운영됐습니다. 서로 다른 언어로 만들어진 시스템이라 유지보수와 인력 비용이 계속 쌓였습니다.</p>' },
-      { h: '판단과 접근', body: `<figure class="figure"><div class="frame"><div class="merge"><ul class="merge-from" role="list"><li>디지털뱅킹</li><li>소비자금융</li><li>오토금융</li><li>주택금융</li></ul><span class="merge-arrow" aria-hidden="true">${icon.arrow}</span><div class="merge-to"><b>통합시스템</b><span>고객 · 상품 · 정산 단일화</span></div></div></div><figcaption>시스템 ${F.integration.systems}</figcaption></figure><h3>갭분석 대신 새 구조 설계로 역제안</h3><p>통상의 AS-IS/TO-BE 갭분석은 그 자체가 리소스를 크게 쓴다고 판단했습니다. 대신 핵심 프로세스를 분석해 구조를 새로 설계하는 방식으로 역제안했고, 공수를 <strong>약 ${F.integration.mmEstimate}</strong>(MM, 1명이 한 달 일하는 양)로 산정했습니다. 실제 업체 견적이 ${F.integration.mmQuote}로 나와 산정이 맞았음을 확인했습니다.</p><h3>제안부터 발주까지</h3><ul><li>사업계획서를 쓰고 TF를 구성해 대표이사 보고로 과제를 채택받았습니다.</li><li>요구사항 <strong>${F.integration.requirements}</strong>을 수집하고 우선순위를 정해 RFP를 작성했고, 공개입찰과 제안설명회, 평가를 거쳐 업체를 선정했습니다.</li><li>착수 후에는 범위·일정·비용·품질을 종합 관리하고, 개발사·현업·준법 사이의 협업을 조율합니다.</li></ul><h3>프로젝트 운영에 AI 적용</h3><p>요구사항, 프로세스 정의, 화면 프로토타입을 AI로 작성하고 축적하는 <a href="/ai/second-brain.html">세컨브레인</a>을 이 프로젝트 팀에 사내 최초로 적용했습니다.</p>` },
-      { h: '결과', body: results([[F.integration.budget, '예산 확보'], [F.integration.requirements, '요구사항 수집·구조화'], [`${F.integration.mmEstimate} · ${F.integration.mmQuote}`, '직접 산정한 공수 · 실제 업체 견적']]) + '<p class="caption">2026년 11월 기준 진행 중인 프로젝트입니다.</p>' },
+      { h: '판단과 접근', body: `<figure class="figure"><div class="frame"><div class="merge"><ul class="merge-from" role="list"><li>디지털뱅킹</li><li>소비자금융</li><li>오토금융</li><li>주택금융</li></ul><span class="merge-arrow" aria-hidden="true">${icon.arrow}</span><div class="merge-to"><b>통합시스템</b><span>고객 · 상품 · 정산 단일화</span></div></div></div><figcaption>시스템 ${F.integration.systems}</figcaption></figure><h3>갭분석 대신 새 구조 설계로 역제안</h3><p>통상의 AS-IS/TO-BE 갭분석은 그 자체가 리소스를 크게 쓴다고 판단했습니다. 대신 핵심 프로세스를 분석해 구조를 새로 설계하는 방식으로 역제안했고, 공수를 <strong>약 ${F.integration.mmEstimate}</strong>(MM, 1명이 한 달 일하는 양)로 산정했습니다. 실제 업체 견적이 ${F.integration.mmQuote}로 나와 산정이 맞았음을 확인했습니다.</p><h3>제안부터 발주까지</h3><ul><li>사업계획서를 쓰고 TF를 구성해 대표이사 보고로 과제를 채택받았습니다.</li><li>요구사항 <strong>${F.integration.rfpRequirements}</strong>을 수집하고 우선순위를 정해 RFP를 작성했고, 공개입찰과 제안설명회, 평가를 거쳐 업체를 선정했습니다. 요구사항은 착수 후 ${F.integration.requirements}으로 늘었습니다.</li><li>착수 후에는 범위·일정·비용·품질을 종합 관리하고, 개발사·현업·준법 사이의 협업을 조율합니다.</li></ul><h3>프로젝트 운영에 AI 적용</h3><p>요구사항, 프로세스 정의, 화면 프로토타입을 AI로 작성하고 축적하는 <a href="/ai/second-brain.html">세컨브레인</a>을 이 프로젝트 팀에 사내 최초로 적용했습니다.</p>` },
+      { h: '결과', body: results([[F.integration.budget, '예산 확보'], [F.integration.requirements, '요구사항 수집·구조화 (현재)'], [`${F.integration.mmEstimate} · ${F.integration.mmQuote}`, '직접 산정한 공수 · 실제 업체 견적']]) + '<p class="caption">2026년 12월 기준 진행 중인 프로젝트입니다.</p>' },
       { h: '배운 점', body: '<p>큰 프로젝트일수록 분석 자체에 드는 비용을 먼저 따져야 했습니다. 산정 근거를 핵심 프로세스 단위로 남겨 두니, 견적 비교와 경영진 설득이 같은 숫자로 이어졌습니다.</p>' },
     ],
     prev: T.bank, next: T.data,
@@ -180,18 +180,18 @@ const data = {
 const reg = {
   path: 'work/regulation.html', nav: 'work',
   title: '규제를 설계로 풀기 · 김현규',
-  description: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템, 소송 대응까지. 규제 대응을 화면과 운영 프로세스로 고정한 사례.',
+  description: '주민번호 수집 최소화, 다크패턴 가이드라인, 법정 통지서 시스템까지. 규제 대응을 화면과 운영 프로세스로 고정한 사례.',
   body: casePage({
     cover: '/assets/img/work/cover-regulation.webp', keepResults: true,
     back, eyebrow: '페퍼저축은행 · 2025.01 – 현재',
     title: '규제를<br>설계로 풀기',
     lead: '준법과 운영이 서로 다른 답을 낼 때 양쪽이 받아들일 안을 만들고, 그 안을 화면과 시스템에 녹였습니다. 2025년부터 디지털기획 담당으로 맡은 규제·운영 과제 네 가지입니다.',
-    summary: [['역할', '디지털기획 담당'], ['기간', '2025.01 – 현재'], ['협업', '준법 · 개인정보 · 금융소비자보호 · 고객센터'], ['결과', `제3안 합의 · 2심 승소 기여 · 1:1 문의 인력 ${F.regulation.csStaff}`]],
+    summary: [['역할', '디지털기획 담당'], ['기간', '2025.01 – 현재'], ['협업', '준법 · 개인정보 · 금융소비자보호 · 고객센터'], ['결과', `제3안 합의 · 1:1 문의 인력 ${F.regulation.csStaff}`]],
     sections: [
       { h: '회원가입 주민번호 수집 최소화', body: '<p>준법은 주민번호 전면 제외를, 운영은 기존 고객 식별을 요구하며 교착됐습니다. 전자금융감독규정, 금융실명법, 타사 사례를 대조해 <strong>"접근매체 등록" 관점의 수집과 동의서 추가</strong>라는 제3안을 내 양쪽의 합의를 끌어냈습니다. 일부는 적용했고, 나머지는 통합시스템 프로젝트에서 이어갑니다.</p>' },
       { h: '법정 통지서 시스템', body: '<p>기한이익 상실, 경매, 채권양도 같은 채무자 법정 통지서를 <strong>온라인 조회와 카카오 알림톡 발송</strong> 시스템으로 만들어, 발송 기한을 사람이 기억하지 않아도 지켜지게 했습니다.</p>' },
-      { h: '감사·가이드라인 대응', body: '<ul><li>다크패턴 가이드라인 대응 체크리스트와 개발 요구사항을 작성하고 내부 결재와 증적까지 마쳤습니다.</li><li>모바일뱅킹 이용약관 개정과 금감원 사후보고를 담당했습니다.</li><li>예금보험공사 감사와 내부감사의 디지털 분야 대응을 맡았습니다.</li><li>비대면 실명확인, 온라인 설명의무, 적합성 체크리스트를 화면과 운영 프로세스에 반영했습니다.</li></ul>' },
-      { h: '결과', body: `<p>대여금 소송 1심 패소 후 증적과 프로세스 자료를 직접 준비해 <strong>2심 전부 승소</strong>에 기여했습니다. 고객센터 1:1 문의 대응을 표준화·전산화해 필요 인력을 ${F.regulation.csStaff.replace(' → ', '에서 ').replace(/명$/, '명으로')} 줄이고, 남은 인력은 다른 업무로 전환했습니다.</p>${results([['2심 승소', '증적·프로세스 자료 준비로 기여'], [F.regulation.csStaff, '1:1 문의 대응 인력 (표준화·전산화)'], ['자동 통지', '법정 통지서 온라인 조회 · 알림톡 발송']])}` },
+      { h: '가이드라인·약관 대응', body: '<ul><li>다크패턴 가이드라인 대응 체크리스트와 개발 요구사항을 작성하고 내부 결재와 증적까지 마쳤습니다.</li><li>모바일뱅킹 이용약관 개정과 금감원 사후보고를 담당했습니다.</li><li>비대면 실명확인, 온라인 설명의무, 적합성 체크리스트를 화면과 운영 프로세스에 반영했습니다.</li></ul>' },
+      { h: '결과', body: `<p>고객센터 1:1 문의 대응을 표준화·전산화해 필요 인력을 ${F.regulation.csStaff.replace(' → ', '에서 ').replace(/명$/, '명으로')} 줄이고, 남은 인력은 다른 업무로 전환했습니다.</p>${results([[F.regulation.csStaff, '1:1 문의 대응 인력 (표준화·전산화)'], ['자동 통지', '법정 통지서 온라인 조회 · 알림톡 발송']])}` },
       { h: '배운 점', body: '<p>규제 대응은 문서로 끝나면 다시 사람에게 기대게 됩니다. 화면, 시스템, 운영 절차 중 하나에 고정해 두어야 담당자가 바뀌어도 지켜졌습니다.</p>' },
     ],
     prev: T.data,
