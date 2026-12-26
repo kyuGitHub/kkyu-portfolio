@@ -135,6 +135,8 @@ ${p.noindex ? '' : `<meta property="og:url" content="${url}">`}
 <script>document.documentElement.classList.add('js')</script>${p.jsonld ? `\n<script type="application/ld+json">${JSON.stringify(p.jsonld)}</script>` : ''}
 <script src="/assets/vendor/lenis-1.1.13.min.js" defer></script>
 <script src="/assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
 <div class="curtain" aria-hidden="true"></div>
