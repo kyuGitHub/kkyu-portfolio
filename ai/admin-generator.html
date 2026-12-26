@@ -48,7 +48,7 @@
     <p class="ch-eyebrow ko-mono">프로젝트 허브 ③ 화면설계 · 2026.10 – 현재</p>
     <h1 class="ch-title">PPT 화면설계서 대신<br>동작하는 화면을 넘기기</h1>
   </div>
-  <div class="container"><figure class="ch-cover film"><img src="/assets/img/work/admin-generator.webp" alt="" width="1600" height="1000" fetchpriority="high"><span class="stamp" aria-hidden="true">'26 ADMIN GENERATOR</span></figure></div>
+  <div class="container"><figure class="ch-cover film"><img src="/assets/img/work/admin-studio.webp" alt="" width="1600" height="1000" fetchpriority="high"><span class="stamp" aria-hidden="true">'26 ADMIN GENERATOR</span></figure></div>
   <div class="container ch-info">
     <dl class="ch-stat"><dt>30분 이내</dt><dd>PM 수정까지 포함한 화면 완성 (현재 30분~3시간, AI 초안 자체는 1~3분)</dd></dl>
     <p class="ch-lead">PM이 요구사항을 넣으면 디자인 시스템 규격대로 동작하는 어드민 화면을 AI가 만들고, PM은 클릭으로 고친 뒤 화면정의서와 함께 개발자에게 넘깁니다. 문제 정의, PRD, 구현까지 약 4주 동안 직접 진행했습니다.</p>
@@ -71,7 +71,7 @@
 <div class="container case-rest">
   <section class="case-section reveal">
     <h2>만든 것</h2>
-    <div class="case-body"><figure class="figure"><div class="frame"><ol class="flow"><li><b>요청서</b><span>화면명, 패턴, 항목, 버튼 동작, 상태별 케이스</span></li><li><b>AI 생성</b><span>Claude가 JSON 화면 스키마 생성, 검증 실패 시 자동 재시도</span></li><li><b>렌더링</b><span>디자인 시스템 컴포넌트로 그리고 샘플 데이터 채움</span></li><li><b>클릭 편집</b><span>속성 패널, 자연어 수정, 케이스용 화면 복제</span></li><li><b>내보내기</b><span>미리보기 URL, 화면정의서, HTML, PNG, JSON</span></li></ol></div><figcaption>요청서에서 개발 전달까지 PM 혼자 끝내는 흐름</figcaption></figure><h3>AI를 제약된 시스템으로 설계</h3><ul><li>AI가 자유롭게 HTML을 쓰지 않고 <strong>정해진 JSON 스키마만</strong> 출력하게 했습니다. 디자인 규격을 강제할 수 있고, 같은 입력에서 결과가 흔들리는 것도 줄었습니다.</li><li>시스템 프롬프트와 참고 화면은 프롬프트 캐싱으로 재사용하고, 사용자별 일일 한도와 호출별 비용 로그를 둡니다. 화면당 비용은 약 350~650원으로 추정했습니다.</li><li>실제 고객 정보는 쓰지 않고 샘플 데이터를 자동으로 채웁니다.</li></ul><p class="caption">React 19 · TypeScript · Vite · Supabase · Vercel · Anthropic SDK</p></div>
+    <div class="case-body"><figure class="figure"><div class="frame"><ol class="flow"><li><b>요청서</b><span>화면명, 패턴, 항목, 버튼 동작, 상태별 케이스</span></li><li><b>AI 생성</b><span>Claude가 JSON 화면 스키마 생성, 검증 실패 시 자동 재시도</span></li><li><b>렌더링</b><span>디자인 시스템 컴포넌트로 그리고 샘플 데이터 채움</span></li><li><b>클릭 편집</b><span>속성 패널, 자연어 수정, 케이스용 화면 복제</span></li><li><b>내보내기</b><span>미리보기 URL, 화면정의서, HTML, PNG, JSON</span></li></ol></div><figcaption>요청서에서 개발 전달까지 PM 혼자 끝내는 흐름</figcaption></figure><h3>AI를 제약된 시스템으로 설계</h3><ul><li>AI가 자유롭게 HTML을 쓰지 않고 <strong>정해진 JSON 스키마만</strong> 출력하게 했습니다. 디자인 규격을 강제할 수 있고, 같은 입력에서 결과가 흔들리는 것도 줄었습니다.</li><li>시스템 프롬프트와 참고 화면은 프롬프트 캐싱으로 재사용하고, 사용자별 일일 한도와 호출별 비용 로그를 둡니다. 화면당 비용은 약 350~650원으로 추정했습니다.</li><li>실제 고객 정보는 쓰지 않고 샘플 데이터를 자동으로 채웁니다.</li></ul><p class="caption">React 19 · TypeScript · Vite · Supabase · Vercel · Anthropic SDK</p><p class="caption">맨 위 화면은 허브 디자인 시스템으로 다시 그린 재현 화면입니다. 데이터와 명칭은 예시로 바꿨습니다.</p></div>
     
   </section>
   <section class="case-section reveal">
